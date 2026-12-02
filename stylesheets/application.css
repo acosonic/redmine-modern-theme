@@ -1033,6 +1033,21 @@ div.journal, .journals > div { border-color: var(--rm-border); }
   border-radius: var(--rm-r-md);
 }
 #history div.journal.private-notes { border-inline-start: 3px solid var(--rm-red); }
+
+/* Density: Compact (My account → Density; html[data-density], set before first paint).
+   Only vertical space changes — no font size, column width or white-space, so the
+   list decisions in HANDOFF.md hold. Table rows tighten on desktop only: on a phone
+   the row is the tap target for its checkbox and menu. */
+[data-density="compact"] {
+  #history div.journal { margin-block-end: 8px; padding: 10px 14px; }
+  #history div.journal .wiki p { margin-block: .35em; }
+  @media (min-width: 900px) {
+    table.list th, .table-list-header { padding-block: 6px; }
+    table.list td { padding-block: 4px; }
+    table.list td.checkbox, table.list th.checkbox { padding-block: 0; }
+    #issue_tree table.list td, #relations table.list td { padding-block: 3px; }
+  }
+}
 div.journal .note-header, div.journal h4.note-header { border: 0; background: none; color: var(--rm-muted); font-size: .8125rem; font-weight: 400; }
 div.journal ul.details, .journal ul.details { color: var(--rm-muted); font-size: .8125rem; }
 
@@ -1269,8 +1284,13 @@ div.tabs-buttons button { background: var(--rm-surface); border: 1px solid var(-
 }
 .rm-scheme-dot[aria-checked="true"] { box-shadow: 0 0 0 2px var(--rm-surface), 0 0 0 4px var(--rm-accent);
 }
-#rm-layout .rm-side-options { display: flex; gap: .5rem;
+#rm-layout .rm-side-options, #rm-density .rm-side-options { display: flex; gap: .5rem;
 }
+#rm-density .rm-scheme-hint { margin: .5rem 0 0; font-size: .75rem; color: var(--rm-muted); }
+.rm-density-preview { display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 46px; padding: 5px 7px; border-radius: var(--rm-r-sm); background: var(--rm-bg); }
+.rm-density-preview.rm-density-compact { gap: 3px; }
+.rm-density-preview i { display: block; height: 4px; border-radius: 2px; background: var(--rm-border-2); }
+.rm-density-preview i:first-child { background: var(--rm-accent); }
 .rm-side-option {
   height: auto;
   margin: 0;

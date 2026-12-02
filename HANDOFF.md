@@ -79,6 +79,17 @@ repository, search and admin pages were not looked at individually.
   inline positions in JS; that fights core's Stimulus Gantt and was not ported.
 - **Browser floor is 2024** (`@layer`, `light-dark()`, nesting, `:has()`); no fallbacks.
 
+## UX brief (`TASKS.MD` on `main`) — status on this branch
+
+The brief was written for the Redmine 6 theme; items are ported here one at a time.
+
+- **P1 Density — done 2026-12-02.** `html[data-density="compact"]`, key `rm-density`, set in
+  the early script; control on My account (`initDensitySettings`). List rows 41px → 31px,
+  journal padding 16/20 → 10/14. Table rows are tightened at ≥900px only — on a phone the
+  row is the tap target. No font, width or `white-space` change.
+- **P2 phone issue rows** — not started; conflicts with "subjects stay on one line" above,
+  ask first. **P2 live preview**, **P3 dialogs/attachments** — not started.
+
 ## Open
 
 1. **Stable release** — `v2.0.0` once items 2–5 are done; until then tag betas from

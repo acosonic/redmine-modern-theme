@@ -47,6 +47,8 @@ had the general treatment. Reports and screenshots are welcome in the
   account menu. Or search **all ~1,250 Gogh palettes** by name and pick an accent.
 - Sidebar on the left (default) or the right — choose on **My account**; collapse it with
   Redmine's own button.
+- Density: **Comfortable** (default) or **Compact** on **My account** — Compact tightens
+  rows in lists and the issue history on desktop; text size stays the same. Saved per browser.
 - Sticky top bar, header and project tab bar on desktop; sticky sidebar that falls back to
   scrolling with the page when it is taller than the window.
 - Priority arrows and a colour dot per tracker in issue lists and on the issue page.

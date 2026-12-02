@@ -29,6 +29,8 @@
   }
   // Sidebar side (see initSidebarSettings) — desktop only, the CSS ignores it on mobile
   if (get('rm-sidebar-side') === 'right') root.setAttribute('data-sidebar', 'right');
+  // Density (see initDensitySettings): rows are tighter before the first paint
+  if (get('rm-density') === 'compact') root.setAttribute('data-density', 'compact');
 }());
 
 /* ── REST runs after DOM is ready ──────────────────────────── */
@@ -560,6 +562,66 @@
     prefsBox.parentNode.insertBefore(box, prefsBox.nextSibling);
   }
 
+  /* ── DENSITY ─────────────────────────────────────────────── */
+  // My account: Comfortable (default) or Compact rows in lists and issue history
+  function initDensitySettings() {
+    if (!document.body.classList.contains('controller-my') ||
+        !document.body.classList.contains('action-account')) return;
+    if (qs('#rm-density')) return; // idempotent
+    var prefs = qs('#pref_comments_sorting');
+    var prefsBox = prefs && prefs.closest('fieldset');
+    if (!prefsBox) return;
+
+    var box = document.createElement('fieldset');
+    box.className = 'box';
+    box.id = 'rm-density';
+    var legend = document.createElement('legend');
+    legend.textContent = 'Density';
+    box.appendChild(legend);
+    var row = document.createElement('div');
+    row.className = 'rm-side-options';
+    row.setAttribute('role', 'radiogroup');
+    row.setAttribute('aria-label', 'Density');
+    var current = document.documentElement.getAttribute('data-density') === 'compact' ? 'compact' : 'comfortable';
+    [['comfortable', 'Comfortable'], ['compact', 'Compact']].forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rm-side-option rm-density-option';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('data-density-value', o[0]);
+      b.setAttribute('aria-checked', o[0] === current ? 'true' : 'false');
+      var pv = document.createElement('span');
+      pv.className = 'rm-density-preview rm-density-' + o[0];
+      pv.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < (o[0] === 'compact' ? 5 : 3); i++) pv.appendChild(document.createElement('i'));
+      b.appendChild(pv);
+      b.appendChild(document.createTextNode(o[1]));
+      b.addEventListener('click', function () {
+        if (o[0] === 'compact') {
+          document.documentElement.setAttribute('data-density', 'compact');
+          store.set('rm-density', 'compact');
+        } else {
+          document.documentElement.removeAttribute('data-density');
+          store.del('rm-density');
+        }
+        qsa('.rm-density-option').forEach(function (x) {
+          x.setAttribute('aria-checked', x.getAttribute('data-density-value') === o[0] ? 'true' : 'false');
+        });
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    var hint = document.createElement('p');
+    hint.className = 'rm-scheme-hint';
+    hint.textContent = 'Compact tightens rows in lists and the issue history; text size stays the same. Saved in this browser only.';
+    box.appendChild(hint);
+    prefsBox.parentNode.insertBefore(box, prefsBox.nextSibling);
+  }
+
+  /* ── ISSUE FILTERS: SUMMARY WHEN COLLAPSED ───────────────── */
+  /* Core's Filters fieldset already collapses (toggleFieldset on its legend). Collapsed,
+     it says nothing about what is filtered; this adds a one-line summary that reopens
+     it, makes the legend keyboard-operable, and remembers the state per browser. */
   // My account: every scheme as a preview card, next to Redmine's own Preferences
   function initSchemeSettings() {
     if (!document.body.classList.contains('controller-my') ||
@@ -872,6 +934,7 @@
     initSchemePicker();
     initSchemeSettings();
     initSidebarSettings();
+    initDensitySettings();
     initSidebarFit();
     initSelectionCaret();
     initListHeaders();
