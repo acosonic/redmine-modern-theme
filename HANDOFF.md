@@ -87,6 +87,15 @@ The brief was written for the Redmine 6 theme; items are ported here one at a ti
   the early script; control on My account (`initDensitySettings`). List rows 41px → 31px,
   journal padding 16/20 → 10/14. Table rows are tightened at ≥900px only — on a phone the
   row is the tap target. No font, width or `white-space` change.
+- **P1 Filter summary — done 2026-12-02.** Core 7 already collapses the Filters fieldset
+  (`toggleFieldset`); `initFilterSummary` adds the one-line summary button, makes the legend
+  a keyboard button with `aria-expanded`, and remembers the state (`rm-filters-collapsed`).
+  Issue list only (`controller-issues action-index`). Trap hit: core's toggle is jQuery
+  `.toggle()`, which *shows* a block a stylesheet is hiding — remove the pre-paint
+  `data-rm-filters` attribute before calling it. Core builds the filter rows in its own
+  ready handler, so the summary is re-read by a MutationObserver on `#filters-table`.
+  Remembered state overrides core's default both ways (a saved query opens collapsed in
+  core; with `rm-filters-collapsed=0` it opens expanded).
 - **P2 phone issue rows** — not started; conflicts with "subjects stay on one line" above,
   ask first. **P2 live preview**, **P3 dialogs/attachments** — not started.
 

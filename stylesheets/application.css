@@ -962,6 +962,28 @@ tr.idnt-9 :is(td.subject, td.name) { padding-inline-start: 160px; } tr.idnt-9 :i
 /* Query form */
 #query_form_content { font-size: .8125rem; }
 #query_form_content > fieldset { padding-block: 8px; }
+/* Collapsed Filters: one line saying what is filtered; it reopens them (theme.js) */
+.rm-filter-summary {
+  display: block;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--rm-r-sm);
+  background: none;
+  color: var(--rm-muted);
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.rm-filter-summary:hover { background: var(--rm-accent-soft); color: var(--rm-fg); }
+.rm-filter-summary[hidden] { display: none; }
+#filters > legend:focus-visible { outline: 2px solid var(--rm-ring); outline-offset: 2px; border-radius: var(--rm-r-sm); }
+/* Remembered as collapsed: hidden until the script has collapsed core's fieldset */
+[data-rm-filters="collapsed"] .controller-issues.action-index #query_form fieldset#filters > div { display: none; }
 #query_form_with_buttons > p.buttons { display: flex; gap: 14px; margin-block: 12px 16px; font-size: .8125rem; }
 .query-totals { color: var(--rm-muted); }
 

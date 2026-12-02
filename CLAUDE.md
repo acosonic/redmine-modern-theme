@@ -68,7 +68,8 @@ python3 -I src/gen-schemes.py /path/to/themes.json          # --check = report o
 Storage keys are the same as on the Redmine 6 branch (`rm-dark`, `rm-scheme`,
 `rm-scheme-gogh`, `rm-scheme-recent`, `rm-scheme-dark/-light`, `rm-sidebar-side`,
 `rm-open-<section>`), so a site upgraded from 6 to 7 keeps every user's choices.
-New on this branch: `rm-density` (`compact` or absent → `html[data-density]`).
+New on this branch: `rm-density` (`compact` or absent → `html[data-density]`) and
+`rm-filters-collapsed` (`1`/`0`, issue list only).
 Mode is `html.dark-mode` / `html.light-mode` (sets `color-scheme`); with no stored choice
 the early script follows the OS.
 

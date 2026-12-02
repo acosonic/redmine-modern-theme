@@ -31,6 +31,9 @@
   if (get('rm-sidebar-side') === 'right') root.setAttribute('data-sidebar', 'right');
   // Density (see initDensitySettings): rows are tighter before the first paint
   if (get('rm-density') === 'compact') root.setAttribute('data-density', 'compact');
+  // Issue filters remembered as collapsed (see initFilterSummary): the CSS hides them
+  // until the script collapses core's fieldset properly, so the page does not jump
+  if (get('rm-filters-collapsed') === '1') root.setAttribute('data-rm-filters', 'collapsed');
 }());
 
 /* ── REST runs after DOM is ready ──────────────────────────── */
@@ -622,6 +625,107 @@
   /* Core's Filters fieldset already collapses (toggleFieldset on its legend). Collapsed,
      it says nothing about what is filtered; this adds a one-line summary that reopens
      it, makes the legend keyboard-operable, and remembers the state per browser. */
+  var NO_VALUE_OPS = ['o', 'c', '*', '!*', 't', 'ld', 'nd', 'w', 'lw', 'nw', 'l2w', 'm', 'lm', 'nm', 'y', '!p', '*o', '!o'];
+  function filterSummaryText(table) {
+    var parts = [];
+    qsa('.filter', table).forEach(function (row) {
+      var cb = qs('.field input[type="checkbox"]', row);
+      var label = qs('.field label', row);
+      if (!cb || !cb.checked || !label) return;
+      var name = label.textContent.trim();
+      var op = qs('.operator select', row);
+      var opValue = op ? op.value : '=';
+      var opText = op && op.selectedOptions[0] ? op.selectedOptions[0].textContent.trim() : '';
+      var values = [];
+      qsa('.values .value', row).forEach(function (el) {
+        if (el.disabled) return;
+        if (el.tagName === 'SELECT') {
+          Array.from(el.selectedOptions).forEach(function (o) {
+            var t = o.textContent.trim();
+            if (t) values.push(t);
+          });
+        } else if (el.value) {
+          values.push(el.value);
+        }
+      });
+      if (values.length > 3) values = values.slice(0, 3).concat('+' + (values.length - 3));
+      var text;
+      if (NO_VALUE_OPS.indexOf(opValue) !== -1 || !values.length) {
+        if (!opText) return;
+        text = name + ': ' + opText;
+      } else if (opValue === '=') {
+        text = name + ': ' + values.join(', ');
+      } else {
+        text = name + ' ' + opText + ' ' + values.join(', ');
+      }
+      parts.push(text);
+    });
+    return parts.length ? parts.join(' · ') : 'No filters selected';
+  }
+
+  function initFilterSummary() {
+    var root = document.documentElement;
+    var done = function () { root.removeAttribute('data-rm-filters'); };
+    var body = document.body;
+    if (!body.classList.contains('controller-issues') || !body.classList.contains('action-index')) return done();
+    var fieldset = qs('#query_form fieldset#filters.collapsible');
+    var legend = fieldset && qs('legend', fieldset);
+    var content = fieldset && qs(':scope > div', fieldset);
+    var table = fieldset && qs('#filters-table', fieldset);
+    if (!legend || !content || !table || typeof window.toggleFieldset !== 'function') return done();
+    if (qs('.rm-filter-summary', fieldset)) return done(); // idempotent
+
+    if (!content.id) content.id = 'rm-filters-content';
+    var collapsed = function () { return fieldset.classList.contains('collapsed'); };
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rm-filter-summary rm-plain';
+    btn.setAttribute('aria-controls', content.id);
+    btn.title = 'Show filters';
+    fieldset.insertBefore(btn, content);
+
+    legend.setAttribute('role', 'button');
+    legend.setAttribute('tabindex', '0');
+    legend.setAttribute('aria-controls', content.id);
+
+    var sync = function () {
+      var c = collapsed();
+      legend.setAttribute('aria-expanded', c ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', c ? 'false' : 'true');
+      btn.hidden = !c;
+      if (c) btn.textContent = filterSummaryText(table);
+    };
+
+    // Let the CSS go first — core's toggle is jQuery's, which would *show* a block the
+    // stylesheet is hiding — then apply the remembered state through core's own toggle.
+    // Both happen in this task, so nothing is painted in between.
+    done();
+    var stored = store.get('rm-filters-collapsed');
+    if ((stored === '1' && !collapsed()) || (stored === '0' && collapsed())) window.toggleFieldset(legend);
+    sync();
+
+    // Core builds the filter rows in its own ready handler, and adds or removes rows
+    // later; the observer watches this one table only
+    new MutationObserver(function () { if (collapsed()) sync(); })
+      .observe(table, { childList: true });
+
+    // Core toggles in the legend's inline onclick, which runs before this listener
+    legend.addEventListener('click', function () {
+      store.set('rm-filters-collapsed', collapsed() ? '1' : '0');
+      sync();
+    });
+    legend.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      legend.click();
+    });
+    btn.addEventListener('click', function () {
+      legend.click();
+      legend.focus();
+    });
+  }
+
   // My account: every scheme as a preview card, next to Redmine's own Preferences
   function initSchemeSettings() {
     if (!document.body.classList.contains('controller-my') ||
@@ -935,6 +1039,7 @@
     initSchemeSettings();
     initSidebarSettings();
     initDensitySettings();
+    initFilterSummary();
     initSidebarFit();
     initSelectionCaret();
     initListHeaders();
