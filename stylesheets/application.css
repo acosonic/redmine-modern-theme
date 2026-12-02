@@ -871,6 +871,38 @@ fieldset.collapsible > legend { text-transform: none; letter-spacing: 0; font-si
 }
 .tabular label:is(.floating, .block, .inline) { line-height: 2; }
 .jstBlock .wiki-preview { padding: 10px 12px; border-radius: var(--rm-r); background: var(--rm-surface); }
+/* Side by side (theme.js initSplitPreview): text and core's rendered preview together.
+   Two columns when the editor itself is wide enough, otherwise the preview goes below. */
+.rm-split-tab { margin-inline-start: 6px; }
+.rm-split-toggle {
+  padding: 4px 10px;
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-r-sm);
+  background: var(--rm-surface);
+  color: var(--rm-muted);
+  font: inherit;
+  font-size: .8125rem;
+  cursor: pointer;
+}
+.rm-split-toggle:hover { color: var(--rm-fg); border-color: var(--rm-border-2); }
+.rm-split-toggle[aria-pressed="true"] { background: var(--rm-accent-soft); border-color: var(--rm-ring); color: var(--rm-fg); }
+.jstBlock.rm-split {
+  container-type: inline-size;
+  .jstTabs li:has(> .tab-edit, > .tab-preview) { display: none; }
+  .jstEditor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .jstEditor textarea { inline-size: 100%; max-inline-size: none; }
+  .wiki-preview {
+    inline-size: auto;
+    min-block-size: 3em;
+    border: 1px solid var(--rm-border);
+    overflow: auto;
+  }
+  .wiki-preview:empty::before { content: 'Preview'; color: var(--rm-muted); font-style: italic; }
+  @container (min-width: 760px) {
+    .jstEditor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .wiki-preview { max-block-size: 70vh; }
+  }
+}
 /* A checkbox or radio is its native size, at the start of the field column. */
 .tabular input[type="checkbox"], .tabular input[type="radio"] { inline-size: auto; margin-block: 10px; }
 .tabular label.floating input, .tabular label.block input, .tabular label.inline input, .check_box_group input { margin-block: 0; }

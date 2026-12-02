@@ -51,6 +51,9 @@ had the general treatment. Reports and screenshots are welcome in the
   rows in lists and the issue history on desktop; text size stays the same. Saved per browser.
 - Collapsed issue filters say what is filtered — `Status: open · Assignee: << me >>` —
   and the line reopens them; open or collapsed is remembered per browser.
+- **Side by side** in every text editor: the text and Redmine's own rendered preview
+  together — next to each other when there is room, stacked on a phone. The preview
+  refreshes after a pause in typing. Remembered per browser.
 - Sticky top bar, header and project tab bar on desktop; sticky sidebar that falls back to
   scrolling with the page when it is taller than the window.
 - Priority arrows and a colour dot per tracker in issue lists and on the issue page.

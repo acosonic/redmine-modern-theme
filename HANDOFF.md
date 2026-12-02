@@ -96,8 +96,19 @@ The brief was written for the Redmine 6 theme; items are ported here one at a ti
   ready handler, so the summary is re-read by a MutationObserver on `#filters-table`.
   Remembered state overrides core's default both ways (a saved query opens collapsed in
   core; with `rm-filters-collapsed=0` it opens expanded).
+- **P2 Live preview — done 2026-12-02.** "Side by side" button in the editor's tab row
+  (`initSplitPreview`, key `rm-preview-split`). The theme renders nothing: it presses
+  core's Preview tab (`a.tab-preview`, request made by `application-legacy.js`) 800ms
+  after typing stops, one request at a time, none for empty text, none for an editor that
+  is hidden until it gets focus. Two columns by container query (editor ≥ 760px), else
+  stacked. Traps: at page load core binds its Preview handler *after* `init()`, so the
+  first refresh is deferred with `setTimeout 0`; core's tab handlers add `.hidden` to the
+  textarea and toolbar and pin the preview's height inline — `splitShowAll` undoes both.
+  This is more requests than core makes on its own (one per typing pause); the brief's
+  "no extra requests" was read as "only core's mechanism".
+  Not checked: CKEditor-style plugins, the Ctrl+Shift+P shortcut, a failed preview request.
 - **P2 phone issue rows** — not started; conflicts with "subjects stay on one line" above,
-  ask first. **P2 live preview**, **P3 dialogs/attachments** — not started.
+  ask first. **P3 dialogs/attachments** — not started.
 
 ## Open
 

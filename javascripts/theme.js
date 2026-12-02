@@ -726,6 +726,124 @@
     });
   }
 
+  /* ── EDITOR: PREVIEW NEXT TO THE TEXT ────────────────────── */
+  /* Core's editor has Edit / Preview tabs; Preview posts the text to Redmine and shows
+     the rendered HTML. "Side by side" keeps both panes on screen and refreshes the
+     preview by pressing core's own Preview tab after a pause in typing — the theme
+     renders nothing itself and makes no request of its own. One request at a time:
+     a newer text waits for the answer to the older one. */
+  var SPLIT_KEY = 'rm-preview-split';
+  var SPLIT_DELAY = 800;
+  function splitParts(block) {
+    return {
+      area: qs('.jstEditor textarea', block),
+      preview: qs('.jstEditor .wiki-preview', block),
+      tools: qs('.jstElements', block),
+      edit: qs('.jstTabs a.tab-edit', block),
+      tab: qs('.jstTabs a.tab-preview', block)
+    };
+  }
+  // Core's tab handlers hide one pane; in split mode all three stay.
+  function splitShowAll(block) {
+    var p = splitParts(block);
+    [p.area, p.preview, p.tools].forEach(function (el) { if (el) el.classList.remove('hidden'); });
+    if (p.preview) p.preview.removeAttribute('style'); // core pins it to the textarea's height
+  }
+  function splitRefresh(block) {
+    var p = splitParts(block);
+    if (!p.area || !p.tab || !block.classList.contains('rm-split')) return;
+    if (block.rmPending) { block.rmDirty = true; return; }
+    if (block.rmSent === p.area.value) return;
+    if (!p.area.value.trim()) { // nothing to render: no request
+      block.rmSent = p.area.value;
+      p.preview.textContent = '';
+      return;
+    }
+    block.rmSent = p.area.value;
+    block.rmPending = true;
+    // Safety net if the answer never comes (and the only timer without jQuery events)
+    clearTimeout(block.rmGuard);
+    block.rmGuard = setTimeout(function () { splitAnswered(block); }, 10000);
+    p.tab.click();
+    splitShowAll(block);
+  }
+  function splitAnswered(block) {
+    clearTimeout(block.rmGuard);
+    block.rmPending = false;
+    if (block.rmDirty) { block.rmDirty = false; splitRefresh(block); }
+  }
+  function splitApply(block, on) {
+    var p = splitParts(block);
+    var btn = qs('.rm-split-toggle', block);
+    if (!p.area || !p.preview || !btn) return;
+    block.classList.toggle('rm-split', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) {
+      splitShowAll(block);
+      // Deferred: at page load core binds its Preview request after this script runs.
+      // A hidden editor waits for focus.
+      setTimeout(function () { if (p.area.offsetParent) splitRefresh(block); }, 0);
+    } else {
+      clearTimeout(block.rmTimer);
+      block.rmSent = null;
+      if (p.edit && !p.edit.classList.contains('selected')) p.edit.click();
+      else p.preview.classList.add('hidden');
+    }
+  }
+  function splitSetup(block) {
+    if (!block || qs('.rm-split-toggle', block)) return; // idempotent
+    var p = splitParts(block);
+    var list = qs('.jstTabs ul', block);
+    if (!p.area || !p.preview || !p.tab || !p.tab.getAttribute('data-url') || !list) return;
+    var li = document.createElement('li');
+    li.className = 'rm-split-tab';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rm-split-toggle rm-plain';
+    btn.textContent = 'Side by side';
+    btn.title = 'Show the preview next to the text';
+    btn.setAttribute('aria-pressed', 'false');
+    li.appendChild(btn);
+    list.insertBefore(li, qs('li.tab-elements', list));
+    btn.addEventListener('click', function () {
+      var on = !block.classList.contains('rm-split');
+      if (on) store.set(SPLIT_KEY, '1'); else store.del(SPLIT_KEY);
+      qsa('.jstBlock').forEach(function (b) { splitSetup(b); splitApply(b, on); });
+      p.area.focus();
+    });
+    p.area.addEventListener('input', function () {
+      if (!block.classList.contains('rm-split')) return;
+      clearTimeout(block.rmTimer);
+      block.rmTimer = setTimeout(function () { splitRefresh(block); }, SPLIT_DELAY);
+    });
+    // A keyboard shortcut of core's can still press the tabs: keep both panes
+    qs('.jstTabs', block).addEventListener('click', function () {
+      if (block.classList.contains('rm-split')) splitShowAll(block);
+    });
+    if (store.get(SPLIT_KEY) === '1') splitApply(block, true);
+  }
+  function initSplitPreview() {
+    qsa('.jstBlock').forEach(splitSetup);
+    if (document.documentElement.rmSplitBound) return;
+    document.documentElement.rmSplitBound = true;
+    // Editors that appear later (edit a note, quote, inline description) or were hidden
+    document.addEventListener('focusin', function (e) {
+      var block = e.target.closest && e.target.matches('textarea') && e.target.closest('.jstBlock');
+      if (!block) return;
+      splitSetup(block);
+      if (block.classList.contains('rm-split')) splitRefresh(block);
+    });
+    var $ = window.jQuery;
+    if ($) {
+      $(document).on('ajaxComplete', function (ev, xhr, opts) {
+        qsa('.jstBlock.rm-split').forEach(function (block) {
+          var tab = qs('.jstTabs a.tab-preview', block);
+          if (block.rmPending && tab && opts && opts.url === tab.getAttribute('data-url')) splitAnswered(block);
+        });
+      });
+    }
+  }
+
   // My account: every scheme as a preview card, next to Redmine's own Preferences
   function initSchemeSettings() {
     if (!document.body.classList.contains('controller-my') ||
@@ -1040,6 +1158,7 @@
     initSidebarSettings();
     initDensitySettings();
     initFilterSummary();
+    initSplitPreview();
     initSidebarFit();
     initSelectionCaret();
     initListHeaders();
