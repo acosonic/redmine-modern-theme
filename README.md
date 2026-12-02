@@ -136,6 +136,20 @@ All taken on Redmine 7.0.3 with the theme's test data.
 |---|---|
 | ![Gantt, dark](screenshots/dark-gantt.png) | ![Scheme picker](screenshots/dark-scheme-picker.png) |
 
+**Working with issues and text**
+
+| Compact density, collapsed filters with a summary | Density on My account |
+|---|---|
+| ![Compact issue list with filter summary](screenshots/light-issues-compact.png) | ![Density setting](screenshots/light-density-setting.png) |
+
+| Editor: text and preview side by side | Attachment enlarged in place |
+|---|---|
+| ![Side-by-side editor preview](screenshots/light-editor-split.png) | ![Attachment lightbox, dark](screenshots/dark-lightbox.png) |
+
+A dialog (new member):
+
+![New member dialog](screenshots/light-dialog.png)
+
 **Colour schemes**
 
 | Dracula | Nord |
@@ -152,9 +166,9 @@ The four schemes used last sit in the account menu:
 
 **Phone**
 
-| Issue | Issue list, dark | Menu, dark |
-|---|---|---|
-| ![Issue on a phone](screenshots/mobile-light-issue.png) | ![Issue list on a phone](screenshots/mobile-dark-issues.png) | ![Flyout menu on a phone](screenshots/mobile-dark-menu.png) |
+| Issue | Issue list | Issue list, dark | Menu, dark |
+|---|---|---|---|
+| ![Issue on a phone](screenshots/mobile-light-issue.png) | ![Issue list on a phone](screenshots/mobile-light-issues.png) | ![Issue list on a phone, dark](screenshots/mobile-dark-issues.png) | ![Flyout menu on a phone](screenshots/mobile-dark-menu.png) |
 
 ## Author
 
