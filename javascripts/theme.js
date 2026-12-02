@@ -844,6 +844,105 @@
     }
   }
 
+  /* ── ATTACHMENTS: ENLARGE A THUMBNAIL IN PLACE ───────────── */
+  /* A thumbnail links to the attachment's own page. A plain click opens the image in a
+     native <dialog> instead (Escape, focus trap and focus return come with it); any
+     modified click, and the file name / download links, behave as in core. The image
+     shown is the file's own download URL, read from the row above the thumbnails —
+     without that link the click is left alone. */
+  var lightbox = null;
+  function lightboxItems(group) {
+    var scope = group.closest('.attachments') || group;
+    return qsa('.thumbnail a', group).map(function (a) {
+      var m = /\/attachments\/(\d+)(?:[/?#]|$)/.exec(a.getAttribute('href') || '');
+      var dl = m && qs('a.icon-download[href*="/attachments/download/' + m[1] + '/"]', scope);
+      var img = qs('img', a);
+      return dl ? { link: a, page: a.href, src: dl.href, name: (img && img.alt) || a.parentNode.title || '' } : null;
+    }).filter(Boolean);
+  }
+  function lightboxBuild() {
+    var d = document.createElement('dialog');
+    d.className = 'rm-lightbox';
+    d.setAttribute('aria-labelledby', 'rm-lightbox-name');
+    var bar = document.createElement('div');
+    bar.className = 'rm-lightbox-bar';
+    var name = document.createElement('span');
+    name.className = 'rm-lightbox-name';
+    name.id = 'rm-lightbox-name';
+    var count = document.createElement('span');
+    count.className = 'rm-lightbox-count';
+    var mk = function (tag, cls, text, label) {
+      var e = document.createElement(tag);
+      e.className = cls;
+      if (tag === 'button') e.type = 'button';
+      if (text) e.textContent = text;
+      if (label) { e.setAttribute('aria-label', label); e.title = label; }
+      return e;
+    };
+    var prev = mk('button', 'rm-lightbox-prev', '‹', 'Previous image');
+    var next = mk('button', 'rm-lightbox-next', '›', 'Next image');
+    var page = mk('a', 'rm-lightbox-page', 'Details');
+    var dl = mk('a', 'rm-lightbox-dl', 'Download');
+    var close = mk('button', 'rm-lightbox-close', '', 'Close');
+    [name, count, prev, next, page, dl, close].forEach(function (e) { bar.appendChild(e); });
+    var stage = document.createElement('div');
+    stage.className = 'rm-lightbox-stage';
+    var img = document.createElement('img');
+    stage.appendChild(img);
+    d.appendChild(bar);
+    d.appendChild(stage);
+    document.body.appendChild(d);
+    var box = { el: d, items: [], at: 0 };
+    box.show = function (i) {
+      box.at = i;
+      var it = box.items[i];
+      img.alt = it.name;
+      img.src = it.src;
+      name.textContent = it.name;
+      page.href = it.page;
+      dl.href = it.src;
+      var many = box.items.length > 1;
+      count.textContent = many ? (i + 1) + ' / ' + box.items.length : '';
+      prev.hidden = next.hidden = !many;
+      prev.disabled = i === 0;
+      next.disabled = i === box.items.length - 1;
+    };
+    var step = function (n) {
+      var i = box.at + n;
+      if (i >= 0 && i < box.items.length) box.show(i);
+    };
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    close.addEventListener('click', function () { d.close(); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+    // A click on the dimmed area around the dialog closes it
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('close', function () { img.removeAttribute('src'); });
+    return box;
+  }
+  function initLightbox() {
+    if (document.documentElement.rmLightboxBound) return; // one delegated listener
+    document.documentElement.rmLightboxBound = true;
+    if (!window.HTMLDialogElement) return;
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('div.thumbnails .thumbnail a');
+      if (!a) return;
+      var items = lightboxItems(a.closest('div.thumbnails'));
+      var at = items.findIndex(function (it) { return it.link === a; });
+      if (at === -1) return;
+      e.preventDefault();
+      if (!lightbox) lightbox = lightboxBuild();
+      lightbox.items = items;
+      lightbox.show(at);
+      lightbox.el.showModal();
+      qs('.rm-lightbox-close', lightbox.el).focus(); // never disabled, unlike Previous / Next
+    });
+  }
+
   // My account: every scheme as a preview card, next to Redmine's own Preferences
   function initSchemeSettings() {
     if (!document.body.classList.contains('controller-my') ||
@@ -1159,6 +1258,7 @@
     initDensitySettings();
     initFilterSummary();
     initSplitPreview();
+    initLightbox();
     initSidebarFit();
     initSelectionCaret();
     initListHeaders();

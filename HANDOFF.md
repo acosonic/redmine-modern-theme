@@ -115,6 +115,12 @@ The brief was written for the Redmine 6 theme; items are ported here one at a ti
   button; close button 40px at ≤899px, with a focus ring. jQuery UI's focus handling is
   untouched. Seen live: watchers, new version, new member, CSV export. Not seen: new
   category, editor dialogs, plugin dialogs.
+- **P3 Attachments — done 2026-12-02.** Thumbnail tiles in tokens. `initLightbox`: one
+  delegated click listener; a plain click on `div.thumbnails .thumbnail a` opens a native
+  `<dialog class="rm-lightbox">` (Escape, focus trap and focus return are the browser's).
+  The image is the row's own download URL (`a.icon-download[href*="/attachments/download/ID/"]`);
+  no such link → the click is not intercepted. Modified clicks and the file-name /
+  download links are core's. Test images are attached to issue #1 in the dev database.
 
 ## Open
 

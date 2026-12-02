@@ -1733,6 +1733,76 @@ div.modal { background: var(--rm-surface); padding: 0; }
   }
   .ui-dialog .ui-dialog-titlebar-close::before { inset: 14px; }
 }
+
+/* Attachment thumbnails: tiles in the theme's colours, each image at its own ratio */
+div.thumbnails { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+div.thumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 64px;
+  min-block-size: 64px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-r);
+  background: var(--rm-surface-2);
+}
+div.thumbnail:hover, div.thumbnail:focus-within { border-color: var(--rm-ring); }
+div.thumbnail a { display: block; border-radius: var(--rm-r-sm); }
+div.thumbnail img { display: block; margin: 0; border-radius: var(--rm-r-sm); }
+
+/* Enlarged image (theme.js initLightbox): a native <dialog>, so Escape, focus trap and
+   focus return are the browser's. */
+dialog.rm-lightbox {
+  inline-size: fit-content;
+  min-inline-size: min(320px, calc(100vw - 16px));
+  max-inline-size: calc(100vw - 16px);
+  max-block-size: calc(100dvh - 16px);
+  padding: 0;
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-r-md);
+  background: var(--rm-surface);
+  color: var(--rm-fg);
+  box-shadow: var(--rm-shadow-lg);
+  overflow: hidden;
+}
+dialog.rm-lightbox[open] { display: flex; flex-direction: column; }
+dialog.rm-lightbox::backdrop { background: rgb(0 0 0 / .55); }  /* same black as .ui-widget-overlay */
+.rm-lightbox-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 8px 16px;
+  border-block-end: 1px solid var(--rm-border);
+  background: var(--rm-surface-2);
+}
+.rm-lightbox-name { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: .9375rem; }
+.rm-lightbox-count { color: var(--rm-muted); font-size: .8125rem; white-space: nowrap; }
+.rm-lightbox-bar a, .rm-lightbox-bar button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 34px;
+  block-size: 34px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--rm-r);
+  background: none;
+  color: var(--rm-fg);
+  font: 500 .8125rem/1 var(--rm-font);
+  text-decoration: none;
+  cursor: pointer;
+}
+.rm-lightbox-bar a { border-color: var(--rm-border-2); background: var(--rm-surface); }
+.rm-lightbox-bar :is(a, button):hover { background: color-mix(in srgb, var(--rm-fg) 10%, transparent); }
+.rm-lightbox-bar button[disabled] { opacity: .4; cursor: default; }
+.rm-lightbox-close::before { content: ''; inline-size: 12px; block-size: 12px; background: currentColor; mask: var(--rm-i-close) center / contain no-repeat; }
+.rm-lightbox-stage { flex: 1 1 auto; min-block-size: 0; display: flex; align-items: center; justify-content: center; padding: 12px; overflow: auto; }
+.rm-lightbox-stage img { display: block; max-inline-size: 100%; max-block-size: calc(100dvh - 110px); object-fit: contain; border-radius: var(--rm-r-sm); }
+@media (max-width: 599px) { .rm-lightbox-bar a { display: none; } .rm-lightbox-bar a.rm-lightbox-dl { display: inline-flex; } }
 .ui-state-default, .ui-widget-content .ui-state-default { background: var(--rm-surface-2); border-color: var(--rm-border); color: var(--rm-fg); }
 .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus,
 .ui-state-active, .ui-widget-content .ui-state-active { background: var(--rm-accent-soft); border-color: var(--rm-accent); color: var(--rm-link); }

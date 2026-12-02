@@ -56,6 +56,8 @@ had the general treatment. Reports and screenshots are welcome in the
   refreshes after a pause in typing. Remembered per browser.
 - Dialogs (watchers, new version, new member, CSV export…) never outgrow the window: the
   title stays and the content scrolls; larger close button on phones.
+- Attachment thumbnails open enlarged in place — Escape or the close button to leave,
+  arrow keys for the next image, with **Details** and **Download** links.
 - Sticky top bar, header and project tab bar on desktop; sticky sidebar that falls back to
   scrolling with the page when it is taller than the window.
 - Priority arrows and a colour dot per tracker in issue lists and on the issue page.
