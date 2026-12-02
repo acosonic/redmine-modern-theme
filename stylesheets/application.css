@@ -1700,6 +1700,39 @@ table.list tr.issue td.tracker::before,
 }
 .ui-widget-overlay { background: #000; opacity: .45; }
 div.modal { background: var(--rm-surface); padding: 0; }
+/* Core's dialogs (watchers, version/category, members, CSV export…): one treatment.
+   The dialog never outgrows the window — the title stays, the content scrolls. */
+.ui-dialog.ui-widget {
+  display: flex;
+  flex-direction: column;
+  max-block-size: calc(100dvh - 24px);
+  max-inline-size: calc(100vw - 16px);
+}
+.ui-dialog .ui-dialog-titlebar { flex: none; }
+.ui-dialog .ui-dialog-content { flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ui-dialog .ui-dialog-title { font-size: .9375rem; }
+.ui-dialog .ui-dialog-titlebar-close:focus-visible { outline: 2px solid var(--rm-ring); outline-offset: 1px; }
+.ui-dialog p.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 14px 0; }
+/* Cancel is a link in core's markup; next to a submit button it reads as one */
+.ui-dialog p.buttons > a {
+  display: inline-flex;
+  align-items: center;
+  block-size: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--rm-border-2);
+  border-radius: var(--rm-r);
+  background: var(--rm-surface);
+  color: var(--rm-fg);
+  font: 500 .8125rem/1 var(--rm-font);
+  text-decoration: none;
+}
+.ui-dialog p.buttons > a:hover { background: var(--rm-surface-2); border-color: var(--rm-muted); }
+@media (max-width: 899px) {
+  .ui-dialog .ui-dialog-titlebar-close, .ui-dialog .ui-dialog-titlebar-close:hover {
+    inset-inline-end: 6px; inline-size: 40px; block-size: 40px; margin-block-start: -20px;
+  }
+  .ui-dialog .ui-dialog-titlebar-close::before { inset: 14px; }
+}
 .ui-state-default, .ui-widget-content .ui-state-default { background: var(--rm-surface-2); border-color: var(--rm-border); color: var(--rm-fg); }
 .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus,
 .ui-state-active, .ui-widget-content .ui-state-active { background: var(--rm-accent-soft); border-color: var(--rm-accent); color: var(--rm-link); }

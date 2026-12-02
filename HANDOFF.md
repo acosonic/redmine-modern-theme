@@ -108,7 +108,13 @@ The brief was written for the Redmine 6 theme; items are ported here one at a ti
   "no extra requests" was read as "only core's mechanism".
   Not checked: CKEditor-style plugins, the Ctrl+Shift+P shortcut, a failed preview request.
 - **P2 phone issue rows** — not started; conflicts with "subjects stay on one line" above,
-  ask first. **P3 dialogs/attachments** — not started.
+  ask first.
+- **P3 Dialogs — done 2026-12-02 (CSS only).** `.ui-dialog` is a flex column capped at
+  `100dvh - 24px`; `.ui-dialog-content` scrolls (before: "New member" was 677px tall in a
+  480px window). `p.buttons` is a flex row and core's Cancel link is drawn as a secondary
+  button; close button 40px at ≤899px, with a focus ring. jQuery UI's focus handling is
+  untouched. Seen live: watchers, new version, new member, CSV export. Not seen: new
+  category, editor dialogs, plugin dialogs.
 
 ## Open
 
