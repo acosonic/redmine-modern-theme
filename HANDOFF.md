@@ -8,7 +8,7 @@ The Redmine 6 history (production hosts, plugin audits, earlier decisions) is in
 ## State
 
 Branch `redmine-7`, pushed to GitHub on 2026-11-12 and released as the pre-release
-`v2.0.0-beta.1` (`main` keeps `v1.x` for Redmine 6). **Not deployed anywhere.** Started from
+`v2.0.0-beta.2` (`main` keeps `v1.x` for Redmine 6). **Not deployed anywhere.** Started from
 `main` at `346823f`; the first commit removes the Redmine 6 stylesheet and script.
 No production server runs Redmine 7 yet.
 
