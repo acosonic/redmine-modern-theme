@@ -58,6 +58,9 @@ had the general treatment. Reports and screenshots are welcome in the
   title stays and the content scrolls; larger close button on phones.
 - Attachment thumbnails open enlarged in place — Escape or the close button to leave,
   arrow keys for the next image, with **Details** and **Download** links.
+- On a phone the issue list is two-line rows — subject first, then number, tracker,
+  priority, status and the other columns of the query — with no sideways scrolling;
+  the header stays as a strip of sort links.
 - Sticky top bar, header and project tab bar on desktop; sticky sidebar that falls back to
   scrolling with the page when it is taller than the window.
 - Priority arrows and a colour dot per tracker in issue lists and on the issue page.

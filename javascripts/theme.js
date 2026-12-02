@@ -943,6 +943,27 @@
     });
   }
 
+  /* ── ISSUE LIST: COLUMN NAMES ON THE CELLS ───────────────── */
+  /* On a phone the issue list is drawn as two-line rows (application.css) and the
+     header no longer sits above each value; the cell carries its column's name so the
+     stylesheet can print "Updated: …". Text comes from the header cell, nothing else. */
+  function initIssueRowLabels() {
+    var body = document.body;
+    if (!body.classList.contains('controller-issues') || !body.classList.contains('action-index')) return;
+    qsa('table.list.issues').forEach(function (table) {
+      // The table's own header and rows only: a description column can hold tables too
+      var heads = table.tHead && table.tHead.rows[0] ? Array.from(table.tHead.rows[0].cells) : [];
+      qsa('tr.issue', table).forEach(function (row) {
+        if (row.closest('table') !== table) return;
+        if (row.children.length !== heads.length) return; // not the same columns: leave it
+        Array.from(row.children).forEach(function (td, i) {
+          var text = heads[i].textContent.trim();
+          if (text && !td.hasAttribute('data-rm-label')) td.setAttribute('data-rm-label', text);
+        });
+      });
+    });
+  }
+
   // My account: every scheme as a preview card, next to Redmine's own Preferences
   function initSchemeSettings() {
     if (!document.body.classList.contains('controller-my') ||
@@ -1259,6 +1280,7 @@
     initFilterSummary();
     initSplitPreview();
     initLightbox();
+    initIssueRowLabels();
     initSidebarFit();
     initSelectionCaret();
     initListHeaders();

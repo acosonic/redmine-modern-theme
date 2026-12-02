@@ -56,7 +56,8 @@ repository, search and admin pages were not looked at individually.
 ## Decisions carried over from the Redmine 6 theme
 
 - **Issue subjects stay on one line** (`td.subject { white-space: nowrap }`); wide lists
-  scroll sideways on purpose. Ask before changing.
+  scroll sideways on purpose. Ask before changing. Exception since 2026-12-02: on the issue
+  list page at ≤899px rows are two-line blocks (see the UX brief section).
 - **`.autoscroll` keeps a full-size scrollbar** — it is the only cue that columns continue.
 - **Project board is a grid**, not core's CSS columns; descriptions are clamped.
 - **Checkboxes and radios in `.tabular` are native size**, at the start of the field column.
@@ -107,8 +108,17 @@ The brief was written for the Redmine 6 theme; items are ported here one at a ti
   This is more requests than core makes on its own (one per typing pause); the brief's
   "no extra requests" was read as "only core's mechanism".
   Not checked: CKEditor-style plugins, the Ctrl+Shift+P shortcut, a failed preview request.
-- **P2 phone issue rows** — not started; conflicts with "subjects stay on one line" above,
-  ask first.
+- **P2 Phone issue rows — done 2026-12-02, ≤899px only (user's decision).** Issue list
+  page only (`.controller-issues.action-index table.list.issues`): the table is drawn as
+  blocks, each `tr.issue` a wrapping flex row — subject first (wraps), then the other
+  cells in query order; checkbox and "…" are absolutely placed 40px targets. The header
+  row stays as a horizontally scrolling strip so sorting still works. Labels
+  ("Updated: …") come from `data-rm-label`, copied from the header by
+  `initIssueRowLabels`. No whole-row navigation. Desktop keeps "subjects stay on one
+  line". Trap: a description column can contain tables — every selector uses `>` and
+  the script reads `table.tHead.rows[0]`, not `thead th`.
+  Not done: hiding a value fixed by the filter or grouping. Not seen: issue lists on
+  other pages (My page, version, search) — they are unchanged tables.
 - **P3 Dialogs — done 2026-12-02 (CSS only).** `.ui-dialog` is a flex column capped at
   `100dvh - 24px`; `.ui-dialog-content` scrolls (before: "New member" was 677px tall in a
   480px window). `p.buttons` is a flex row and core's Cancel link is drawn as a secondary

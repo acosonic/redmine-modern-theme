@@ -1088,6 +1088,81 @@ div.journal, .journals > div { border-color: var(--rm-border); }
 }
 #history div.journal.private-notes { border-inline-start: 3px solid var(--rm-red); }
 
+/* Phone (≤899px): the issue list as two-line rows instead of a table that scrolls
+   sideways — subject first, the other query columns beneath it. Issue list page only;
+   on desktop the "subjects stay on one line" decision in HANDOFF.md is unchanged.
+   Column labels come from the header via data-rm-label (theme.js initIssueRowLabels).
+   The header row stays, as a strip of sort links. */
+@media (max-width: 899px) {
+  .controller-issues.action-index table.list.issues {
+    display: block;
+    inline-size: 100%;
+    border: 0;
+    > thead, > tbody { display: block; }
+    > thead > tr { display: flex; align-items: center; gap: 2px; overflow-x: auto; border-block-end: 1px solid var(--rm-border); }
+    > thead > tr > th { flex: none; padding: 8px; border: 0; white-space: nowrap; }
+    > thead > tr > th.checkbox { inline-size: 36px; padding-inline: 0; text-align: center; }
+    > thead > tr > th.buttons { display: none; }
+
+    > tbody > tr.issue {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 12px;
+      padding: 10px 44px 10px 40px;
+      border-block-end: 1px solid var(--rm-border);
+    }
+    > tbody > tr.issue > td {
+      order: 5;
+      flex: none;
+      inline-size: auto;
+      max-inline-size: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--rm-muted);
+      font-size: .8125rem;
+      line-height: 1.5;
+      text-align: start;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    > tbody > tr.issue > td:empty { display: none; }
+    > tbody > tr.issue > td[data-rm-label]:not(.id, .tracker, .status, .priority, .subject, .project, .done_ratio, .checkbox, .buttons)::before {
+      content: attr(data-rm-label) ": ";
+    }
+    > tbody > tr.issue > td.subject {
+      order: 1;
+      flex: 1 0 100%;
+      max-inline-size: none;
+      color: var(--rm-fg);
+      font-size: .9375rem;
+      font-weight: 500;
+      line-height: 1.35;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      overflow: visible;
+    }
+    > tbody > tr.issue > td.id { order: 2; }
+    > tbody > tr.issue > td.id a::before { content: "#"; }
+    > tbody > tr.issue > td.project { order: 2; }
+    > tbody > tr.issue > td.tracker { order: 3; }
+    > tbody > tr.issue > td.priority { order: 3; }
+    > tbody > tr.issue > td.status { order: 4; }
+    > tbody > tr.issue > td:is(.priority, .status) { color: var(--rm-fg); }
+    > tbody > tr.issue > td:is(.checkbox, .buttons) { overflow: visible; position: absolute; inset-block-start: 4px; display: flex; align-items: center; justify-content: center; block-size: 40px; }
+    > tbody > tr.issue > td.checkbox { inset-inline-start: 0; inline-size: 40px; }
+    > tbody > tr.issue > td.buttons { inset-inline-end: 0; inline-size: 44px; }
+    > tbody > tr.issue > td.buttons a { display: flex; align-items: center; justify-content: center; inline-size: 40px; block-size: 40px; }
+    /* Group headings and full-width "block" columns (description, last notes) */
+    > tbody > tr:not(.issue) { display: block; }
+    > tbody > tr:not(.issue) > td { display: block; white-space: normal; }
+    > tbody > tr.issue > td.done_ratio table.progress { inline-size: 80px; margin: 0; }
+  }
+}
+
 /* Density: Compact (My account → Density; html[data-density], set before first paint).
    Only vertical space changes — no font size, column width or white-space, so the
    list decisions in HANDOFF.md hold. Table rows tighten on desktop only: on a phone
