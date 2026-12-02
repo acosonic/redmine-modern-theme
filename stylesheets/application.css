@@ -865,10 +865,12 @@ fieldset.collapsible > legend { text-transform: none; letter-spacing: 0; font-si
 /* Label column + field column (core stacks them below 900px) */
 .tabular label:not(.floating, .block, .inline) { font-weight: 600; color: var(--rm-fg); }
 @media (min-width: 900px) {
-  .tabular p { padding-block: 6px; padding-inline: 200px 0; min-block-size: 46px; }
+  /* Not the rendered preview: it sits inside the form, and its paragraphs are text, not rows. */
+  .tabular p:not(.wiki-preview p) { padding-block: 6px; padding-inline: 200px 0; min-block-size: 46px; }
   .tabular label:not(.floating, .block, .inline) { margin-inline-start: -200px; inline-size: 184px; padding-block: 7px; line-height: 20px; }
 }
 .tabular label:is(.floating, .block, .inline) { line-height: 2; }
+.jstBlock .wiki-preview { padding: 10px 12px; border-radius: var(--rm-r); background: var(--rm-surface); }
 /* A checkbox or radio is its native size, at the start of the field column. */
 .tabular input[type="checkbox"], .tabular input[type="radio"] { inline-size: auto; margin-block: 10px; }
 .tabular label.floating input, .tabular label.block input, .tabular label.inline input, .check_box_group input { margin-block: 0; }
