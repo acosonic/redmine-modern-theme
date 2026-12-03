@@ -71,6 +71,7 @@ rm -rf /path/to/redmine/themes/modern-redmine-theme
 - Toast notifications, collapsible issue sections
 - Works on phones — below 899px: hamburger menu, sidebar as an overlay, stacked forms, larger tap targets, no sideways page scrolling (see [Mobile](#mobile))
 - Properly styled jQuery UI modals (watchers, etc.) with full-page overlay
+- Density: **Comfortable** (default) or **Compact** on **My account** — Compact tightens rows in lists and the issue history on desktop; text size stays the same
 - **Zero layout changes required** — drop in and select in Admin settings
 
 ## Screenshots
