@@ -4468,3 +4468,17 @@ button.rm-split-toggle[aria-pressed="true"] { background: var(--c-primary-light)
   .jstBlock.rm-split .wiki-preview { max-height: 70vh !important; }
 }
 
+/* Dialogs: never taller than the window — the title stays, the content scrolls */
+.ui-dialog.modal {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: calc(100dvh - 24px) !important;
+  max-width: calc(100vw - 16px) !important;
+}
+.ui-dialog.modal .ui-dialog-titlebar { flex: none !important; }
+.ui-dialog.modal .ui-dialog-content { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain; }
+.ui-dialog.modal .ui-dialog-titlebar-close:focus-visible { outline: 2px solid var(--c-focus-ring) !important; outline-offset: 1px !important; }
+@media (max-width: 899px) {
+  .ui-dialog.modal .ui-dialog-titlebar-close { right: 6px !important; width: 40px !important; height: 40px !important; }
+}
+

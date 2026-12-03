@@ -70,7 +70,7 @@ rm -rf /path/to/redmine/themes/modern-redmine-theme
 - Inter font (self-hosted woff2, no CDN), modern card layout, smooth transitions
 - Toast notifications, collapsible issue sections
 - Works on phones — below 899px: hamburger menu, sidebar as an overlay, stacked forms, larger tap targets, no sideways page scrolling (see [Mobile](#mobile))
-- Properly styled jQuery UI modals (watchers, etc.) with full-page overlay
+- Properly styled jQuery UI modals (watchers, etc.) with full-page overlay; a dialog never outgrows the window — the title stays and the content scrolls
 - Density: **Comfortable** (default) or **Compact** on **My account** — Compact tightens rows in lists and the issue history on desktop; text size stays the same
 - Collapsed issue filters say what is filtered — `Status: open · Assignee: << me >>` — and the line reopens them; open or collapsed is remembered
 - **Side by side** in every text editor: the text next to Redmine's own rendered preview, refreshed after a pause in typing; stacked on a phone
