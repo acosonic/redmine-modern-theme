@@ -7,9 +7,10 @@ silently undone, and what is still open.**
 
 ## State at handoff
 
-**Update 2026-12-03.** `main` is clean and pushed. Latest release **`v1.2.0`** (tag on
-`a87ba6c`: the five Klar items, see "From the Klar theme"; `redmine-7` got the same as
-`v2.0.0-beta.3`). Before it, release **`v1.1.0`** (tag on
+**Update 2026-12-03.** `main` is clean and pushed. Latest release **`v1.3.0`** (tag on
+`7132ac8`: the issue subject as the page heading; `redmine-7` got the same as
+`v2.0.0-beta.4`). Before it **`v1.2.0`** (tag on `a87ba6c`: the five Klar items, see "From
+the Klar theme"; `v2.0.0-beta.3`) and **`v1.1.0`** (tag on
 `74e5dee`, marked Latest) carries the UX brief below plus everything since `v1.0.0`; the
 two later commits only add README screenshots. **Deployed to `redmine.inctime.com`
 on 2026-12-03 at `3c85c00`** (with the Klar items and the issue heading; rollback `3c9c8da`,
@@ -275,7 +276,8 @@ footer credit.
   card's `div.subject h3` is only clipped (and `aria-hidden`), not removed — core's
   sticky issue header observes `div.subject`; checked that it still appears on scroll
   and hides at the top. `document.title` is core's and unchanged. The README's issue
-  screenshots predate this.
+  and watchers-dialog screenshots were retaken on the second machine (issue #3, Atlas
+  seed data — the other README images still show the first machine's data).
 - **Subprojects inside the parent's card** on the project board: was already so in this
   theme; nothing changed.
 
