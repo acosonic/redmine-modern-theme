@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>Calendar - Atlas Platform - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-921e7f8d.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "tablesort": "./assets/tablesort.min-8f8a27b3.js",
+    "tablesort.number": "./assets/tablesort.number.min-5c169183.js",
+    "chart.js": "./assets/chart.min-cae696ba.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers/clipboard_controller": "./assets/controllers/clipboard_controller-33f6e136.js",
+    "controllers/custom_field_default_value_controller": "./assets/controllers/custom_field_default_value_controller-8e4989aa.js",
+    "controllers/dropdown_controller": "./assets/controllers/dropdown_controller-9c4fc4bc.js",
+    "controllers/gantt/chart_controller": "./assets/controllers/gantt/chart_controller-c7840aff.js",
+    "controllers/gantt/column_controller": "./assets/controllers/gantt/column_controller-94c327ff.js",
+    "controllers/gantt/options_controller": "./assets/controllers/gantt/options_controller-ac0d91d9.js",
+    "controllers/gantt/subjects_controller": "./assets/controllers/gantt/subjects_controller-f9af7aea.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/reports/details_controller": "./assets/controllers/reports/details_controller-21eb4cbd.js",
+    "controllers/repositories/stats_controller": "./assets/controllers/repositories/stats_controller-d8c4e406.js",
+    "controllers/selection_indent_controller": "./assets/controllers/selection_indent_controller-01007880.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js",
+    "controllers/table_paste_controller": "./assets/controllers/table_paste_controller-acd8726d.js",
+    "controllers/tablesort_controller": "./assets/controllers/tablesort_controller-0dce155e.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/tablesort.min-8f8a27b3.js">
+<link rel="modulepreload" href="./assets/tablesort.number.min-5c169183.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/clipboard_controller-33f6e136.js">
+<link rel="modulepreload" href="./assets/controllers/custom_field_default_value_controller-8e4989aa.js">
+<link rel="modulepreload" href="./assets/controllers/dropdown_controller-9c4fc4bc.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/chart_controller-c7840aff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/column_controller-94c327ff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/options_controller-ac0d91d9.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/subjects_controller-f9af7aea.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/reports/details_controller-21eb4cbd.js">
+<link rel="modulepreload" href="./assets/controllers/repositories/stats_controller-d8c4e406.js">
+<link rel="modulepreload" href="./assets/controllers/selection_indent_controller-01007880.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<link rel="modulepreload" href="./assets/controllers/table_paste_controller-acd8726d.js">
+<link rel="modulepreload" href="./assets/controllers/tablesort_controller-0dce155e.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 7","otherName":"Redmine 6","otherHref":"../6/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-b3e39fba.js"></script>
+<script src="./assets/responsive-73a80fb9.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/redmine-modern-theme/theme-eee87335.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=atlas\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=atlas\u0026q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<script>
+//<![CDATA[
+var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', buttonImageOnly: true, buttonImage: './assets/calendar-503585d1.png', showButtonPanel: true, showWeek: true, showOtherMonths: true, selectOtherMonths: true, changeMonth: true, changeYear: true, beforeShow: beforeShowDatePicker};
+//]]>
+</script><script src="./assets/context_menu-40f5ee8f.js"></script><link rel="stylesheet" href="./assets/themes/redmine-modern-theme/context_menu-fdec6408.css" media="screen" /><meta name="robots" content="noindex">
+</head>
+<body class="theme-Redmine-modern-theme project-atlas has-main-menu controller-calendars action-show" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-5a312a7e" method="get">
+            
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-3.html"><span role="img" class="avatar-color-3 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-3.html">admin</a>
+        </div>
+
+        <h3>Project</h3>
+        <span class="js-project-menu"></span>
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+<nav class="top-menu" id="top-menu">
+  <div class="general-menu">
+    <div class="top-menu__links">
+        <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul>    </div>
+  </div>
+
+  <div class="profile-menu">
+    <div id="account" class="dropdown" data-controller="dropdown">
+      <a href="#" class="dropdown-trigger" data-action="click->dropdown#toggle">
+        <span role="img" class="avatar-color-3 s22 avatar">RA</span>
+        <svg class="s14 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      </a>
+      <div class="dropdown-content hidden" data-dropdown-target="content">
+        <div class="user-info">
+          <span class="user-name">Redmine Admin</span>
+          <span class="user-login">@admin</span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <ul><li><a class="my-profile" href="/users/current">Profile</a></li><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-37fb40fa" method="get">
+        <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
+        
+        <label for='q'>
+          <a accesskey="4" href="/projects/atlas/search?scope=subprojects">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Atlas Platform</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=calendar" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:0px;">Data Warehouse</span></a><strong>All Projects</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1><span class="current-project">Atlas Platform</span></h1>
+
+    <div id="main-menu" class="tabs">
+        <ul><li>
+<a onclick="toggleNewObjectDropdown(); return false;" id="new-object" class="new-object" href="#"> + </a>
+<ul class="menu-children"><li><a accesskey="7" class="new-issue-sub" href="./projects-atlas-issues-new.html">New issue</a></li><li><a class="new-issue-category" href="/projects/atlas/issue_categories/new">New category</a></li><li><a class="new-version" href="/projects/atlas/versions/new">New version</a></li><li><a class="new-timelog" href="/projects/atlas/time_entries/new">Log time</a></li><li><a class="new-news" href="/projects/atlas/news/new">Add news</a></li><li><a class="new-document" href="/projects/atlas/documents/new">New document</a></li><li><a class="new-wiki-page" href="/projects/atlas/wiki/new">New wiki page</a></li><li><a class="new-file" href="/projects/atlas/files/new">New file</a></li></ul>
+</li><li><a class="overview" href="./projects-atlas.html">Overview</a></li><li><a class="activity" href="./projects-atlas-activity.html">Activity</a></li><li><a class="roadmap" href="./projects-atlas-roadmap.html">Roadmap</a></li><li><a class="issues" href="./index.html">Issues</a></li><li><a class="time-entries" href="./projects-atlas-time_entries.html">Spent time</a></li><li><a class="gantt" href="./projects-atlas-issues-gantt.html">Gantt</a></li><li><a class="expert-agile" href="./projects-atlas-expert_agile-board.html">Agile board</a></li><li><a class="expert-agile-charts" href="./projects-atlas-expert_agile-charts.html">Agile charts</a></li><li><a class="expert-agile-backlog" href="./projects-atlas-expert_agile-backlog.html">Backlog</a></li><li><a class="calendar selected" href="./projects-atlas-issues-calendar.html">Calendar</a></li><li><a class="news" href="./projects-atlas-news.html">News</a></li><li><a class="documents" href="./projects-atlas-documents.html">Documents</a></li><li><a class="wiki" href="./projects-atlas-wiki.html">Wiki</a></li><li><a class="files" href="./projects-atlas-files.html">Files</a></li><li><a class="settings" href="./projects-atlas-settings.html">Settings</a></li></ul>
+        <div class="tabs-buttons" style="display:none;">
+            <button class="tab-left icon-only" onclick="moveTabLeft(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-left"></use></svg>
+            </button>
+            <button class="tab-right icon-only" onclick="moveTabRight(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-right"></use></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="main" class="collapsiblesidebar">
+  <script>
+//<![CDATA[
+$('#main.collapsiblesidebar').collapsibleSidebar();
+//]]>
+</script>
+    <div id="sidebar">
+          <div id="sidebar-switch-panel" style="visibility: hidden;">
+            <a id="sidebar-switch-button" class="" href="#">
+              <svg class="s20 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--chevrons-right"></use></svg></a>
+          </div>
+          <script>
+//<![CDATA[
+$('#sidebar-switch-panel').css('visibility', 'visible');
+//]]>
+</script>
+        <div id="sidebar-wrapper">
+              
+
+
+<h3>Custom queries</h3>
+<ul class="queries"><li><a class="query" data-disable-with="Issues assigned to me" href="/projects/atlas/issues/calendar?query_id=1">Issues assigned to me</a></li>
+<li><a class="query" data-disable-with="My open bugs" href="/projects/atlas/issues/calendar?query_id=8">My open bugs</a></li>
+<li><a class="query" data-disable-with="Reported issues" href="/projects/atlas/issues/calendar?query_id=2">Reported issues</a></li>
+<li><a class="query" data-disable-with="Updated issues" href="/projects/atlas/issues/calendar?query_id=3">Updated issues</a></li>
+<li><a class="query" data-disable-with="Watched issues" href="/projects/atlas/issues/calendar?query_id=4">Watched issues</a></li></ul>
+
+
+
+
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <h2>Calendar</h2>
+
+
+<form id="query_form" action="/projects/atlas/issues/calendar" accept-charset="UTF-8" name="query_form-da838be7" method="get">
+<input type="hidden" name="set_filter" id="set_filter" value="1" autocomplete="off" />
+<input type="hidden" name="calendar" id="calendar" value="1" autocomplete="off" />
+
+<div id="query_form_with_buttons" class="hide-when-print">
+<div id="query_form_content">
+  <fieldset id="filters" class="collapsible ">
+    <legend onclick="toggleFieldset(this);" class="icon icon-expanded">
+      <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      Filters
+    </legend>
+    <div style="">
+      <script>
+//<![CDATA[
+
+var operatorLabels = {"=":"is","!":"is not","o":"open","c":"closed","!*":"none","*":"any","\u003e=":"\u003e=","\u003c=":"\u003c=","\u003e\u003c":"between","\u003ct+":"in less than","\u003et+":"in more than","\u003e\u003ct+":"in the next","t+":"in","nd":"tomorrow","t":"today","ld":"yesterday","nw":"next week","w":"this week","lw":"last week","l2w":"last 2 weeks","nm":"next month","m":"this month","lm":"last month","y":"this year","\u003et-":"less than days ago","\u003ct-":"more than days ago","\u003e\u003ct-":"in the past","t-":"days ago","~":"contains","!~":"doesn't contain","*~":"contains any of","^":"starts with","$":"ends with","=p":"any issues in project","=!p":"any issues not in project","!p":"no issues in project","*o":"any open issues","!o":"no open issues","ev":"has been","!ev":"has never been","cf":"changed from"};
+var operatorByType = {"list":["=","!"],"list_with_history":["=","!","ev","!ev","cf"],"list_status":["o","=","!","ev","!ev","cf","c","*"],"list_optional":["=","!","!*","*"],"list_optional_with_history":["=","!","ev","!ev","cf","!*","*"],"list_subprojects":["*","!*","=","!"],"date":["=","\u003e=","\u003c=","\u003e\u003c","\u003ct+","\u003et+","\u003e\u003ct+","t+","nd","t","ld","nw","w","lw","l2w","nm","m","lm","y","\u003et-","\u003ct-","\u003e\u003ct-","t-","!*","*"],"date_past":["=","\u003e=","\u003c=","\u003e\u003c","\u003et-","\u003ct-","\u003e\u003ct-","t-","t","ld","w","lw","l2w","m","lm","y","!*","*"],"string":["~","*~","=","!~","!","^","$","!*","*"],"text":["~","*~","!~","^","$","!*","*"],"search":["~","*~","!~"],"integer":["=","\u003e=","\u003c=","\u003e\u003c","!*","*"],"float":["=","\u003e=","\u003c=","\u003e\u003c","!*","*"],"hour":["=","\u003e=","\u003c=","\u003e\u003c","!*","*"],"relation":["=","!","=p","=!p","!p","*o","!o","!*","*"],"tree":["=","~","!*","*"]};
+var availableFilters = {"status_id":{"type":"list_status","name":"Status","remote":true,"values":[["New","1"],["In Progress","2"],["Resolved","3"],["Feedback","4"],["Closed","5"],["Rejected","6"]]},"tracker_id":{"type":"list_with_history","name":"Tracker","values":[["Bug","1"],["Feature","2"],["Support","3"]]},"priority_id":{"type":"list_with_history","name":"Priority","values":[["Low","1"],["Normal","2"],["High","3"],["Urgent","4"],["Immediate","5"]]},"author_id":{"type":"list","name":"Author","remote":true},"author.group":{"type":"list","name":"Author's Group","remote":true},"author.role":{"type":"list","name":"Author's Role","remote":true},"assigned_to_id":{"type":"list_optional_with_history","name":"Assignee","remote":true},"member_of_group":{"type":"list_optional","name":"Assignee's group","remote":true},"assigned_to_role":{"type":"list_optional","name":"Assignee's role","remote":true},"fixed_version_id":{"type":"list_optional_with_history","name":"Target version","remote":true},"fixed_version.due_date":{"type":"date","name":"Target version's Due date","values":null},"fixed_version.status":{"type":"list","name":"Target version's Status","values":[["open","open"],["locked","locked"],["closed","closed"]]},"category_id":{"type":"list_optional_with_history","name":"Category","remote":true},"subject":{"type":"text","name":"Subject","values":null},"description":{"type":"text","name":"Description","values":null},"notes":{"type":"text","name":"Notes","values":null},"created_on":{"type":"date_past","name":"Created","values":null},"updated_on":{"type":"date_past","name":"Updated","values":null},"closed_on":{"type":"date_past","name":"Closed","values":null},"start_date":{"type":"date","name":"Start date","values":null},"due_date":{"type":"date","name":"Due date","values":null},"estimated_hours":{"type":"hour","name":"Estimated time","values":null},"spent_time":{"type":"hour","name":"Spent time","values":null},"done_ratio":{"type":"integer","name":"% Done","values":null},"is_private":{"type":"list","name":"Private","values":[["yes","1"],["no","0"]]},"attachment":{"type":"text","name":"File","values":null},"attachment_description":{"type":"text","name":"File description","values":null},"watcher_id":{"type":"list","name":"Watcher","remote":true},"updated_by":{"type":"list","name":"Updated by","remote":true},"last_updated_by":{"type":"list","name":"Last updated by","remote":true},"subproject_id":{"type":"list_subprojects","name":"Subproject","remote":true},"project.status":{"type":"list","name":"Project's Status","remote":true},"relates":{"type":"relation","name":"Related to","remote":true},"duplicates":{"type":"relation","name":"Is duplicate of","remote":true},"duplicated":{"type":"relation","name":"Has duplicate","remote":true},"blocks":{"type":"relation","name":"Blocks","remote":true},"blocked":{"type":"relation","name":"Blocked by","remote":true},"precedes":{"type":"relation","name":"Precedes","remote":true},"follows":{"type":"relation","name":"Follows","remote":true},"copied_to":{"type":"relation","name":"Copied to","remote":true},"copied_from":{"type":"relation","name":"Copied from","remote":true},"parent_id":{"type":"tree","name":"Parent task","values":null},"child_id":{"type":"tree","name":"Subtasks","values":null},"issue_id":{"type":"integer","name":"Issue","values":null},"any_searchable":{"type":"search","name":"Any searchable text","values":null},"story_points":{"type":"integer","name":"Story points","values":null},"expert_agile_sprint_id":{"type":"list_optional","name":"Sprint","remote":true}};
+var labelDayPlural = "days";
+
+var filtersUrl = "\/queries\/filter?project_id=1\u0026type=IssueQuery";
+
+$(document).ready(function(){
+  initFilters();
+  addFilter("status_id", "o", [""]);
+});
+
+//]]>
+</script>
+<div id="filters-table">
+</div>
+
+<div class="add-filter">
+<label for="add_filter_select">Add filter</label>
+<select id="add_filter_select"><option value=""></option>
+<option value="status_id">Status</option>
+<option value="tracker_id">Tracker</option>
+<option value="priority_id">Priority</option>
+<option value="author_id">Author</option>
+<option value="assigned_to_id">Assignee</option>
+<option value="fixed_version_id">Target version</option>
+<option value="category_id">Category</option>
+<option value="done_ratio">% Done</option>
+<option value="is_private">Private</option>
+<option value="watcher_id">Watcher</option>
+<option value="updated_by">Updated by</option>
+<option value="last_updated_by">Last updated by</option>
+<option value="subproject_id">Subproject</option>
+<option value="issue_id">Issue</option>
+<option value="story_points">Story points</option>
+<option value="expert_agile_sprint_id">Sprint</option><optgroup label="Text"><option value="subject">Subject</option>
+<option value="description">Description</option>
+<option value="notes">Notes</option>
+<option value="any_searchable">Any searchable text</option></optgroup><optgroup label="Date"><option value="created_on">Created</option>
+<option value="updated_on">Updated</option>
+<option value="closed_on">Closed</option>
+<option value="start_date">Start date</option>
+<option value="due_date">Due date</option></optgroup><optgroup label="Time tracking"><option value="estimated_hours">Estimated time</option>
+<option value="spent_time">Spent time</option></optgroup><optgroup label="File"><option value="attachment">File</option>
+<option value="attachment_description">File description</option></optgroup><optgroup label="Author"><option value="author.group">Author&#39;s Group</option>
+<option value="author.role">Author&#39;s Role</option></optgroup><optgroup label="Assignee"><option value="member_of_group">Assignee&#39;s group</option>
+<option value="assigned_to_role">Assignee&#39;s role</option></optgroup><optgroup label="Target version"><option value="fixed_version.due_date">Target version&#39;s Due date</option>
+<option value="fixed_version.status">Target version&#39;s Status</option></optgroup><optgroup label="Project"><option value="project.status">Project&#39;s Status</option></optgroup><optgroup label="Relations"><option value="relates">Related to</option>
+<option value="duplicates">Is duplicate of</option>
+<option value="duplicated">Has duplicate</option>
+<option value="blocks">Blocks</option>
+<option value="blocked">Blocked by</option>
+<option value="precedes">Precedes</option>
+<option value="follows">Follows</option>
+<option value="copied_to">Copied to</option>
+<option value="copied_from">Copied from</option>
+<option value="parent_id">Parent task</option>
+<option value="child_id">Subtasks</option></optgroup></select>
+</div>
+
+<input type="hidden" name="f[]" id="f_" value="" autocomplete="off" />
+
+    </div>
+  </fieldset>
+</div>
+
+<span class="contextual pagination">
+  <ul class="pages">
+    <li class="previous page">
+      <a accesskey="p" href="/projects/atlas/issues/calendar?month=11&amp;year=2026">« November</a>
+    </li><li class="next page">
+      <a accesskey="n" href="/projects/atlas/issues/calendar?month=1&amp;year=2027">January 2027 »</a>
+    </li>
+  </ul>
+</span>
+
+<p class="buttons">
+  <label for="month">Month</label>
+  <select id="month" name="month">
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="selected">December</option>
+</select>
+
+  <label for="year">Year</label>
+  <select id="year" name="year">
+<option value="2021">2021</option>
+<option value="2022">2022</option>
+<option value="2023">2023</option>
+<option value="2024">2024</option>
+<option value="2025">2025</option>
+<option value="2026" selected="selected">2026</option>
+<option value="2027">2027</option>
+<option value="2028">2028</option>
+<option value="2029">2029</option>
+<option value="2030">2030</option>
+<option value="2031">2031</option>
+</select>
+
+
+  <a href="#" onclick="$(&quot;#query_form&quot;).submit(); return false;" class="icon icon-checked"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--checked"></use></svg><span class="icon-label">Apply</span></a>
+  <a class="icon icon-reload" href="./projects-atlas-issues-calendar.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--reload"></use></svg><span class="icon-label">Clear</span></a>
+    <a href="#" onclick="$(&#39;#query_form&#39;).attr(&#39;action&#39;, &#39;/projects/atlas/queries/new&#39;).submit();; return false;" class="icon icon-save"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--save"></use></svg><span class="icon-label">Save custom query</span></a>
+</p>
+</div>
+</form>
+
+<form data-cm-url="/issues/context_menu" action="/projects/atlas/issues/calendar" accept-charset="UTF-8" name="form-611fbeee" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/projects/atlas/issues/calendar" autocomplete="off" />
+<ul class="cal">
+  <li scope="col" title="Week" class="calhead week-number"></li>
+    <li scope="col" class="calhead">Sunday</li>
+    <li scope="col" class="calhead">Monday</li>
+    <li scope="col" class="calhead">Tuesday</li>
+    <li scope="col" class="calhead">Wednesday</li>
+    <li scope="col" class="calhead">Thursday</li>
+    <li scope="col" class="calhead">Friday</li>
+    <li scope="col" class="calhead">Saturday</li>
+    <li class='week-number'>
+      <span class="label-week">Week</span> 49
+    </li>
+    <li class="other-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">29</span>
+        <span class="abbr-day">(Sun)</span>
+      </p>
+          <div class="issue tracker-2 status-1 priority-5 priority-highest overdue child behind-schedule tooltip hascontextmenu ending">
+            Atlas Billing -
+            
+            <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-end"></use></svg>
+            
+            <a class="issue tracker-2 status-1 priority-5 priority-highest overdue child behind-schedule" href="./issues-28.html">Feature #28</a>: Upgrade PostgreSQL to 17
+            <span class="tip"><a class="issue tracker-2 status-1 priority-5 priority-highest overdue child behind-schedule" href="./issues-28.html">Feature #28</a>: Upgrade PostgreSQL to 17<br /><br /><strong>Project</strong>: <a href="./projects-atlas-billing.html">Atlas Billing</a><br /><strong>Status</strong>: New<br /><strong>Start date</strong>: 11/13/2026<br /><strong>Due date</strong>: 11/29/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-2 s13 avatar" title="Assignee">LF</span> Lucía Fernández<br /><strong>Priority</strong>: Immediate</span>
+            <input type="checkbox" name="ids[]" value="28" style="display:none;" />
+</div>          <div class="issue tracker-3 status-3 priority-5 priority-highest overdue parent behind-schedule tooltip hascontextmenu ending">
+            Atlas Billing -
+            
+            <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-end"></use></svg>
+            
+            <a class="issue tracker-3 status-3 priority-5 priority-highest overdue parent behind-schedule" href="./issues-25.html">Support #25</a>: Nightly ETL job times out o...
+            <span class="tip"><a class="issue tracker-3 status-3 priority-5 priority-highest overdue parent behind-schedule" href="./issues-25.html">Support #25</a>: Nightly ETL job times out on large tenants<br /><br /><strong>Project</strong>: <a href="./projects-atlas-billing.html">Atlas Billing</a><br /><strong>Status</strong>: Resolved<br /><strong>Start date</strong>: 10/21/2026<br /><strong>Due date</strong>: 11/29/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-2 s13 avatar" title="Assignee">LF</span> Lucía Fernández<br /><strong>Priority</strong>: Immediate</span>
+            <input type="checkbox" name="ids[]" value="25" style="display:none;" />
+</div>    </li>
+    <li class="other-month calbody">
+      <p class="day-num">
+        <span class="day-value">30</span>
+        <span class="abbr-day">(Mon)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">1</span>
+        <span class="abbr-day">(Tue)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">2</span>
+        <span class="abbr-day">(Wed)</span>
+      </p>
+    </li>
+    <li class="this-month today calbody">
+      <p class="day-num">
+        <span class="day-value">3</span>
+        <span class="abbr-day">(Thu)</span>
+      </p>
+          <div class="issue tracker-3 status-3 priority-4 priority-high2 behind-schedule created-by-me tooltip hascontextmenu ending">
+            Atlas Billing -
+            
+            <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-end"></use></svg>
+            
+            <a class="issue tracker-3 status-3 priority-4 priority-high2 behind-schedule created-by-me" href="./issues-34.html">Support #34</a>: Refactor payment provider a...
+            <span class="tip"><a class="issue tracker-3 status-3 priority-4 priority-high2 behind-schedule created-by-me" href="./issues-34.html">Support #34</a>: Refactor payment provider adapters<br /><br /><strong>Project</strong>: <a href="./projects-atlas-billing.html">Atlas Billing</a><br /><strong>Status</strong>: Resolved<br /><strong>Start date</strong>: 11/11/2026<br /><strong>Due date</strong>: 12/03/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-2 s13 avatar" title="Assignee">LF</span> Lucía Fernández<br /><strong>Priority</strong>: Urgent</span>
+            <input type="checkbox" name="ids[]" value="34" style="display:none;" />
+</div>          <div class="issue tracker-1 status-3 priority-1 priority-lowest tooltip hascontextmenu ending">
+            Atlas API -
+            
+            <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-end"></use></svg>
+            
+            <a class="issue tracker-1 status-3 priority-1 priority-lowest" href="./issues-23.html">Bug #23</a>: Dark mode: unreadable text ...
+            <span class="tip"><a class="issue tracker-1 status-3 priority-1 priority-lowest" href="./issues-23.html">Bug #23</a>: Dark mode: unreadable text in tooltips<br /><br /><strong>Project</strong>: <a href="./projects-atlas-api.html">Atlas API</a><br /><strong>Status</strong>: Resolved<br /><strong>Start date</strong>: 11/15/2026<br /><strong>Due date</strong>: 12/03/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-0 s13 avatar" title="Assignee">MŠ</span> Mila Šarić<br /><strong>Priority</strong>: Low</span>
+            <input type="checkbox" name="ids[]" value="23" style="display:none;" />
+</div>    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">4</span>
+        <span class="abbr-day">(Fri)</span>
+      </p>
+    </li>
+    <li class="this-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">5</span>
+        <span class="abbr-day">(Sat)</span>
+      </p>
+    </li>
+    <li class='week-number'>
+      <span class="label-week">Week</span> 50
+    </li>
+    <li class="this-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">6</span>
+        <span class="abbr-day">(Sun)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">7</span>
+        <span class="abbr-day">(Mon)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">8</span>
+        <span class="abbr-day">(Tue)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">9</span>
+        <span class="abbr-day">(Wed)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">10</span>
+        <span class="abbr-day">(Thu)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">11</span>
+        <span class="abbr-day">(Fri)</span>
+      </p>
+          <div class="issue tracker-1 status-1 priority-2 priority-default child behind-schedule tooltip hascontextmenu ending">
+            Atlas API -
+            
+            <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-end"></use></svg>
+            
+            <a class="issue tracker-1 status-1 priority-2 priority-default child behind-schedule" href="./issues-17.html">Bug #17</a>: Dark mode: unreadable text ...
+            <span class="tip"><a class="issue tracker-1 status-1 priority-2 priority-default child behind-schedule" href="./issues-17.html">Bug #17</a>: Dark mode: unreadable text in tooltips<br /><br /><strong>Project</strong>: <a href="./projects-atlas-api.html">Atlas API</a><br /><strong>Status</strong>: New<br /><strong>Start date</strong>: 11/17/2026<br /><strong>Due date</strong>: 12/11/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-3 s13 avatar" title="Assignee">WZ</span> Wei Zhang<br /><strong>Priority</strong>: Normal</span>
+            <input type="checkbox" name="ids[]" value="17" style="display:none;" />
+</div>          <div class="issue tracker-2 status-4 priority-2 priority-default child parent behind-schedule tooltip hascontextmenu ending">
+            Atlas API -
+            
+            <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-end"></use></svg>
+            
+            <a class="issue tracker-2 status-4 priority-2 priority-default child parent behind-schedule" href="./issues-14.html">Feature #14</a>: Image upload crashes with H...
+            <span class="tip"><a class="issue tracker-2 status-4 priority-2 priority-default child parent behind-schedule" href="./issues-14.html">Feature #14</a>: Image upload crashes with HEIC files (Atlas API)<br /><br /><strong>Project</strong>: <a href="./projects-atlas-api.html">Atlas API</a><br /><strong>Status</strong>: Feedback<br /><strong>Start date</strong>: 11/17/2026<br /><strong>Due date</strong>: 12/11/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-4 s13 avatar" title="Assignee">AK</span> Ana Kovač<br /><strong>Priority</strong>: Normal</span>
+            <input type="checkbox" name="ids[]" value="14" style="display:none;" />
+</div>    </li>
+    <li class="this-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">12</span>
+        <span class="abbr-day">(Sat)</span>
+      </p>
+          <span class="icon icon-package">
+            <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--package"></use></svg>
+            Atlas API -
+            <a title="12/12/2026" href="./versions-6.html">Atlas API - 2.0</a>
+          </span>
+          <span class="icon icon-package">
+            <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--package"></use></svg>
+            Atlas Billing -
+            <a title="12/12/2026" href="./versions-9.html">Atlas Billing - 2.0</a>
+          </span>
+          <span class="icon icon-package">
+            <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--package"></use></svg>
+            
+            <a title="12/12/2026" href="./versions-3.html">2.0</a>
+          </span>
+    </li>
+    <li class='week-number'>
+      <span class="label-week">Week</span> 51
+    </li>
+    <li class="this-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">13</span>
+        <span class="abbr-day">(Sun)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">14</span>
+        <span class="abbr-day">(Mon)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">15</span>
+        <span class="abbr-day">(Tue)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">16</span>
+        <span class="abbr-day">(Wed)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">17</span>
+        <span class="abbr-day">(Thu)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">18</span>
+        <span class="abbr-day">(Fri)</span>
+      </p>
+    </li>
+    <li class="this-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">19</span>
+        <span class="abbr-day">(Sat)</span>
+      </p>
+    </li>
+    <li class='week-number'>
+      <span class="label-week">Week</span> 52
+    </li>
+    <li class="this-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">20</span>
+        <span class="abbr-day">(Sun)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">21</span>
+        <span class="abbr-day">(Mon)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">22</span>
+        <span class="abbr-day">(Tue)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">23</span>
+        <span class="abbr-day">(Wed)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">24</span>
+        <span class="abbr-day">(Thu)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">25</span>
+        <span class="abbr-day">(Fri)</span>
+      </p>
+    </li>
+    <li class="this-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">26</span>
+        <span class="abbr-day">(Sat)</span>
+      </p>
+    </li>
+    <li class='week-number'>
+      <span class="label-week">Week</span> 53
+    </li>
+    <li class="this-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">27</span>
+        <span class="abbr-day">(Sun)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">28</span>
+        <span class="abbr-day">(Mon)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">29</span>
+        <span class="abbr-day">(Tue)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">30</span>
+        <span class="abbr-day">(Wed)</span>
+      </p>
+    </li>
+    <li class="this-month calbody">
+      <p class="day-num">
+        <span class="day-value">31</span>
+        <span class="abbr-day">(Thu)</span>
+      </p>
+    </li>
+    <li class="other-month calbody">
+      <p class="day-num">
+        <span class="day-value">1</span>
+        <span class="abbr-day">(Fri)</span>
+      </p>
+    </li>
+    <li class="other-month nwday calbody">
+      <p class="day-num">
+        <span class="day-value">2</span>
+        <span class="abbr-day">(Sat)</span>
+      </p>
+    </li>
+</ul>
+</form>
+
+
+
+
+<p class="legend cal">
+  <span class="starting"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-go"></use></svg><span class="icon-label">issue beginning this day</span></span>
+  <span class="ending"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-end"></use></svg><span class="icon-label">issue ending this day</span></span>
+  <span class="starting ending"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-go-end"></use></svg><span class="icon-label">issue beginning and ending this day</span></span>
+</p>
+
+
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>

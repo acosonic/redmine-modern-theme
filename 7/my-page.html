@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>My page - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-921e7f8d.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "tablesort": "./assets/tablesort.min-8f8a27b3.js",
+    "tablesort.number": "./assets/tablesort.number.min-5c169183.js",
+    "chart.js": "./assets/chart.min-cae696ba.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers/clipboard_controller": "./assets/controllers/clipboard_controller-33f6e136.js",
+    "controllers/custom_field_default_value_controller": "./assets/controllers/custom_field_default_value_controller-8e4989aa.js",
+    "controllers/dropdown_controller": "./assets/controllers/dropdown_controller-9c4fc4bc.js",
+    "controllers/gantt/chart_controller": "./assets/controllers/gantt/chart_controller-c7840aff.js",
+    "controllers/gantt/column_controller": "./assets/controllers/gantt/column_controller-94c327ff.js",
+    "controllers/gantt/options_controller": "./assets/controllers/gantt/options_controller-ac0d91d9.js",
+    "controllers/gantt/subjects_controller": "./assets/controllers/gantt/subjects_controller-f9af7aea.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/reports/details_controller": "./assets/controllers/reports/details_controller-21eb4cbd.js",
+    "controllers/repositories/stats_controller": "./assets/controllers/repositories/stats_controller-d8c4e406.js",
+    "controllers/selection_indent_controller": "./assets/controllers/selection_indent_controller-01007880.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js",
+    "controllers/table_paste_controller": "./assets/controllers/table_paste_controller-acd8726d.js",
+    "controllers/tablesort_controller": "./assets/controllers/tablesort_controller-0dce155e.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/tablesort.min-8f8a27b3.js">
+<link rel="modulepreload" href="./assets/tablesort.number.min-5c169183.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/clipboard_controller-33f6e136.js">
+<link rel="modulepreload" href="./assets/controllers/custom_field_default_value_controller-8e4989aa.js">
+<link rel="modulepreload" href="./assets/controllers/dropdown_controller-9c4fc4bc.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/chart_controller-c7840aff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/column_controller-94c327ff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/options_controller-ac0d91d9.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/subjects_controller-f9af7aea.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/reports/details_controller-21eb4cbd.js">
+<link rel="modulepreload" href="./assets/controllers/repositories/stats_controller-d8c4e406.js">
+<link rel="modulepreload" href="./assets/controllers/selection_indent_controller-01007880.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<link rel="modulepreload" href="./assets/controllers/table_paste_controller-acd8726d.js">
+<link rel="modulepreload" href="./assets/controllers/tablesort_controller-0dce155e.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 7","otherName":"Redmine 6","otherHref":"../6/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-b3e39fba.js"></script>
+<script src="./assets/responsive-73a80fb9.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/redmine-modern-theme/theme-eee87335.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?q=","wiki_pages":"/wiki_pages/auto_complete?q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<link rel="alternate" type="application/atom+xml" title="Issues assigned to me" href="/issues.atom?c%5B%5D=project&amp;c%5B%5D=tracker&amp;c%5B%5D=status&amp;c%5B%5D=subject&amp;f%5B%5D=status_id&amp;f%5B%5D=assigned_to_id&amp;f%5B%5D=project.status&amp;key=4c6e2d127fa6232cc9b1d6805c4c046f79f90c88&amp;op%5Bassigned_to_id%5D=%3D&amp;op%5Bproject.status%5D=%3D&amp;op%5Bstatus_id%5D=o&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc&amp;v%5Bassigned_to_id%5D%5B%5D=me&amp;v%5Bproject.status%5D%5B%5D=1&amp;v%5Bstatus_id%5D%5B%5D=" />
+<link rel="alternate" type="application/atom+xml" title="Reported issues" href="/issues.atom?c%5B%5D=project&amp;c%5B%5D=tracker&amp;c%5B%5D=status&amp;c%5B%5D=subject&amp;f%5B%5D=status_id&amp;f%5B%5D=author_id&amp;f%5B%5D=project.status&amp;key=4c6e2d127fa6232cc9b1d6805c4c046f79f90c88&amp;op%5Bauthor_id%5D=%3D&amp;op%5Bproject.status%5D=%3D&amp;op%5Bstatus_id%5D=o&amp;set_filter=1&amp;sort=updated_on%3Adesc&amp;v%5Bauthor_id%5D%5B%5D=me&amp;v%5Bproject.status%5D%5B%5D=1&amp;v%5Bstatus_id%5D%5B%5D=" />
+<script src="./assets/context_menu-40f5ee8f.js"></script><link rel="stylesheet" href="./assets/themes/redmine-modern-theme/context_menu-fdec6408.css" media="screen" /><meta name="robots" content="noindex">
+</head>
+<body class="theme-Redmine-modern-theme controller-my action-page" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/search" accept-charset="UTF-8" name="form-dad5222f" method="get">
+            
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-3.html"><span role="img" class="avatar-color-3 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-3.html">admin</a>
+        </div>
+
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+<nav class="top-menu" id="top-menu">
+  <div class="general-menu">
+    <div class="top-menu__links">
+        <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul>    </div>
+  </div>
+
+  <div class="profile-menu">
+    <div id="account" class="dropdown" data-controller="dropdown">
+      <a href="#" class="dropdown-trigger" data-action="click->dropdown#toggle">
+        <span role="img" class="avatar-color-3 s22 avatar">RA</span>
+        <svg class="s14 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      </a>
+      <div class="dropdown-content hidden" data-dropdown-target="content">
+        <div class="user-info">
+          <span class="user-name">Redmine Admin</span>
+          <span class="user-login">@admin</span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <ul><li><a class="my-profile" href="/users/current">Profile</a></li><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/search" accept-charset="UTF-8" name="form-2c5422b7" method="get">
+        <input type="hidden" name="scope" autocomplete="off" />
+        
+        <label for='q'>
+          <a accesskey="4" href="./search.html">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Jump to a project...</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=my" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Atlas Platform" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><strong>All Projects</strong><a title="Atlas Platform" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1>Redmine</h1>
+
+</div>
+
+<div id="main" class="nosidebar">
+  
+    <div id="sidebar">
+        <div id="sidebar-wrapper">
+          
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <div class="contextual">
+  <form id="block-form" action="/my/add_block" accept-charset="UTF-8" data-remote="true" name="block-form-db136831" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+    <label for="block-select">Add</label>:
+    <select name="block" id="block-select" onchange="$(&#39;#block-form&#39;).submit();"><option></option><option disabled="disabled">Issues assigned to me</option><option disabled="disabled">Reported issues</option><option value="issuesupdatedbyme">Updated issues</option><option value="issueswatched">Watched issues</option><option value="issuequery">Issues</option><option value="news">Latest news</option><option value="calendar">Calendar</option><option value="documents">Documents</option><option value="timelog">Spent time</option><option value="activity">Activity</option></select>
+</form>  
+</div>
+
+<h2>My page</h2>
+
+<div id="my-page" class="splitcontent">
+  <div id="list-top" class="block-receiver splitcontenttop">
+    
+  </div>
+  <div id="list-left" class="block-receiver splitcontentleft">
+    <div class="mypage-box" id="block-issuesassignedtome"><div class="contextual"><span class="icon-only icon-sort-handle sort-handle" title="Move"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--reorder"></use></svg><span class="icon-label"></span></span><a class="icon-only icon-close" title="Delete" data-remote="true" rel="nofollow" data-method="post" href="/my/remove_block?block=issuesassignedtome"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--close"></use></svg><span class="icon-label">Delete</span></a></div><div class="contextual">
+  <a href="#" onclick="$(&#39;#issuesassignedtome-settings&#39;).toggle();; return false;" class="icon-only icon-settings" title="Options"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--settings"></use></svg><span class="icon-label">Options</span></a>
+</div>
+
+<h3>
+  
+  <a href="/issues?c%5B%5D=project&amp;c%5B%5D=tracker&amp;c%5B%5D=status&amp;c%5B%5D=subject&amp;f%5B%5D=status_id&amp;f%5B%5D=assigned_to_id&amp;f%5B%5D=project.status&amp;op%5Bassigned_to_id%5D=%3D&amp;op%5Bproject.status%5D=%3D&amp;op%5Bstatus_id%5D=o&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc&amp;v%5Bassigned_to_id%5D%5B%5D=me&amp;v%5Bproject.status%5D%5B%5D=1&amp;v%5Bstatus_id%5D%5B%5D=">Issues assigned to me</a>
+  (7)
+</h3>
+
+<div id="issuesassignedtome-settings" style="display:none;">
+  <form action="/my/page" accept-charset="UTF-8" data-remote="true" name="form-8c40f0d1" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+    <div id="list-definition">
+      <div class="box">
+        
+<div class="query-columns">
+      <label for="available_settings_issuesassignedtome_columns">Available Columns</label>
+      <select name="available_columns[]" id="available_settings_issuesassignedtome_columns" multiple="multiple" size="10" ondblclick="moveOptions(this.form.available_settings_issuesassignedtome_columns, this.form.selected_settings_issuesassignedtome_columns);"><option value="parent">Parent task</option>
+<option value="parent.subject">Parent task subject</option>
+<option value="priority">Priority</option>
+<option value="author">Author</option>
+<option value="assigned_to">Assignee</option>
+<option value="watcher_users">Watchers</option>
+<option value="updated_on">Updated</option>
+<option value="category">Category</option>
+<option value="fixed_version">Target version</option>
+<option value="start_date">Start date</option>
+<option value="due_date">Due date</option>
+<option value="estimated_hours">Estimated time</option>
+<option value="estimated_remaining_hours">Estimated remaining time</option>
+<option value="total_estimated_hours">Total estimated time</option>
+<option value="spent_hours">Spent time</option>
+<option value="total_spent_hours">Total spent time</option>
+<option value="done_ratio">% Done</option>
+<option value="created_on">Created</option>
+<option value="closed_on">Closed</option>
+<option value="last_updated_by">Last updated by</option>
+<option value="relations">Related issues</option>
+<option value="attachments">Files</option>
+<option value="cf_1">Platforms</option>
+<option value="is_private">Private</option>
+<option value="story_points">Story points</option>
+<option value="expert_agile_sprint">Sprint</option></select>
+</div>
+<div class="buttons">
+      <button type="button" class="move-right" onclick="moveOptions(this.form.available_settings_issuesassignedtome_columns, this.form.selected_settings_issuesassignedtome_columns);"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--arrow-narrow-right"></use></svg></button>
+      <button type="button" class="move-left" onclick="moveOptions(this.form.selected_settings_issuesassignedtome_columns, this.form.available_settings_issuesassignedtome_columns);"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--arrow-narrow-left"></use></svg></button>
+</div>
+<div class="query-columns">
+      <label for="selected_settings_issuesassignedtome_columns">Selected Columns</label>
+      <select name="settings[issuesassignedtome][columns][]" id="selected_settings_issuesassignedtome_columns" multiple="multiple" size="10" ondblclick="moveOptions(this.form.selected_settings_issuesassignedtome_columns, this.form.available_settings_issuesassignedtome_columns);"><option value="project">Project</option>
+<option value="tracker">Tracker</option>
+<option value="status">Status</option>
+<option value="subject">Subject</option></select>
+</div>
+<div class="buttons">
+      <button type="button" onclick="moveOptionTop(this.form.selected_settings_issuesassignedtome_columns);">&#8648;</button>
+      <button type="button" onclick="moveOptionUp(this.form.selected_settings_issuesassignedtome_columns);">&#8593;</button>
+      <button type="button" onclick="moveOptionDown(this.form.selected_settings_issuesassignedtome_columns);">&#8595;</button>
+      <button type="button" onclick="moveOptionBottom(this.form.selected_settings_issuesassignedtome_columns);">&#8650;</button>
+</div>
+
+<script>
+//<![CDATA[
+
+$(document).ready(function(){
+  $('.query-columns').closest('form').submit(function(){
+    $('#selected_settings_issuesassignedtome_columns option:not(:disabled)').prop('selected', true);
+  });
+});
+
+//]]>
+</script>
+      </div>
+    </div>
+    <p>
+      <input type="submit" name="commit" value="Save" data-disable-with="Save" />
+      <a href="#" onclick="$(&#39;#issuesassignedtome-settings&#39;).toggle();; return false;">Cancel</a>
+    </p>
+</form></div>
+
+  
+<form data-cm-url="/issues/context_menu" action="/my/page" accept-charset="UTF-8" name="form-45c19df8" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/my/page" autocomplete="off" />
+<input type="hidden" name="c[]" value="id" autocomplete="off" /><input type="hidden" name="c[]" value="project" autocomplete="off" /><input type="hidden" name="c[]" value="tracker" autocomplete="off" /><input type="hidden" name="c[]" value="status" autocomplete="off" /><input type="hidden" name="c[]" value="subject" autocomplete="off" />
+<div class="autoscroll">
+<table class="list issues odd-even sort-by-priority sort-desc">
+  <thead>
+    <tr>
+      <th class="checkbox hide-when-print">
+        <input type="checkbox" name="check_all" id="check_all" value="" class="toggle-selection" title="Check all / Uncheck all" />
+      </th>
+        <th class="id"><a title="Sort by &quot;#&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesassignedtome%5D%5Bsort%5D=id%3Adesc%2Cpriority%3Adesc%2Cupdated_on%3Adesc">#</a></th>
+        <th class="project"><a title="Sort by &quot;Project&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesassignedtome%5D%5Bsort%5D=project%2Cpriority%3Adesc%2Cupdated_on%3Adesc">Project</a></th>
+        <th class="tracker"><a title="Sort by &quot;Tracker&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesassignedtome%5D%5Bsort%5D=tracker%2Cpriority%3Adesc%2Cupdated_on%3Adesc">Tracker</a></th>
+        <th class="status"><a title="Sort by &quot;Status&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesassignedtome%5D%5Bsort%5D=status%2Cpriority%3Adesc%2Cupdated_on%3Adesc">Status</a></th>
+        <th class="subject"><a title="Sort by &quot;Subject&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesassignedtome%5D%5Bsort%5D=subject%2Cpriority%3Adesc%2Cupdated_on%3Adesc">Subject</a></th>
+      <th class="buttons hide-when-print"></th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr id="issue-27" class="hascontextmenu odd issue tracker-1 status-4 priority-5 priority-highest overdue child behind-schedule assigned-to-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="27" /></td>
+    <td class="id"><a href="./issues-27.html">27</a></td>
+    <td class="project"><a href="./projects-atlas-billing.html">Atlas Billing</a></td>
+    <td class="tracker">Bug</td>
+    <td class="status">Feedback</td>
+    <td class="subject"><a href="./issues-27.html">Image upload crashes with HEIC files</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-6" class="hascontextmenu even issue tracker-1 status-1 priority-5 priority-highest overdue behind-schedule created-by-me assigned-to-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="6" /></td>
+    <td class="id"><a href="./issues-6.html">6</a></td>
+    <td class="project"><a href="./projects-atlas.html">Atlas Platform</a></td>
+    <td class="tracker">Bug</td>
+    <td class="status">New</td>
+    <td class="subject"><a href="./issues-6.html">Add CSV export to the invoices list</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-52" class="hascontextmenu odd issue tracker-3 status-2 priority-3 priority-high3 overdue child behind-schedule assigned-to-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="52" /></td>
+    <td class="id"><a href="./issues-52.html">52</a></td>
+    <td class="project"><a href="./projects-website.html">Website Redesign</a></td>
+    <td class="tracker">Support</td>
+    <td class="status">In Progress</td>
+    <td class="subject"><a href="./issues-52.html">Refactor payment provider adapters (Website Redesign)</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-24" class="hascontextmenu even issue tracker-3 status-4 priority-3 priority-high3 overdue behind-schedule assigned-to-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="24" /></td>
+    <td class="id"><a href="./issues-24.html">24</a></td>
+    <td class="project"><a href="./projects-atlas-api.html">Atlas API</a></td>
+    <td class="tracker">Support</td>
+    <td class="status">Feedback</td>
+    <td class="subject"><a href="./issues-24.html">Webhook retries with exponential backoff (Atlas API)</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-18" class="hascontextmenu odd issue tracker-3 status-4 priority-3 priority-high3 overdue behind-schedule assigned-to-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="18" /></td>
+    <td class="id"><a href="./issues-18.html">18</a></td>
+    <td class="project"><a href="./projects-atlas-api.html">Atlas API</a></td>
+    <td class="tracker">Support</td>
+    <td class="status">Feedback</td>
+    <td class="subject"><a href="./issues-18.html">Dashboard charts render blank on Safari</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-10" class="hascontextmenu even issue tracker-1 status-1 priority-3 priority-high3 overdue behind-schedule created-by-me assigned-to-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="10" /></td>
+    <td class="id"><a href="./issues-10.html">10</a></td>
+    <td class="project"><a href="./projects-atlas.html">Atlas Platform</a></td>
+    <td class="tracker">Bug</td>
+    <td class="status">New</td>
+    <td class="subject"><a href="./issues-10.html">Slow query on the activity page</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-1" class="hascontextmenu odd issue tracker-1 status-1 priority-2 priority-default overdue parent behind-schedule assigned-to-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="1" /></td>
+    <td class="id"><a href="./issues-1.html">1</a></td>
+    <td class="project"><a href="./projects-atlas.html">Atlas Platform</a></td>
+    <td class="tracker">Bug</td>
+    <td class="status">New</td>
+    <td class="subject"><a href="./issues-1.html">Document the deployment runbook (Atlas Platform)</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+</form>
+
+</div>
+  </div>
+  <div id="list-right" class="block-receiver splitcontentright">
+    <div class="mypage-box" id="block-issuesreportedbyme"><div class="contextual"><span class="icon-only icon-sort-handle sort-handle" title="Move"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--reorder"></use></svg><span class="icon-label"></span></span><a class="icon-only icon-close" title="Delete" data-remote="true" rel="nofollow" data-method="post" href="/my/remove_block?block=issuesreportedbyme"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--close"></use></svg><span class="icon-label">Delete</span></a></div><div class="contextual">
+  <a href="#" onclick="$(&#39;#issuesreportedbyme-settings&#39;).toggle();; return false;" class="icon-only icon-settings" title="Options"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--settings"></use></svg><span class="icon-label">Options</span></a>
+</div>
+
+<h3>
+  
+  <a href="/issues?c%5B%5D=project&amp;c%5B%5D=tracker&amp;c%5B%5D=status&amp;c%5B%5D=subject&amp;f%5B%5D=status_id&amp;f%5B%5D=author_id&amp;f%5B%5D=project.status&amp;op%5Bauthor_id%5D=%3D&amp;op%5Bproject.status%5D=%3D&amp;op%5Bstatus_id%5D=o&amp;set_filter=1&amp;sort=updated_on%3Adesc&amp;v%5Bauthor_id%5D%5B%5D=me&amp;v%5Bproject.status%5D%5B%5D=1&amp;v%5Bstatus_id%5D%5B%5D=">Reported issues</a>
+  (16)
+</h3>
+
+<div id="issuesreportedbyme-settings" style="display:none;">
+  <form action="/my/page" accept-charset="UTF-8" data-remote="true" name="form-cb46a210" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+    <div id="list-definition">
+      <div class="box">
+        
+<div class="query-columns">
+      <label for="available_settings_issuesreportedbyme_columns">Available Columns</label>
+      <select name="available_columns[]" id="available_settings_issuesreportedbyme_columns" multiple="multiple" size="10" ondblclick="moveOptions(this.form.available_settings_issuesreportedbyme_columns, this.form.selected_settings_issuesreportedbyme_columns);"><option value="parent">Parent task</option>
+<option value="parent.subject">Parent task subject</option>
+<option value="priority">Priority</option>
+<option value="author">Author</option>
+<option value="assigned_to">Assignee</option>
+<option value="watcher_users">Watchers</option>
+<option value="updated_on">Updated</option>
+<option value="category">Category</option>
+<option value="fixed_version">Target version</option>
+<option value="start_date">Start date</option>
+<option value="due_date">Due date</option>
+<option value="estimated_hours">Estimated time</option>
+<option value="estimated_remaining_hours">Estimated remaining time</option>
+<option value="total_estimated_hours">Total estimated time</option>
+<option value="spent_hours">Spent time</option>
+<option value="total_spent_hours">Total spent time</option>
+<option value="done_ratio">% Done</option>
+<option value="created_on">Created</option>
+<option value="closed_on">Closed</option>
+<option value="last_updated_by">Last updated by</option>
+<option value="relations">Related issues</option>
+<option value="attachments">Files</option>
+<option value="cf_1">Platforms</option>
+<option value="is_private">Private</option>
+<option value="story_points">Story points</option>
+<option value="expert_agile_sprint">Sprint</option></select>
+</div>
+<div class="buttons">
+      <button type="button" class="move-right" onclick="moveOptions(this.form.available_settings_issuesreportedbyme_columns, this.form.selected_settings_issuesreportedbyme_columns);"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--arrow-narrow-right"></use></svg></button>
+      <button type="button" class="move-left" onclick="moveOptions(this.form.selected_settings_issuesreportedbyme_columns, this.form.available_settings_issuesreportedbyme_columns);"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--arrow-narrow-left"></use></svg></button>
+</div>
+<div class="query-columns">
+      <label for="selected_settings_issuesreportedbyme_columns">Selected Columns</label>
+      <select name="settings[issuesreportedbyme][columns][]" id="selected_settings_issuesreportedbyme_columns" multiple="multiple" size="10" ondblclick="moveOptions(this.form.selected_settings_issuesreportedbyme_columns, this.form.available_settings_issuesreportedbyme_columns);"><option value="project">Project</option>
+<option value="tracker">Tracker</option>
+<option value="status">Status</option>
+<option value="subject">Subject</option></select>
+</div>
+<div class="buttons">
+      <button type="button" onclick="moveOptionTop(this.form.selected_settings_issuesreportedbyme_columns);">&#8648;</button>
+      <button type="button" onclick="moveOptionUp(this.form.selected_settings_issuesreportedbyme_columns);">&#8593;</button>
+      <button type="button" onclick="moveOptionDown(this.form.selected_settings_issuesreportedbyme_columns);">&#8595;</button>
+      <button type="button" onclick="moveOptionBottom(this.form.selected_settings_issuesreportedbyme_columns);">&#8650;</button>
+</div>
+
+<script>
+//<![CDATA[
+
+$(document).ready(function(){
+  $('.query-columns').closest('form').submit(function(){
+    $('#selected_settings_issuesreportedbyme_columns option:not(:disabled)').prop('selected', true);
+  });
+});
+
+//]]>
+</script>
+      </div>
+    </div>
+    <p>
+      <input type="submit" name="commit" value="Save" data-disable-with="Save" />
+      <a href="#" onclick="$(&#39;#issuesreportedbyme-settings&#39;).toggle();; return false;">Cancel</a>
+    </p>
+</form></div>
+
+  
+<form data-cm-url="/issues/context_menu" action="/my/page" accept-charset="UTF-8" name="form-15175f0f" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/my/page" autocomplete="off" />
+<input type="hidden" name="c[]" value="id" autocomplete="off" /><input type="hidden" name="c[]" value="project" autocomplete="off" /><input type="hidden" name="c[]" value="tracker" autocomplete="off" /><input type="hidden" name="c[]" value="status" autocomplete="off" /><input type="hidden" name="c[]" value="subject" autocomplete="off" />
+<div class="autoscroll">
+<table class="list issues odd-even sort-by-updated-on sort-desc">
+  <thead>
+    <tr>
+      <th class="checkbox hide-when-print">
+        <input type="checkbox" name="check_all" id="check_all" value="" class="toggle-selection" title="Check all / Uncheck all" />
+      </th>
+        <th class="id"><a title="Sort by &quot;#&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesreportedbyme%5D%5Bsort%5D=id%3Adesc%2Cupdated_on%3Adesc">#</a></th>
+        <th class="project"><a title="Sort by &quot;Project&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesreportedbyme%5D%5Bsort%5D=project%2Cupdated_on%3Adesc">Project</a></th>
+        <th class="tracker"><a title="Sort by &quot;Tracker&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesreportedbyme%5D%5Bsort%5D=tracker%2Cupdated_on%3Adesc">Tracker</a></th>
+        <th class="status"><a title="Sort by &quot;Status&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesreportedbyme%5D%5Bsort%5D=status%2Cupdated_on%3Adesc">Status</a></th>
+        <th class="subject"><a title="Sort by &quot;Subject&quot;" data-remote="true" rel="nofollow" data-method="post" href="/my/page?settings%5Bissuesreportedbyme%5D%5Bsort%5D=subject%2Cupdated_on%3Adesc">Subject</a></th>
+      <th class="buttons hide-when-print"></th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr id="issue-86" class="hascontextmenu even issue tracker-2 status-2 priority-2 priority-default overdue child parent private behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="86" /></td>
+    <td class="id"><a href="./issues-86.html">86</a></td>
+    <td class="project"><a href="./projects-dwh.html">Data Warehouse</a></td>
+    <td class="tracker">Feature</td>
+    <td class="status">In Progress</td>
+    <td class="subject"><a href="./issues-86.html">Document the deployment runbook</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-88" class="hascontextmenu odd issue tracker-3 status-2 priority-2 priority-default overdue child behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="88" /></td>
+    <td class="id"><a href="./issues-88.html">88</a></td>
+    <td class="project"><a href="./projects-dwh.html">Data Warehouse</a></td>
+    <td class="tracker">Support</td>
+    <td class="status">In Progress</td>
+    <td class="subject"><a href="./issues-88.html">Push notifications arrive twice on Android</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-92" class="hascontextmenu even issue tracker-1 status-2 priority-4 priority-high2 overdue behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="92" /></td>
+    <td class="id"><a href="./issues-92.html">92</a></td>
+    <td class="project"><a href="./projects-dwh.html">Data Warehouse</a></td>
+    <td class="tracker">Bug</td>
+    <td class="status">In Progress</td>
+    <td class="subject"><a href="./issues-92.html">Dark mode: unreadable text in tooltips</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-63" class="hascontextmenu odd issue tracker-3 status-1 priority-1 priority-lowest overdue child behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="63" /></td>
+    <td class="id"><a href="./issues-63.html">63</a></td>
+    <td class="project"><a href="./projects-tools.html">Internal Tools</a></td>
+    <td class="tracker">Support</td>
+    <td class="status">New</td>
+    <td class="subject"><a href="./issues-63.html">Translate onboarding screens to Serbian</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-72" class="hascontextmenu even issue tracker-1 status-3 priority-4 priority-high2 overdue behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="72" /></td>
+    <td class="id"><a href="./issues-72.html">72</a></td>
+    <td class="project"><a href="./projects-tools.html">Internal Tools</a></td>
+    <td class="tracker">Bug</td>
+    <td class="status">Resolved</td>
+    <td class="subject"><a href="./issues-72.html">Password reset e-mail lands in spam</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-49" class="hascontextmenu odd issue tracker-1 status-2 priority-5 priority-highest overdue parent behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="49" /></td>
+    <td class="id"><a href="./issues-49.html">49</a></td>
+    <td class="project"><a href="./projects-website.html">Website Redesign</a></td>
+    <td class="tracker">Bug</td>
+    <td class="status">In Progress</td>
+    <td class="subject"><a href="./issues-49.html">Dark mode: unreadable text in tooltips (Website Redesign)</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-51" class="hascontextmenu even issue tracker-2 status-4 priority-5 priority-highest overdue child behind-schedule created-by-me idnt idnt-1">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="51" /></td>
+    <td class="id"><a href="./issues-51.html">51</a></td>
+    <td class="project"><a href="./projects-website.html">Website Redesign</a></td>
+    <td class="tracker">Feature</td>
+    <td class="status">Feedback</td>
+    <td class="subject"><a href="./issues-51.html">Add CSV export to the invoices list (Website Redesign)</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-59" class="hascontextmenu odd issue tracker-2 status-2 priority-2 priority-default overdue behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="59" /></td>
+    <td class="id"><a href="./issues-59.html">59</a></td>
+    <td class="project"><a href="./projects-website.html">Website Redesign</a></td>
+    <td class="tracker">Feature</td>
+    <td class="status">In Progress</td>
+    <td class="subject"><a href="./issues-59.html">Email Program Remediation Plan: Template Rebuild, Sending Infrastructure, List Warm-Up &amp; Launch Gate</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-48" class="hascontextmenu even issue tracker-3 status-2 priority-4 priority-high2 overdue behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="48" /></td>
+    <td class="id"><a href="./issues-48.html">48</a></td>
+    <td class="project"><a href="./projects-mobile.html">Mobile Apps</a></td>
+    <td class="tracker">Support</td>
+    <td class="status">In Progress</td>
+    <td class="subject"><a href="./issues-48.html">Search results ignore diacritics (č, ć, š, ž, đ)</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  <tr id="issue-43" class="hascontextmenu odd issue tracker-3 status-3 priority-1 priority-lowest overdue behind-schedule created-by-me ">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="43" /></td>
+    <td class="id"><a href="./issues-43.html">43</a></td>
+    <td class="project"><a href="./projects-mobile.html">Mobile Apps</a></td>
+    <td class="tracker">Support</td>
+    <td class="status">Resolved</td>
+    <td class="subject"><a href="./issues-43.html">Add CSV export to the invoices list (Mobile Apps)</a></td>
+    <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+</form>
+
+</div>
+  </div>
+
+</div>
+
+
+
+<script>
+//<![CDATA[
+
+$(document).ready(function(){
+  $('#block-select').val('');
+  $('.block-receiver').sortable({
+    connectWith: '.block-receiver',
+    tolerance: 'pointer',
+    handle: '.sort-handle',
+    start: function(event, ui){$(this).parent().addClass('dragging');},
+    stop: function(event, ui){$(this).parent().removeClass('dragging');},
+    update: function(event, ui){
+      // trigger the call on the list that receives the block only
+      if ($(this).find(ui.item).length > 0) {
+        $.ajax({
+          url: "/my/order_blocks",
+          type: 'post',
+          data: {
+            'group': $(this).attr('id').replace(/^list-/, ''),
+            'blocks': $.map($(this).children(), function(el){return $(el).attr('id').replace(/^block-/, '');})
+          }
+        });
+      }
+    }
+  });
+});
+
+//]]>
+</script>
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>

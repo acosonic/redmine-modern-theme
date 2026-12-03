@@ -1,0 +1,167 @@
+/**
+ * Redmine - project management software
+ * Copyright (C) 2006-  Jean-Philippe Lang
+ * This code is released under the GNU General Public License.
+ */
+
+.jstBlock .hidden {
+    display: none;
+}
+.jstEditor {
+    padding-inline-start: 0px;
+}
+.jstEditor textarea, .jstEditor iframe {
+    margin: 0;
+}
+.jstHandle {
+    block-size: 10px;
+    font-size: 0.1em;
+    cursor: s-resize;
+    /*background: transparent url("./img/resizer.png") no-repeat 45% 50%;*/
+}
+#content .jstTabs.tabs {
+    margin-block-end: -1px;
+}
+#content .jstTabs.tabs ul {border-block-end: 0;}
+#content .jstTabs.tabs li {
+    block-size: 42px;
+}
+#content .jstTabs.tabs li:before{
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    block-size: 100%;
+}
+#content .jstTabs.tabs li a {
+    display: inline-block;
+    vertical-align: bottom;
+    line-height: 19px;
+    border-block-end: 1px solid transparent;
+}
+.jstElements {
+    display: inline-block;
+    vertical-align: bottom;
+    padding-inline-start: 6px;
+    padding-block-end: 2px;
+    block-size: 26px;
+}
+.wiki-preview {
+    color: var(--oc-gray-9);
+    background-color: var(--oc-white);
+    border: 1px solid var(--oc-gray-4);
+}
+.wiki-preview p.empty-preview {color: var(--oc-gray-6); font-style: italic; margin-block-start: 1em; text-align: center;}
+
+.jstElements button {
+    margin-inline-end: 2px;
+    inline-size : 24px;
+    block-size: 24px;
+    padding: 4px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--oc-gray-4);
+    background-color : var(--oc-gray-0);
+    background-position : 50% 50%;
+    background-repeat: no-repeat;
+    cursor:pointer;
+    opacity:0.7;
+}
+.jstElements button:hover {
+    border-color: var(--oc-gray-5);
+    background-color: var(--oc-gray-3);
+    opacity:1;
+}
+.jstElements button span {
+    display : none;
+}
+.jstElements span {
+    display : inline;
+}
+
+.jstSpacer {
+    inline-size : 0px;
+    font-size: 1px;
+    margin-inline-end: 6px;
+}
+
+.jstElements .help { float: inline-end; margin-inline-end: 0.5em; padding-block-start: 8px; font-size: 0.9em; }
+.jstElements .help a {padding-block: 2px; padding-inline-start: 20px; padding-inline-end: 0; background: url("./help-872ce501.png") no-repeat 0 50%;}
+
+.table-generator td {
+    border: 2px solid var(--oc-gray-5);
+    background-color: white;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.table-generator td.selected-cell, .table-generator td:hover {
+    background-color: var(--oc-blue-1);
+}
+
+.table-generator {
+    position: absolute;
+    border-collapse: collapse;
+}
+
+/* Buttons
+-------------------------------------------------------- */
+.jstb_strong {
+    background-image: url("./jstoolbar/bold-9488b1ca.svg");
+}
+.jstb_em {
+    background-image: url("./jstoolbar/italic-581bb903.svg");
+}
+.jstb_ins {
+    background-image: url("./jstoolbar/underline-7f1532c4.svg");
+}
+.jstb_del {
+    background-image: url("./jstoolbar/strikethrough-845fb06b.svg");
+}
+.jstb_code {
+    background-image: url("./jstoolbar/letter-c-828e6ed3.svg");
+}
+.jstb_h1 {
+    background-image: url("./jstoolbar/h1-2c820a9f.svg");
+}
+.jstb_h2 {
+    background-image: url("./jstoolbar/h2-e48db650.svg");
+}
+.jstb_h3 {
+    background-image: url("./jstoolbar/h3-97122049.svg");
+}
+.jstb_ul {
+    background-image: url("./jstoolbar/list-3397686a.svg");
+}
+.jstb_ol {
+    background-image: url("./jstoolbar/list-numbers-9bd169a5.svg");
+}
+.jstb_tl {
+    background-image: url("./jstoolbar/list-check-cccb4f48.svg");
+}
+.jstb_bq {
+    background-image: url("./jstoolbar/indent-increase-16ddf219.svg");
+}
+.jstb_unbq {
+    background-image: url("./jstoolbar/indent-decrease-7146c0c1.svg");
+}
+.jstb_pre::before {
+    content: "pre";
+    font-size: 10px;
+    color: var(--oc-gray-9);
+    font-weight: 700
+}
+.jstb_precode {
+    background-image: url("./jstoolbar/code-099ac2b5.svg");
+}
+.jstb_link {
+    background-image: url("./jstoolbar/wiki_link-6a9c9575.svg");
+}
+.jstb_img {
+    background-image: url("./jstoolbar/image-0b4f4f05.svg");
+}
+.jstb_table {
+    background-image: url("./jstoolbar/table-0cf07e5d.svg");
+}
+.jstb_help {
+    background-image: url("./jstoolbar/help-16e39147.svg");
+}

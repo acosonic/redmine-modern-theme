@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Overview - Website Redesign - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/modern-redmine-theme/application-fca510d3.css" media="all" />
+<link rel="stylesheet" href="./assets/responsive-194751d3.css" media="all" />
+
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 6","otherName":"Redmine 7","otherHref":"../7/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-aa3117da.js"></script>
+<script src="./assets/responsive-aa0cdb6f.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/modern-redmine-theme/theme-1cd31c90.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=website\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=website\u0026q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<link rel="alternate" type="application/atom+xml" title="ATOM" href="http://127.0.0.1:3001/projects/website/activity.atom?key=b21f0f96ddfafae5025f5f5f3cdbf5d2ac92bb06" />
+<meta name="robots" content="noindex">
+</head>
+<body class="theme-Modern-redmine-theme project-website has-main-menu controller-projects action-show avatars-off" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/projects/website/search" accept-charset="UTF-8" name="form-a518995a" method="get">
+            
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-1.html"><span role="img" class="avatar-color-1 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-1.html">admin</a>
+        </div>
+
+        <h3>Project</h3>
+        <span class="js-project-menu"></span>
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+
+<div id="top-menu">
+    <div id="account">
+        <ul><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>    </div>
+    <div id="loggedas">Logged in as <a class="user active" href="./users-1.html">admin</a></div>
+    <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul></div>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/projects/website/search" accept-charset="UTF-8" name="form-32fcef0e" method="get">
+        <input type="hidden" name="scope" autocomplete="off" />
+        
+        <label for='q'>
+          <a accesskey="4" href="/projects/website/search">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Website Redesign</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=overview" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:0px;">Data Warehouse</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><strong>All Projects</strong><a title="Atlas Platform" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" class="selected" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1><span class="current-project">Website Redesign</span></h1>
+
+    <div id="main-menu" class="tabs">
+        <ul><li>
+<a onclick="toggleNewObjectDropdown(); return false;" id="new-object" class="new-object" href="#"> + </a>
+<ul class="menu-children"><li><a accesskey="7" class="new-issue-sub" href="/projects/website/issues/new">New issue</a></li><li><a class="new-issue-category" href="/projects/website/issue_categories/new">New category</a></li><li><a class="new-version" href="/projects/website/versions/new">New version</a></li><li><a class="new-timelog" href="/projects/website/time_entries/new">Log time</a></li><li><a class="new-news" href="/projects/website/news/new">Add news</a></li><li><a class="new-document" href="/projects/website/documents/new">New document</a></li><li><a class="new-wiki-page" href="/projects/website/wiki/new">New wiki page</a></li><li><a class="new-file" href="/projects/website/files/new">New file</a></li></ul>
+</li><li><a class="overview selected" href="./projects-website.html">Overview</a></li><li><a class="activity" href="/projects/website/activity">Activity</a></li><li><a class="roadmap" href="/projects/website/roadmap">Roadmap</a></li><li><a class="issues" href="/projects/website/issues">Issues</a></li><li><a class="time-entries" href="/projects/website/time_entries">Spent time</a></li><li><a class="gantt" href="/projects/website/issues/gantt">Gantt</a></li><li><a class="calendar" href="/projects/website/issues/calendar">Calendar</a></li><li><a class="news" href="/projects/website/news">News</a></li><li><a class="documents" href="/projects/website/documents">Documents</a></li><li><a class="wiki" href="/projects/website/wiki">Wiki</a></li><li><a class="files" href="/projects/website/files">Files</a></li><li><a class="settings" href="/projects/website/settings">Settings</a></li></ul>
+        <div class="tabs-buttons" style="display:none;">
+            <button class="tab-left icon-only" onclick="moveTabLeft(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-left"></use></svg>
+            </button>
+            <button class="tab-right icon-only" onclick="moveTabRight(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-right"></use></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="main" class="nosidebar">
+  
+    <div id="sidebar">
+        <div id="sidebar-wrapper">
+          
+
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <div class="contextual">
+  <a class="icon bookmark icon-bookmark-off" data-remote="true" rel="nofollow" data-method="post" href="/projects/website/bookmark"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--bookmark-add"></use></svg><span class="icon-label">Add bookmark</span></a>
+
+  <span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items">
+    <a class="icon icon-add" href="/projects/new?parent_id=website"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--add"></use></svg><span class="icon-label">New subproject</span></a>
+      <a data-confirm="Are you sure you want to close the &#39;Website Redesign&#39; project to make it read-only?" class="icon icon-lock" rel="nofollow" data-method="post" href="/projects/website/close"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--lock"></use></svg><span class="icon-label">Close</span></a>
+    <a class="icon icon-del" rel="nofollow" data-method="delete" href="/projects/website"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--del"></use></svg><span class="icon-label">Delete</span></a>
+  <a class="icon icon-settings" href="/projects/website/settings"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--settings"></use></svg><span class="icon-label">Settings</span></a>
+</div></div></span></div>
+
+<h2>Overview</h2>
+
+
+<div class="splitcontent">
+<div class="splitcontentleft">
+  <div class="wiki">
+    <p>Marketing site relaunch with a new design system, CMS migration and a long description that should be clamped on the project board because nobody reads four lines of text in a card.</p>
+  </div>
+
+  <div class="issues box">
+    <h3 class="icon icon-issue">
+      <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg><span class="icon-label">Issue tracking</span>&nbsp;
+      <a class="icon-only icon-zoom-in" title="Details" href="/projects/website/issues/report/tracker"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--zoom-in"></use></svg><span class="icon-label">Details</span></a>
+    </h3>
+    <table class="list issue-report">
+      <thead>
+        <tr>
+          <th></th>
+          <th>open</th>
+          <th>closed</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name">
+            <a href="/projects/website/issues?set_filter=1&amp;tracker_id=1">Bug</a>
+          </td>
+          <td>
+            <a href="/projects/website/issues?set_filter=1&amp;tracker_id=1">4</a>
+          </td>
+          <td>
+            <a href="/projects/website/issues?set_filter=1&amp;status_id=c&amp;tracker_id=1">0</a>
+          </td>
+          <td class="total">
+            <a href="/projects/website/issues?set_filter=1&amp;status_id=%2A&amp;tracker_id=1">4</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="name">
+            <a href="/projects/website/issues?set_filter=1&amp;tracker_id=2">Feature</a>
+          </td>
+          <td>
+            <a href="/projects/website/issues?set_filter=1&amp;tracker_id=2">2</a>
+          </td>
+          <td>
+            <a href="/projects/website/issues?set_filter=1&amp;status_id=c&amp;tracker_id=2">1</a>
+          </td>
+          <td class="total">
+            <a href="/projects/website/issues?set_filter=1&amp;status_id=%2A&amp;tracker_id=2">3</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="name">
+            <a href="/projects/website/issues?set_filter=1&amp;tracker_id=3">Support</a>
+          </td>
+          <td>
+            <a href="/projects/website/issues?set_filter=1&amp;tracker_id=3">3</a>
+          </td>
+          <td>
+            <a href="/projects/website/issues?set_filter=1&amp;status_id=c&amp;tracker_id=3">2</a>
+          </td>
+          <td class="total">
+            <a href="/projects/website/issues?set_filter=1&amp;status_id=%2A&amp;tracker_id=3">5</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <a href="/projects/website/issues?set_filter=1">View all issues</a>
+      | <a href="/projects/website/issues/report">Summary</a>
+        | <a href="/projects/website/issues/calendar">Calendar</a>
+        | <a href="/projects/website/issues/gantt">Gantt</a>
+    </p>
+  </div>
+
+  <div class="spent_time box">
+    <h3 class="icon icon-time"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--time"></use></svg><span class="icon-label">Time tracking</span></h3>
+    <ul>
+        <li>Estimated time: 78:00 hours</li>
+        <li>Spent time: 23:00 hours</li>
+    </ul>
+    <p>
+      <a href="/projects/website/time_entries/new">Log time</a> |
+    <a href="/projects/website/time_entries">Details</a> |
+    <a href="/projects/website/time_entries/report">Report</a>
+    </p>
+  </div>
+  
+</div>
+
+<div class="splitcontentright">
+  <div class="news box">
+    <h3 class="icon icon-news"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg><span class="icon-label">Latest news</span></h3>
+    <p>
+<a href="./news-15.html">Website Redesign: sprint 3 review</a>
+
+<br />
+<span class="summary">What shipped, what slipped and what is next.</span><br />
+<span class="author">Added by <a class="user active" href="./users-8.html">Stefan Đorđević</a> <a title="12/02/2026 03:02 PM" href="/projects/website/activity?from=2026-12-02">about 23 hours</a> ago</span></p>
+<p>
+<a href="./news-14.html">Website Redesign: sprint 2 review</a>
+
+<br />
+<span class="summary">What shipped, what slipped and what is next.</span><br />
+<span class="author">Added by <a class="user active" href="./users-1.html">Redmine Admin</a> <a title="12/02/2026 03:02 PM" href="/projects/website/activity?from=2026-12-02">about 23 hours</a> ago</span></p>
+<p>
+<a href="./news-13.html">Website Redesign: sprint 1 review</a>
+
+<br />
+<span class="summary">What shipped, what slipped and what is next.</span><br />
+<span class="author">Added by <a class="user active" href="./users-5.html">Ana Kovač</a> <a title="12/02/2026 03:02 PM" href="/projects/website/activity?from=2026-12-02">about 23 hours</a> ago</span></p>
+
+    <p><a href="/projects/website/news">View all news</a></p>
+  </div>
+
+    <div class="members box">
+    <h3 class="icon icon-group"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--group"></use></svg><span class="icon-label">Members</span></h3>
+      <p><span class="label">Manager:</span> <a class="user active" href="./users-1.html">Redmine Admin</a>, <a class="user active" href="./users-8.html">Stefan Đorđević</a>, <a class="user active" href="./users-12.html">Wei Zhang</a></p>
+      <p><span class="label">Developer:</span> <a class="user active" href="./users-5.html">Ana Kovač</a>, <a class="user active" href="./users-7.html">Jelena Ilić</a></p>
+      <p><span class="label">Reporter:</span> <a class="user active" href="./users-10.html">Omar Haddad</a></p>
+  </div>
+
+
+
+  
+</div>
+</div>
+
+
+
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>

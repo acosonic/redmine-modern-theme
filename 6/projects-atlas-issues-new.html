@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>New issue - Atlas Platform - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/modern-redmine-theme/application-fca510d3.css" media="all" />
+<link rel="stylesheet" href="./assets/responsive-194751d3.css" media="all" />
+
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 6","otherName":"Redmine 7","otherHref":"../7/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-aa3117da.js"></script>
+<script src="./assets/responsive-aa0cdb6f.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/modern-redmine-theme/theme-1cd31c90.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=atlas\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=atlas\u0026q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<script src="./assets/jstoolbar/jstoolbar-d7c21366.js"></script><script src="./assets/jstoolbar/common_mark-8a9a868d.js"></script><script src="./assets/jstoolbar/lang/jstoolbar-en-85c9edfe.js"></script><script>
+//<![CDATA[
+var wikiImageMimeTypes = ["image/gif","image/jpeg","image/png","image/tiff","image/webp","image/x-ms-bmp"];var userHlLanguages = ["c","cpp","csharp","css","diff","go","groovy","html","java","javascript","objc","perl","php","python","r","ruby","sass","scala","shell","sql","swift","xml","yaml"];
+//]]>
+</script><link rel="stylesheet" href="./assets/jstoolbar-57267577.css" media="screen" /><script>
+//<![CDATA[
+var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', buttonImageOnly: true, buttonImage: './assets/calendar-503585d1.png', showButtonPanel: true, showWeek: true, showOtherMonths: true, selectOtherMonths: true, changeMonth: true, changeYear: true, beforeShow: beforeShowDatePicker};
+//]]>
+</script>  <script src="./assets/attachments-e7b3198a.js"></script>
+    <meta name="robots" content="noindex,follow,noarchive" />
+<meta name="robots" content="noindex">
+</head>
+<body class="theme-Modern-redmine-theme project-atlas has-main-menu controller-issues action-new avatars-off" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-fdccae6d" method="get">
+            <input type="hidden" name="issues" value="1" autocomplete="off" />
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-1.html"><span role="img" class="avatar-color-1 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-1.html">admin</a>
+        </div>
+
+        <h3>Project</h3>
+        <span class="js-project-menu"></span>
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+
+<div id="top-menu">
+    <div id="account">
+        <ul><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>    </div>
+    <div id="loggedas">Logged in as <a class="user active" href="./users-1.html">admin</a></div>
+    <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul></div>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-a7c8461f" method="get">
+        <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
+        <input type="hidden" name="issues" value="1" autocomplete="off" />
+        <label for='q'>
+          <a accesskey="4" href="/projects/atlas/search?scope=subprojects">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Atlas Platform</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=issues" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:0px;">Atlas Billing</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:0px;">Atlas API</span></a><strong>All Projects</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1><span class="current-project">Atlas Platform</span></h1>
+
+    <div id="main-menu" class="tabs">
+        <ul><li>
+<a onclick="toggleNewObjectDropdown(); return false;" id="new-object" class="new-object" href="#"> + </a>
+<ul class="menu-children"><li><a accesskey="7" class="new-issue-sub" href="./projects-atlas-issues-new.html">New issue</a></li><li><a class="new-issue-category" href="/projects/atlas/issue_categories/new">New category</a></li><li><a class="new-version" href="/projects/atlas/versions/new">New version</a></li><li><a class="new-timelog" href="/projects/atlas/time_entries/new">Log time</a></li><li><a class="new-news" href="/projects/atlas/news/new">Add news</a></li><li><a class="new-document" href="/projects/atlas/documents/new">New document</a></li><li><a class="new-wiki-page" href="/projects/atlas/wiki/new">New wiki page</a></li><li><a class="new-file" href="/projects/atlas/files/new">New file</a></li></ul>
+</li><li><a class="overview" href="./projects-atlas.html">Overview</a></li><li><a class="activity" href="./projects-atlas-activity.html">Activity</a></li><li><a class="roadmap" href="./projects-atlas-roadmap.html">Roadmap</a></li><li><a class="issues selected" href="./index.html">Issues</a></li><li><a class="time-entries" href="./projects-atlas-time_entries.html">Spent time</a></li><li><a class="gantt" href="./projects-atlas-issues-gantt.html">Gantt</a></li><li><a class="calendar" href="./projects-atlas-issues-calendar.html">Calendar</a></li><li><a class="news" href="./projects-atlas-news.html">News</a></li><li><a class="documents" href="./projects-atlas-documents.html">Documents</a></li><li><a class="wiki" href="./projects-atlas-wiki.html">Wiki</a></li><li><a class="files" href="./projects-atlas-files.html">Files</a></li><li><a class="settings" href="./projects-atlas-settings.html">Settings</a></li></ul>
+        <div class="tabs-buttons" style="display:none;">
+            <button class="tab-left icon-only" onclick="moveTabLeft(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-left"></use></svg>
+            </button>
+            <button class="tab-right icon-only" onclick="moveTabRight(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-right"></use></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="main" class="nosidebar">
+  
+    <div id="sidebar">
+        <div id="sidebar-wrapper">
+          
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <h2>New issue</h2>
+
+
+
+<form class="new_issue" id="issue-form" enctype="multipart/form-data" action="/projects/atlas/issues" accept-charset="UTF-8" name="issue-form-7c358db4" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  
+  
+  <div class="box tabular">
+    <div id="all_attributes">
+    
+
+<input type="hidden" name="form_update_triggered_by" id="form_update_triggered_by" value="" autocomplete="off" />
+
+
+<p id="issue_is_private_wrap">
+  <input name="issue[is_private]" type="hidden" value="0" autocomplete="off" /><input type="checkbox" value="1" name="issue[is_private]" id="issue_is_private" /><label class="inline" for="issue_is_private" id="issue_is_private_label">Private</label>
+</p>
+
+<p><label for="issue_project_id">Project<span class="required"> *</span></label><select onchange="updateIssueFrom(&#39;/projects/atlas/issues/new.js&#39;, this)" name="issue[project_id]" id="issue_project_id"><option value="1" selected="selected">Atlas Platform</option><option value="2">&nbsp;&nbsp;&#187; Atlas API</option><option value="3">&nbsp;&nbsp;&#187; Atlas Billing</option></select></p>
+
+<p>
+  <label for="issue_tracker_id">Tracker<span class="required"> *</span></label><select onchange="updateIssueFrom(&#39;/projects/atlas/issues/new.js&#39;, this)" name="issue[tracker_id]" id="issue_tracker_id"><option selected="selected" value="1">Bug</option>
+<option value="2">Feature</option>
+<option value="3">Support</option></select>
+  
+</p>
+  <script>
+//<![CDATA[
+
+  function selectTracker(id) {
+    var target = $('#issue_tracker_id');
+    target.attr("selected", false);
+    target.find('option[value="' + id + '"]').prop('selected', true);
+    target.trigger('change');
+    hideModal('#trackers_description h3');
+  }
+
+//]]>
+</script>
+
+<p><label for="issue_subject">Subject<span class="required"> *</span></label><input size="80" maxlength="255" type="text" value="" name="issue[subject]" id="issue_subject" /></p>
+
+<p>
+  <label for="issue_description">Description</label>
+  <span id="issue_description_and_toolbar">
+    <textarea cols="60" accesskey="e" class="wiki-edit" rows="10" data-auto-complete="true" data-controller="list-autofill" data-action="beforeinput-&gt;list-autofill#handleBeforeInput" data-list-autofill-text-formatting-param="common_mark" name="issue[description]" id="issue_description">
+</textarea>
+</span>  
+</p>
+<script>
+//<![CDATA[
+var wikiToolbar = new jsToolBar(document.getElementById('issue_description')); wikiToolbar.setHelpLink('/help/wiki_syntax'); wikiToolbar.setPreviewUrl('/issues/preview?project_id=atlas'); wikiToolbar.draw();
+//]]>
+</script>
+
+<div id="attributes" class="attributes">
+  
+
+<div class="splitcontent">
+<div class="splitcontentleft">
+<p>
+  <label for="issue_status_id">Status<span class="required"> *</span></label><select onchange="updateIssueFrom(&#39;/projects/atlas/issues/new.js&#39;, this)" name="issue[status_id]" id="issue_status_id"><option selected="selected" value="1">New</option></select>
+  
+</p>
+<script>
+//<![CDATA[
+
+  function selectIssueStatus(id) {
+    var target = $('#issue_status_id');
+    target.attr("selected", false);
+    target.find('option[value="' + id + '"]').prop('selected', true);
+    target.trigger('change');
+    hideModal('#issue_statuses_description h3');
+  }
+
+//]]>
+</script>
+<input type="hidden" name="was_default_status" value="1" autocomplete="off" />
+
+<p><label for="issue_priority_id">Priority<span class="required"> *</span></label><select name="issue[priority_id]" id="issue_priority_id"><option value="1">Low</option>
+<option selected="selected" value="2">Normal</option>
+<option value="3">High</option>
+<option value="4">Urgent</option>
+<option value="5">Immediate</option></select></p>
+
+<p>
+  <label for="issue_assigned_to_id">Assignee</label><select name="issue[assigned_to_id]" id="issue_assigned_to_id"><option value="" label=" "></option>
+<option value="1">&lt;&lt; me &gt;&gt;</option><option value="11">Lucía Fernández</option><option value="6">Marko Petrović</option><option value="9">Mila Šarić</option><option value="10">Omar Haddad</option><option value="1">Redmine Admin</option><option value="12">Wei Zhang</option></select>
+    <a class="assign-to-me-link" href="#" data-id="1">Assign to me</a>
+</p>
+
+
+<p><label for="issue_fixed_version_id">Target version</label><select name="issue[fixed_version_id]" id="issue_fixed_version_id"><option value="" label=" "></option>
+<option value="2">1.1</option>
+<option value="3">2.0</option></select>
+<a title="New version" tabindex="200" class="icon-only icon-add" data-remote="true" data-method="get" href="/projects/atlas/versions/new"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--add"></use></svg><span class="icon-label">New version</span></a>
+</p>
+</div>
+
+<div class="splitcontentright">
+<p id="parent_issue"><label for="issue_parent_issue_id">Parent task</label><input size="10" onchange="updateIssueFrom(&#39;/projects/atlas/issues/new.js&#39;, this)" type="text" name="issue[parent_issue_id]" id="issue_parent_issue_id" /></p>
+<script>
+//<![CDATA[
+observeAutocompleteField('issue_parent_issue_id', '/issues/auto_complete?project_id=atlas&scope=tree&status=o')
+//]]>
+</script>
+
+<p id="start_date_area">
+  <label for="issue_start_date">Start date</label><input max="9999-12-31" size="10" value="2026-12-03" type="date" name="issue[start_date]" id="issue_start_date" />
+  <script>
+//<![CDATA[
+$(function() { $('#issue_start_date').addClass('date').datepickerFallback(datepickerOptions); });
+//]]>
+</script>
+</p>
+
+<p id="due_date_area">
+  <label for="issue_due_date">Due date</label><input max="9999-12-31" size="10" type="date" name="issue[due_date]" id="issue_due_date" />
+  <script>
+//<![CDATA[
+$(function() { $('#issue_due_date').addClass('date').datepickerFallback(datepickerOptions); });
+//]]>
+</script>
+</p>
+
+<p><label for="issue_estimated_hours">Estimated time</label><input placeholder="h:mm" size="6" value="" type="text" name="issue[estimated_hours]" id="issue_estimated_hours" /> Hours</p>
+
+<p><label for="issue_done_ratio">% Done</label><select name="issue[done_ratio]" id="issue_done_ratio"><option selected="selected" value="0">0 %</option>
+<option value="10">10 %</option>
+<option value="20">20 %</option>
+<option value="30">30 %</option>
+<option value="40">40 %</option>
+<option value="50">50 %</option>
+<option value="60">60 %</option>
+<option value="70">70 %</option>
+<option value="80">80 %</option>
+<option value="90">90 %</option>
+<option value="100">100 %</option></select></p>
+</div>
+</div>
+
+
+<div class="splitcontent">
+<div class="splitcontentleft">
+  <p><label><span>Platforms</span></label><span class="list_cf cf_1 check_box_group"><label><input type="checkbox" name="issue[custom_field_values][1][]" value="Web" /> Web</label><label><input type="checkbox" name="issue[custom_field_values][1][]" value="iOS" /> iOS</label><label><input type="checkbox" name="issue[custom_field_values][1][]" value="Android" /> Android</label><label><input type="checkbox" name="issue[custom_field_values][1][]" value="Desktop" /> Desktop</label><input type="hidden" name="issue[custom_field_values][1][]" value="" autocomplete="off" /></span></p>
+</div><div class="splitcontentright">
+</div>
+</div>
+
+
+
+
+
+</div>
+
+
+
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=atlas\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=atlas\u0026q="}');
+//]]>
+</script>
+
+  <script>
+//<![CDATA[
+rm.AutoComplete.dataSources = Object.assign(rm.AutoComplete.dataSources, JSON.parse('{"users":"/watchers/autocomplete_for_mention?object_type=issue\u0026project_id=atlas\u0026q="}'));
+//]]>
+</script>
+
+<script>
+//<![CDATA[
+
+$(document).ready(function(){
+  $("#issue_tracker_id, #issue_status_id").each(function(){
+    $(this).val($(this).find("option[selected=selected]").val());
+  });
+  $(".assign-to-me-link").click(function(event){
+    event.preventDefault();
+    var element = $(event.target);
+    $('#issue_assigned_to_id').val(element.data('id'));
+    element.hide();
+  });
+  $('#issue_assigned_to_id').change(function(event){
+    var assign_to_me_link = $(".assign-to-me-link");
+
+    if (assign_to_me_link.length > 0) {
+      var user_id = $(event.target).val();
+      var current_user_id = assign_to_me_link.data('id');
+
+      if (user_id == current_user_id) {
+        assign_to_me_link.hide();
+      } else {
+        assign_to_me_link.show();
+      }
+    }
+  });
+});
+
+//]]>
+</script>
+    </div>
+
+
+    <p id="attachments_form"><label>Files</label>
+<span class="attachments_form">
+  <span class="attachments_icons hidden">
+    <svg class="s18 icon-svg svg-del" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--del"></use></svg>
+    <svg class="s16 icon-svg svg-attachment" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--attachment"></use></svg>
+    <svg class="s16 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--loader"></use></svg>
+    <svg class="s16 icon-svg svg-hourglass" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--hourglass"></use></svg>
+  </span>
+  <span class="attachments_fields">
+  </span>
+  <span class="add_attachment" style="">
+    <input type="file" name="attachments[dummy][file]" class="file_selector filedrop" multiple="multiple" onchange="addInputFiles(this);" data-max-number-of-files-message="This file cannot be uploaded because it exceeds the maximum number of files that can be attached simultaneously (10)" data-max-file-size="5242880" data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (5 MB)" data-max-concurrent-uploads="2" data-upload-path="/uploads.js" data-param="attachments" data-description="true" data-description-placeholder="Optional description" />
+    (Maximum size: 5 MB)
+  </span>
+</span>
+
+</p>
+
+    <div id="watchers_form_container">
+        <input type="hidden" name="issue[watcher_user_ids][]" id="issue_watcher_user_ids_" value="" autocomplete="off" />
+  <p id="watchers_form"><label>Watchers</label>
+  <span id="watchers_inputs">
+    <label id="issue_watcher_user_ids_11" class="floating"><input type="checkbox" name="issue[watcher_user_ids][]" value="11" /> Lucía Fernández</label><label id="issue_watcher_user_ids_6" class="floating"><input type="checkbox" name="issue[watcher_user_ids][]" value="6" /> Marko Petrović</label><label id="issue_watcher_user_ids_9" class="floating"><input type="checkbox" name="issue[watcher_user_ids][]" value="9" /> Mila Šarić</label><label id="issue_watcher_user_ids_10" class="floating"><input type="checkbox" name="issue[watcher_user_ids][]" value="10" /> Omar Haddad</label><label id="issue_watcher_user_ids_1" class="floating"><input type="checkbox" name="issue[watcher_user_ids][]" value="1" /> Redmine Admin</label><label id="issue_watcher_user_ids_12" class="floating"><input type="checkbox" name="issue[watcher_user_ids][]" value="12" /> Wei Zhang</label>
+  </span>
+  <span class="search_for_watchers">
+  <a class="icon icon-add-bullet" data-remote="true" data-method="get" href="/watchers/new?project_id=atlas"><svg class="s12 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--add"></use></svg><span class="icon-label">Search for watchers to add</span></a>
+  </span>
+  </p>
+
+    </div>
+  </div>
+
+  <input type="submit" name="commit" value="Create" data-disable-with="Create" />
+  <input type="submit" name="continue" value="Create and add another" data-disable-with="Create and add another" />
+</form>
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>

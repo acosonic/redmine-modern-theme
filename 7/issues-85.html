@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>Feature #85: Login fails with SSO when the session cookie has expired - Data Warehouse - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-921e7f8d.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "tablesort": "./assets/tablesort.min-8f8a27b3.js",
+    "tablesort.number": "./assets/tablesort.number.min-5c169183.js",
+    "chart.js": "./assets/chart.min-cae696ba.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers/clipboard_controller": "./assets/controllers/clipboard_controller-33f6e136.js",
+    "controllers/custom_field_default_value_controller": "./assets/controllers/custom_field_default_value_controller-8e4989aa.js",
+    "controllers/dropdown_controller": "./assets/controllers/dropdown_controller-9c4fc4bc.js",
+    "controllers/gantt/chart_controller": "./assets/controllers/gantt/chart_controller-c7840aff.js",
+    "controllers/gantt/column_controller": "./assets/controllers/gantt/column_controller-94c327ff.js",
+    "controllers/gantt/options_controller": "./assets/controllers/gantt/options_controller-ac0d91d9.js",
+    "controllers/gantt/subjects_controller": "./assets/controllers/gantt/subjects_controller-f9af7aea.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/reports/details_controller": "./assets/controllers/reports/details_controller-21eb4cbd.js",
+    "controllers/repositories/stats_controller": "./assets/controllers/repositories/stats_controller-d8c4e406.js",
+    "controllers/selection_indent_controller": "./assets/controllers/selection_indent_controller-01007880.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js",
+    "controllers/table_paste_controller": "./assets/controllers/table_paste_controller-acd8726d.js",
+    "controllers/tablesort_controller": "./assets/controllers/tablesort_controller-0dce155e.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/tablesort.min-8f8a27b3.js">
+<link rel="modulepreload" href="./assets/tablesort.number.min-5c169183.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/clipboard_controller-33f6e136.js">
+<link rel="modulepreload" href="./assets/controllers/custom_field_default_value_controller-8e4989aa.js">
+<link rel="modulepreload" href="./assets/controllers/dropdown_controller-9c4fc4bc.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/chart_controller-c7840aff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/column_controller-94c327ff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/options_controller-ac0d91d9.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/subjects_controller-f9af7aea.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/reports/details_controller-21eb4cbd.js">
+<link rel="modulepreload" href="./assets/controllers/repositories/stats_controller-d8c4e406.js">
+<link rel="modulepreload" href="./assets/controllers/selection_indent_controller-01007880.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<link rel="modulepreload" href="./assets/controllers/table_paste_controller-acd8726d.js">
+<link rel="modulepreload" href="./assets/controllers/tablesort_controller-0dce155e.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 7","otherName":"Redmine 6","otherHref":"../6/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-b3e39fba.js"></script>
+<script src="./assets/responsive-73a80fb9.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/redmine-modern-theme/theme-eee87335.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=dwh\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=dwh\u0026q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<script src="./assets/jstoolbar/jstoolbar-d7c21366.js"></script><script src="./assets/jstoolbar/common_mark-8a9a868d.js"></script><script src="./assets/jstoolbar/lang/jstoolbar-en-85c9edfe.js"></script><script>
+//<![CDATA[
+var wikiImageMimeTypes = ["image/avif","image/gif","image/jpeg","image/png","image/tiff","image/webp","image/x-ms-bmp"];var userHlLanguages = ["c","cpp","csharp","css","diff","go","groovy","html","java","javascript","objc","perl","php","python","r","ruby","sass","scala","shell","sql","swift","xml","yaml"];
+//]]>
+</script><link rel="stylesheet" href="./assets/themes/redmine-modern-theme/jstoolbar-c67454a5.css" media="screen" /><script>
+//<![CDATA[
+var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', buttonImageOnly: true, buttonImage: './assets/calendar-503585d1.png', showButtonPanel: true, showWeek: true, showOtherMonths: true, selectOtherMonths: true, changeMonth: true, changeYear: true, beforeShow: beforeShowDatePicker};
+//]]>
+</script>  <script src="./assets/attachments-075ee549.js"></script>
+    <link rel="alternate" type="application/atom+xml" title="Data Warehouse - Feature #85: Login fails with SSO when the session cookie has expired" href="http://127.0.0.1:3000/issues/85.atom?key=4c6e2d127fa6232cc9b1d6805c4c046f79f90c88" />
+<script src="./assets/context_menu-40f5ee8f.js"></script><link rel="stylesheet" href="./assets/themes/redmine-modern-theme/context_menu-fdec6408.css" media="screen" /><meta name="robots" content="noindex">
+</head>
+<body class="theme-Redmine-modern-theme project-dwh has-main-menu controller-issues action-show" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/projects/dwh/search" accept-charset="UTF-8" name="form-7b09c4d7" method="get">
+            <input type="hidden" name="issues" value="1" autocomplete="off" />
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-3.html"><span role="img" class="avatar-color-3 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-3.html">admin</a>
+        </div>
+
+        <h3>Project</h3>
+        <span class="js-project-menu"></span>
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+<nav class="top-menu" id="top-menu">
+  <div class="general-menu">
+    <div class="top-menu__links">
+        <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul>    </div>
+  </div>
+
+  <div class="profile-menu">
+    <div id="account" class="dropdown" data-controller="dropdown">
+      <a href="#" class="dropdown-trigger" data-action="click->dropdown#toggle">
+        <span role="img" class="avatar-color-3 s22 avatar">RA</span>
+        <svg class="s14 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      </a>
+      <div class="dropdown-content hidden" data-dropdown-target="content">
+        <div class="user-info">
+          <span class="user-name">Redmine Admin</span>
+          <span class="user-login">@admin</span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <ul><li><a class="my-profile" href="/users/current">Profile</a></li><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/projects/dwh/search" accept-charset="UTF-8" name="form-db80cb31" method="get">
+        <input type="hidden" name="scope" autocomplete="off" />
+        <input type="hidden" name="issues" value="1" autocomplete="off" />
+        <label for='q'>
+          <a accesskey="4" href="/projects/dwh/search">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Data Warehouse</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=issues" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Data Warehouse" class="selected" href="./projects-dwh.html"><span style="padding-inline-start:0px;">Data Warehouse</span></a><a title="Atlas Platform" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><strong>All Projects</strong><a title="Atlas Platform" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" class="selected" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1><span class="breadcrumbs"><a class="root" href="./projects-tools.html">Internal Tools</a><span class="separator"> &raquo; </span></span><span class="current-project">Data Warehouse</span></h1>
+
+    <div id="main-menu" class="tabs">
+        <ul><li>
+<a onclick="toggleNewObjectDropdown(); return false;" id="new-object" class="new-object" href="#"> + </a>
+<ul class="menu-children"><li><a accesskey="7" class="new-issue-sub" href="/projects/dwh/issues/new">New issue</a></li><li><a class="new-issue-category" href="/projects/dwh/issue_categories/new">New category</a></li><li><a class="new-version" href="/projects/dwh/versions/new">New version</a></li><li><a class="new-timelog" href="/projects/dwh/time_entries/new">Log time</a></li><li><a class="new-news" href="/projects/dwh/news/new">Add news</a></li><li><a class="new-document" href="/projects/dwh/documents/new">New document</a></li><li><a class="new-wiki-page" href="/projects/dwh/wiki/new">New wiki page</a></li><li><a class="new-file" href="/projects/dwh/files/new">New file</a></li></ul>
+</li><li><a class="overview" href="./projects-dwh.html">Overview</a></li><li><a class="activity" href="/projects/dwh/activity">Activity</a></li><li><a class="roadmap" href="/projects/dwh/roadmap">Roadmap</a></li><li><a class="issues selected" href="/projects/dwh/issues">Issues</a></li><li><a class="time-entries" href="/projects/dwh/time_entries">Spent time</a></li><li><a class="gantt" href="/projects/dwh/issues/gantt">Gantt</a></li><li><a class="expert-agile" href="/projects/dwh/expert_agile/board">Agile board</a></li><li><a class="expert-agile-charts" href="/projects/dwh/expert_agile/charts">Agile charts</a></li><li><a class="expert-agile-backlog" href="/projects/dwh/expert_agile/backlog">Backlog</a></li><li><a class="calendar" href="/projects/dwh/issues/calendar">Calendar</a></li><li><a class="news" href="/projects/dwh/news">News</a></li><li><a class="documents" href="/projects/dwh/documents">Documents</a></li><li><a class="wiki" href="/projects/dwh/wiki">Wiki</a></li><li><a class="files" href="/projects/dwh/files">Files</a></li><li><a class="settings" href="/projects/dwh/settings">Settings</a></li></ul>
+        <div class="tabs-buttons" style="display:none;">
+            <button class="tab-left icon-only" onclick="moveTabLeft(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-left"></use></svg>
+            </button>
+            <button class="tab-right icon-only" onclick="moveTabRight(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-right"></use></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="main" class="collapsiblesidebar">
+  <script>
+//<![CDATA[
+$('#main.collapsiblesidebar').collapsibleSidebar();
+//]]>
+</script>
+    <div id="sidebar">
+          <div id="sidebar-switch-panel" style="visibility: hidden;">
+            <a id="sidebar-switch-button" class="" href="#">
+              <svg class="s20 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--chevrons-right"></use></svg></a>
+          </div>
+          <script>
+//<![CDATA[
+$('#sidebar-switch-panel').css('visibility', 'visible');
+//]]>
+</script>
+        <div id="sidebar-wrapper">
+            
+
+
+<h3>Custom queries</h3>
+<ul class="queries"><li><a class="query" data-disable-with="Issues assigned to me" href="/projects/dwh/issues?query_id=1">Issues assigned to me</a></li>
+<li><a class="query" data-disable-with="My open bugs" href="/projects/dwh/issues?query_id=8">My open bugs</a></li>
+<li><a class="query" data-disable-with="Reported issues" href="/projects/dwh/issues?query_id=2">Reported issues</a></li>
+<li><a class="query" data-disable-with="Updated issues" href="/projects/dwh/issues?query_id=3">Updated issues</a></li>
+<li><a class="query" data-disable-with="Watched issues" href="/projects/dwh/issues?query_id=4">Watched issues</a></li></ul>
+
+
+
+
+    <div id="watchers" data-watchable-id="85">
+      <div class="contextual">
+<a data-remote="true" data-method="get" href="/watchers/new?object_id=85&amp;object_type=issue">Add</a>
+</div>
+
+<h3>Watchers (3)</h3>
+
+<ul class="watchers"><li class="user-4"><span role="img" class="avatar-color-4 s16 avatar">AK</span><a class="user active user" href="./users-4.html">Ana Kovač</a> <a class="delete icon-only icon-link-break" title="Remove" data-remote="true" rel="nofollow" data-method="delete" href="/issues/85/watchers/4"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--link-break"></use></svg><span class="icon-label">Remove</span></a></li><li class="user-3"><span role="img" class="avatar-color-3 s16 avatar">RA</span><a class="user active user" href="./users-3.html">Redmine Admin</a> <a class="delete icon-only icon-link-break" title="Remove" data-remote="true" rel="nofollow" data-method="delete" href="/issues/85/watchers/3"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--link-break"></use></svg><span class="icon-label">Remove</span></a></li><li class="user-7"><span role="img" class="avatar-color-7 s16 avatar">SĐ</span><a class="user active user" href="./users-7.html">Stefan Đorđević</a> <a class="delete icon-only icon-link-break" title="Remove" data-remote="true" rel="nofollow" data-method="delete" href="/issues/85/watchers/7"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--link-break"></use></svg><span class="icon-label">Remove</span></a></li></ul>
+
+    </div>
+
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <div class="contextual">
+<a onclick="showAndScrollTo(&quot;update&quot;, &quot;issue_notes&quot;); return false;" class="icon icon-edit " accesskey="e" href="/issues/85/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+<a class="icon icon-time-add " href="/issues/85/time_entries/new"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--time-add"></use></svg><span class="icon-label">Log time</span></a>
+<a class="issue-85-watcher icon icon-fav" data-remote="true" rel="nofollow" data-method="delete" href="/watchers/watch?object_id=85&amp;object_type=issue"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--unwatch"></use></svg><span class="icon-label">Unwatch</span></a>
+<a class="icon icon-copy " href="/projects/dwh/issues/85/copy"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--copy"></use></svg><span class="icon-label">Copy</span></a>
+<span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items">
+  <a class="icon icon-copy-link" data-clipboard-text="http://127.0.0.1:3000/issues/85" data-controller="clipboard" data-action="clipboard#copyText" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--copy-link"></use></svg><span class="icon-label">Copy link</span></a>
+  <a data-confirm="Are you sure you want to delete the selected issue(s)?
+This will also delete 4 subtask(s)." class="icon icon-del " rel="nofollow" data-method="delete" href="/issues/85"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--del"></use></svg><span class="icon-label">Delete issue</span></a>
+</div></div></span></div>
+
+
+<h2 class="inline-block">Feature #85</h2><span class="badge badge-status-open">open</span>
+
+<div class="issue tracker-2 status-4 priority-2 priority-default overdue parent behind-schedule details">
+    <div class="next-prev-links contextual">
+      <span class="pagination">
+        <ul class="pages">
+          <li class="previous page">
+              <a title="#86" accesskey="p" href="./issues-86.html">« Previous</a>
+          </li>
+            <li class="page position">
+                <a href="/issues?f%5B%5D=status_id&amp;op%5Bstatus_id%5D=o&amp;page=1&amp;per_page=25&amp;set_filter=1&amp;sort=id%3Adesc&amp;v%5Bstatus_id%5D%5B%5D=">7 of 65</a>
+            </li>
+          <li class="next page">
+              <a title="#84" accesskey="n" href="./issues-84.html">Next »</a>
+          </li>
+        </ul>
+      </span>
+    </div>
+
+  <div class="avatar-with-child">
+    <span role="img" class="avatar-color-4 s50 avatar" title="Author: Ana Kovač">AK</span>
+    <span role="img" class="avatar-color-3 s22 avatar avatar-child" title="Assignee: Wei Zhang">WZ</span>
+  </div>
+
+<div data-controller="sticky-issue-header">
+  <div class="subject" data-sticky-issue-header-target="original">
+    <div><h3>Login fails with SSO when the session cookie has expired</h3></div>
+  </div>
+  <div id="sticky-issue-header" data-sticky-issue-header-target="stickyHeader" class="issue">
+    <span class="issue-heading">Feature #85:</span>
+    <span class="subject">Login fails with SSO when the session cookie has expired</span>
+  </div>
+</div>
+
+<div class="reaction">
+  <span class="reaction-button-wrapper" data-reaction-button-id="reaction_issue_85"><a class="icon reaction-button" data-remote="true" rel="nofollow" data-method="post" href="/reactions?object_id=85&amp;object_type=Issue"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--thumb-up"></use></svg></a></span>
+</div>
+        <p class="author">
+        Added by <a class="user active" href="./users-4.html">Ana Kovač</a> <a title="11/12/2026 03:15 PM" href="/projects/dwh/activity?from=2026-11-12">21 days</a> ago.
+        Updated <a title="11/12/2026 03:15 PM" href="/projects/dwh/activity?from=2026-11-12">21 days</a> ago.
+        </p>
+
+<div class="attributes">
+<div class="splitcontent"><div class="splitcontentleft"><div class="status attribute"><div class="label">Status:</div><div class="value">Feedback</div></div><div class="priority attribute"><div class="label">Priority:</div><div class="value">Normal</div></div><div class="assigned-to attribute"><div class="label">Assignee:</div><div class="value"><a class="user active" href="./users-11.html">Wei Zhang</a></div></div><div class="fixed-version attribute"><div class="label">Target version:</div><div class="value">-</div></div></div><div class="splitcontentright"><div class="start-date attribute"><div class="label">Start date:</div><div class="value">10/14/2026</div></div><div class="due-date attribute"><div class="label">Due date:</div><div class="value">11/30/2026 (3 days late)</div></div><div class="progress attribute"><div class="label">% Done:</div><div class="value"><table class="progress progress-96"><tr><td style="width: 96%;" class="closed" title="96%"></td><td style="width: 4%;" class="todo"></td></tr></table><p class="percent">96%</p></div></div><div class="estimated-hours attribute"><div class="label">Estimated time:</div><div class="value"> (Total: 32:00 h)</div></div><div class="spent-time attribute"><div class="label">Spent time:</div><div class="value">2:30 h (Total: <a href="/time_entries?issue_id=~85">14:30 h</a>)</div></div></div></div>
+<div class="splitcontent"><div class="splitcontentleft"><div class="list_cf cf_1 attribute"><div class="label"><span>Platforms</span>:</div><div class="value">iOS</div></div></div><div class="splitcontentright"></div></div>
+
+</div>
+
+<hr />
+<div class="description" data-controller="quote-reply">
+  <div class="contextual">
+  <a data-action="quote-reply#quote" data-quote-reply-url-param="/issues/85/quoted" data-quote-reply-text-formatting-param="common_mark" class="icon icon-quote" href="#"><svg class="s18 icon-svg icon-svg-filled" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--quote-filled"></use></svg><span class="icon-label">Quote</span></a>
+  </div>
+
+  <p><strong>Description</strong></p>
+  <div id="issue_description_wiki" class="wiki" data-quote-reply-target="content">
+  <p>Steps to reproduce:</p>
+<ol>
+<li>Open the page</li>
+<li>Click <strong>Save</strong></li>
+<li>See the error</li>
+</ol>
+<div class="pre-wrapper" data-controller="clipboard"><a class="copy-pre-content-link icon-only" title="Copy" data-action="clipboard#copyPre"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--copy-pre-content"></use></svg></a><pre data-clipboard-target="pre"><code class="ruby syntaxhl" data-language="ruby"><span class="k">def</span> <span class="nf">retry_later</span><span class="p">(</span><span class="n">job</span><span class="p">,</span> <span class="ss">attempts: </span><span class="mi">3</span><span class="p">)</span>
+  <span class="n">job</span><span class="p">.</span><span class="nf">perform_in</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">attempts</span><span class="p">)</span> <span class="c1"># seconds</span>
+<span class="k">end</span>
+</code></pre></div>
+<blockquote>
+<p>Expected: it works.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firefox</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>fails</td>
+</tr>
+</tbody>
+</table>
+  </div>
+</div>
+
+
+
+
+
+<hr />
+<div id="issue_tree" class="">
+  <div class="contextual">
+  <a class="icon icon-add" href="/projects/dwh/issues/new?back_url=%2Fissues%2F85&amp;issue%5Bparent_issue_id%5D=85&amp;issue%5Btracker_id%5D=2"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--add"></use></svg><span class="icon-label">Add</span></a>
+</div>
+
+<p>
+  <strong>Subtasks</strong>
+  <span class="issues-stat"><span class="badge badge-issues-count"><a href="/issues?parent_id=~85&amp;set_filter=true&amp;status_id=%2A">4</a></span> (<span class="open"><a href="/issues?parent_id=~85&amp;set_filter=true&amp;status_id=o">2 open</a></span> &#8212; <span class="closed"><a href="/issues?parent_id=~85&amp;set_filter=true&amp;status_id=c">2 closed</a></span>)</span>
+</p>
+
+<form data-cm-url="/issues/context_menu" action="/issues/85" accept-charset="UTF-8" name="form-49d2f0a6" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div class="subtasks-wrapper">
+    <table class="list issues odd-even"><tr class="issue issue-86 hascontextmenu issue tracker-2 status-2 priority-2 priority-default overdue child parent private behind-schedule created-by-me" id="issue-86"><td class="checkbox"><input type="checkbox" name="ids[]" value="86" /></td><td class="subject"><a class="issue tracker-2 status-2 priority-2 priority-default overdue child parent private behind-schedule created-by-me" href="./issues-86.html">Feature #86</a>: Document the deployment runbook</td><td class="status">In Progress</td><td class="assigned_to"><a class="user active" href="./users-11.html">Wei Zhang</a></td><td class="start_date">11/13/2026</td><td class="due_date">11/30/2026</td><td class="done_ratio"><table class="progress progress-100"><tr><td style="width: 100%;" class="closed" title="100%"></td></tr></table><p class="percent"></p></td><td class="buttons"><a data-confirm="Are you sure?" title="Remove subtask" class="icon-only icon-link-break" rel="nofollow" data-method="put" href="/issues/86?back_url=%2Fissues%2F85&amp;issue%5Bparent_issue_id%5D=&amp;no_flash=1"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--link-break"></use></svg><span class="icon-label">Remove subtask</span></a><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td></tr><tr class="issue issue-89 hascontextmenu issue tracker-2 status-6 priority-3 priority-high3 closed child behind-schedule created-by-me assigned-to-me idnt idnt-1" id="issue-89"><td class="checkbox"><input type="checkbox" name="ids[]" value="89" /></td><td class="subject"><a class="issue tracker-2 status-6 priority-3 priority-high3 closed child behind-schedule created-by-me assigned-to-me" href="./issues-89.html">Feature #89</a>: Translate onboarding screens to Serbian</td><td class="status">Rejected</td><td class="assigned_to"><a class="user active" href="./users-3.html">Redmine Admin</a></td><td class="start_date">11/13/2026</td><td class="due_date">11/30/2026</td><td class="done_ratio"><table class="progress progress-80"><tr><td style="width: 80%;" class="closed" title="80%"></td><td style="width: 20%;" class="todo"></td></tr></table><p class="percent"></p></td><td class="buttons"><a data-confirm="Are you sure?" title="Remove subtask" class="icon-only icon-link-break" rel="nofollow" data-method="put" href="/issues/89?back_url=%2Fissues%2F85&amp;issue%5Bparent_issue_id%5D=&amp;no_flash=1"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--link-break"></use></svg><span class="icon-label">Remove subtask</span></a><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td></tr><tr class="issue issue-87 hascontextmenu issue tracker-2 status-6 priority-1 priority-lowest closed child behind-schedule created-by-me assigned-to-me" id="issue-87"><td class="checkbox"><input type="checkbox" name="ids[]" value="87" /></td><td class="subject"><a class="issue tracker-2 status-6 priority-1 priority-lowest closed child behind-schedule created-by-me assigned-to-me" href="./issues-87.html">Feature #87</a>: Dark mode: unreadable text in tooltips</td><td class="status">Rejected</td><td class="assigned_to"><a class="user active" href="./users-3.html">Redmine Admin</a></td><td class="start_date">11/03/2026</td><td class="due_date">11/21/2026</td><td class="done_ratio"><table class="progress progress-0"><tr><td style="width: 100%;" class="todo"></td></tr></table><p class="percent"></p></td><td class="buttons"><a data-confirm="Are you sure?" title="Remove subtask" class="icon-only icon-link-break" rel="nofollow" data-method="put" href="/issues/87?back_url=%2Fissues%2F85&amp;issue%5Bparent_issue_id%5D=&amp;no_flash=1"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--link-break"></use></svg><span class="icon-label">Remove subtask</span></a><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td></tr><tr class="issue issue-88 hascontextmenu issue tracker-3 status-2 priority-2 priority-default overdue child behind-schedule created-by-me" id="issue-88"><td class="checkbox"><input type="checkbox" name="ids[]" value="88" /></td><td class="subject"><a class="issue tracker-3 status-2 priority-2 priority-default overdue child behind-schedule created-by-me" href="./issues-88.html">Support #88</a>: Push notifications arrive twice on Android</td><td class="status">In Progress</td><td class="assigned_to"><a class="user active" href="./users-7.html">Stefan Đorđević</a></td><td class="start_date">10/14/2026</td><td class="due_date">10/21/2026</td><td class="done_ratio"><table class="progress progress-80"><tr><td style="width: 80%;" class="closed" title="80%"></td><td style="width: 20%;" class="todo"></td></tr></table><p class="percent"></p></td><td class="buttons"><a data-confirm="Are you sure?" title="Remove subtask" class="icon-only icon-link-break" rel="nofollow" data-method="put" href="/issues/88?back_url=%2Fissues%2F85&amp;issue%5Bparent_issue_id%5D=&amp;no_flash=1"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--link-break"></use></svg><span class="icon-label">Remove subtask</span></a><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td></tr></table>
+  </div>
+</form>
+</div>
+<hr />
+<div id="relations" class="">
+  <div class="contextual">
+  <a class="icon icon-link-add" onclick="$(&#39;#new-relation-form&#39;).toggle(); $(&#39;#relation_issue_to_id:visible&#39;).focus(); return false;" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--link-add"></use></svg><span class="icon-label">Add</span></a>
+</div>
+
+<p>
+  <strong>Related issues</strong>
+  
+</p>
+
+
+<form class="new_relation" id="new-relation-form" style="display: none;" action="/issues/85/relations" accept-charset="UTF-8" data-remote="true" name="new-relation-form-fdc8185d" method="post">
+<p><select onchange="setPredecessorFieldsVisibility();" name="relation[relation_type]" id="relation_relation_type"><option selected="selected" value="relates">Related to</option>
+<option value="duplicates">Is duplicate of</option>
+<option value="duplicated">Has duplicate</option>
+<option value="blocks">Blocks</option>
+<option value="blocked">Blocked by</option>
+<option value="precedes">Precedes</option>
+<option value="follows">Follows</option>
+<option value="copied_to">Copied to</option>
+<option value="copied_from">Copied from</option></select>
+Issue #<input value="" size="10" type="text" name="relation[issue_to_id]" id="relation_issue_to_id" />
+<span id="predecessor_fields" style="display:none;">
+Delay: <input size="3" type="text" name="relation[delay]" id="relation_delay" /> days
+</span>
+<input type="submit" name="commit" value="Add" data-disable-with="Add" />
+<a href="#" onclick="$(&quot;#new-relation-form&quot;).hide();; return false;">Cancel</a>
+<em class="info">Multiple values allowed (comma separated).</em>
+</p>
+
+<script>
+//<![CDATA[
+multipleAutocompleteField('relation_issue_to_id', '/issues/auto_complete?issue_id=85&project_id=dwh')
+//]]>
+</script>
+
+<script>
+//<![CDATA[
+setPredecessorFieldsVisibility();
+//]]>
+</script>
+
+</form>
+</div>
+</div>
+
+
+
+<div id="history" class="journals">
+
+<div class="tabs">
+  <ul>
+    <li><a id="tab-history" class="selected" onclick="showIssueHistory(&quot;history&quot;, this.href); return false;" href="./issues-85.html?tab=history">History</a></li>
+    <li><a id="tab-notes" onclick="showIssueHistory(&quot;notes&quot;, this.href); return false;" href="./issues-85.html?tab=notes">Notes</a></li>
+    <li><a id="tab-properties" onclick="showIssueHistory(&quot;properties&quot;, this.href); return false;" href="./issues-85.html?tab=properties">Property changes</a></li>
+    <li><a id="tab-time_entries" onclick="getRemoteTab(&#39;time_entries&#39;, &#39;/issues/85/tab/time_entries&#39;, &#39;/issues/85?tab=time_entries&#39;); return false;" href="./issues-85.html?tab=time_entries">Spent time</a></li>
+  </ul>
+  <div class="tabs-buttons" style="display:none;">
+    <button class="tab-left icon-only" type="button" onclick="moveTabLeft(this);">
+      <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-left"></use></svg>
+    </button>
+    <button class="tab-right icon-only" type="button" onclick="moveTabRight(this);">
+      <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-right"></use></svg>
+    </button>
+  </div>
+</div>
+
+  <div id="tab-content-history" class="tab-content">
+  <div id="change-141" class="journal has-notes has-details" data-controller="quote-reply">
+    <div id="note-1" class="note">
+      <h4 class="journal-header">
+        <span class="journal-info">
+          <span role="img" class="avatar-color-3 s24 avatar">WZ</span>
+          Updated by <a class="user active" href="./users-11.html">Wei Zhang</a> <a title="11/12/2026 03:15 PM" href="/projects/dwh/activity?from=2026-11-12">21 days</a> ago
+          <span id="journal-141-private_notes" class=""></span>
+          
+        </span>
+        <span class="journal-meta">
+          <span class="journal-actions">
+            <span class="reaction-button-wrapper" data-reaction-button-id="reaction_journal_141"><a class="icon reaction-button" data-remote="true" rel="nofollow" data-method="post" href="/reactions?object_id=141&amp;object_type=Journal"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--thumb-up"></use></svg></a></span> <a data-action="quote-reply#quote" data-quote-reply-url-param="/issues/85/quoted?journal_id=141&amp;journal_indice=1" data-quote-reply-text-formatting-param="common_mark" class="icon-only icon-quote" title="Quote" href="#"><svg class="s18 icon-svg icon-svg-filled" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--quote-filled"></use></svg><span class="icon-label hidden">Quote</span></a> <a title="Edit" class="icon-only icon-edit" data-remote="true" data-method="get" href="/journals/141/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a><span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items"><a class="icon icon-copy-link" data-clipboard-text="http://127.0.0.1:3000/issues/85#note-1" data-controller="clipboard" data-action="clipboard#copyText" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--copy-link"></use></svg><span class="icon-label">Copy link</span></a> <a data-confirm="Are you sure?" class="icon icon-del" data-remote="true" rel="nofollow" data-method="put" href="/journals/141?journal%5Bnotes%5D="><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--del"></use></svg><span class="icon-label">Delete</span></a></div></div></span>
+          </span>
+          <a href="#note-1" class="journal-link">#1</a>
+        </span>
+      </h4>
+      <div class="journal-content">
+          <ul class="journal-details">
+              <li><strong>Status</strong> changed from <i>New</i> to <i>Feedback</i></li>
+          </ul>
+        <div id="journal-141-notes" class="wiki journal-note" data-quote-reply-target="content"><p>Looked into this. The root cause is in the <em>adapter</em> layer — see <code>lib/adapters/base.rb</code>.</p></div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="change-160" class="journal has-details" data-controller="quote-reply">
+    <div id="note-2" class="note">
+      <h4 class="journal-header">
+        <span class="journal-info">
+          <span role="img" class="avatar-color-3 s24 avatar">RA</span>
+          Updated by <a class="user active" href="./users-3.html">Redmine Admin</a> <a title="11/12/2026 03:15 PM" href="/projects/dwh/activity?from=2026-11-12">21 days</a> ago
+          <span id="journal-160-private_notes" class=""></span>
+          
+        </span>
+        <span class="journal-meta">
+          <span class="journal-actions">
+            <span class="reaction-button-wrapper" data-reaction-button-id="reaction_journal_160"><a class="icon reaction-button" data-remote="true" rel="nofollow" data-method="post" href="/reactions?object_id=160&amp;object_type=Journal"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--thumb-up"></use></svg></a></span><span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items"><a class="icon icon-copy-link" data-clipboard-text="http://127.0.0.1:3000/issues/85#note-2" data-controller="clipboard" data-action="clipboard#copyText" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--copy-link"></use></svg><span class="icon-label">Copy link</span></a></div></div></span>
+          </span>
+          <a href="#note-2" class="journal-link">#2</a>
+        </span>
+      </h4>
+      <div class="journal-content">
+          <ul class="journal-details">
+              <li><strong>Subtask</strong> <i>#86</i> added</li>
+          </ul>
+        
+      </div>
+    </div>
+  </div>
+  
+  <div id="change-161" class="journal has-details" data-controller="quote-reply">
+    <div id="note-3" class="note">
+      <h4 class="journal-header">
+        <span class="journal-info">
+          <span role="img" class="avatar-color-3 s24 avatar">RA</span>
+          Updated by <a class="user active" href="./users-3.html">Redmine Admin</a> <a title="11/12/2026 03:15 PM" href="/projects/dwh/activity?from=2026-11-12">21 days</a> ago
+          <span id="journal-161-private_notes" class=""></span>
+          
+        </span>
+        <span class="journal-meta">
+          <span class="journal-actions">
+            <span class="reaction-button-wrapper" data-reaction-button-id="reaction_journal_161"><a class="icon reaction-button" data-remote="true" rel="nofollow" data-method="post" href="/reactions?object_id=161&amp;object_type=Journal"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--thumb-up"></use></svg></a></span><span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items"><a class="icon icon-copy-link" data-clipboard-text="http://127.0.0.1:3000/issues/85#note-3" data-controller="clipboard" data-action="clipboard#copyText" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--copy-link"></use></svg><span class="icon-label">Copy link</span></a></div></div></span>
+          </span>
+          <a href="#note-3" class="journal-link">#3</a>
+        </span>
+      </h4>
+      <div class="journal-content">
+          <ul class="journal-details">
+              <li><strong>Subtask</strong> <i>#87</i> added</li>
+          </ul>
+        
+      </div>
+    </div>
+  </div>
+  
+  <div id="change-162" class="journal has-details" data-controller="quote-reply">
+    <div id="note-4" class="note">
+      <h4 class="journal-header">
+        <span class="journal-info">
+          <span role="img" class="avatar-color-3 s24 avatar">RA</span>
+          Updated by <a class="user active" href="./users-3.html">Redmine Admin</a> <a title="11/12/2026 03:15 PM" href="/projects/dwh/activity?from=2026-11-12">21 days</a> ago
+          <span id="journal-162-private_notes" class=""></span>
+          
+        </span>
+        <span class="journal-meta">
+          <span class="journal-actions">
+            <span class="reaction-button-wrapper" data-reaction-button-id="reaction_journal_162"><a class="icon reaction-button" data-remote="true" rel="nofollow" data-method="post" href="/reactions?object_id=162&amp;object_type=Journal"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--thumb-up"></use></svg></a></span><span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items"><a class="icon icon-copy-link" data-clipboard-text="http://127.0.0.1:3000/issues/85#note-4" data-controller="clipboard" data-action="clipboard#copyText" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--copy-link"></use></svg><span class="icon-label">Copy link</span></a></div></div></span>
+          </span>
+          <a href="#note-4" class="journal-link">#4</a>
+        </span>
+      </h4>
+      <div class="journal-content">
+          <ul class="journal-details">
+              <li><strong>Subtask</strong> <i>#88</i> added</li>
+          </ul>
+        
+      </div>
+    </div>
+  </div>
+  
+
+</div>
+  
+  
+  <div id="tab-content-time_entries" style="display:none" class="tab-content"></div>
+
+<script>
+//<![CDATA[
+showIssueHistory("history", this.href)
+//]]>
+</script>
+
+</div>
+
+<div style="clear: both;"></div>
+<div class="contextual">
+<a onclick="showAndScrollTo(&quot;update&quot;, &quot;issue_notes&quot;); return false;" class="icon icon-edit " href="/issues/85/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+<a class="icon icon-time-add " href="/issues/85/time_entries/new"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--time-add"></use></svg><span class="icon-label">Log time</span></a>
+<a class="issue-85-watcher icon icon-fav" data-remote="true" rel="nofollow" data-method="delete" href="/watchers/watch?object_id=85&amp;object_type=issue"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--unwatch"></use></svg><span class="icon-label">Unwatch</span></a>
+<a class="icon icon-copy " href="/projects/dwh/issues/85/copy"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--copy"></use></svg><span class="icon-label">Copy</span></a>
+<span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items">
+  <a class="icon icon-copy-link" data-clipboard-text="http://127.0.0.1:3000/issues/85" data-controller="clipboard" data-action="clipboard#copyText" href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--copy-link"></use></svg><span class="icon-label">Copy link</span></a>
+  <a data-confirm="Are you sure you want to delete the selected issue(s)?
+This will also delete 4 subtask(s)." class="icon icon-del " rel="nofollow" data-method="delete" href="/issues/85"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--del"></use></svg><span class="icon-label">Delete issue</span></a>
+</div></div></span></div>
+
+
+<div style="clear: both;"></div>
+  <div id="update" style="display:none;">
+    <h3>Edit</h3>
+    <form class="edit_issue" id="issue-form" enctype="multipart/form-data" action="/issues/85" accept-charset="UTF-8" name="issue-form-ca0a26e2" method="post"><input type="hidden" name="_method" value="patch" autocomplete="off" /><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+    
+    
+    
+    <div class="box">
+        <fieldset class="tabular"><legend>Change properties</legend>
+        <div id="all_attributes">
+        
+
+<input type="hidden" name="form_update_triggered_by" id="form_update_triggered_by" value="" autocomplete="off" />
+
+
+<p id="issue_is_private_wrap">
+  <input name="issue[is_private]" type="hidden" value="0" autocomplete="off" /><input type="checkbox" value="1" name="issue[is_private]" id="issue_is_private" /><label class="inline" for="issue_is_private" id="issue_is_private_label">Private</label>
+</p>
+
+<p><label for="issue_project_id">Project<span class="required"> *</span></label><select onchange="updateIssueFrom(&#39;/issues/85/edit.js&#39;, this)" name="issue[project_id]" id="issue_project_id"><option value="1">Atlas Platform</option><option value="2">&nbsp;&nbsp;&#187; Atlas API</option><option value="3">&nbsp;&nbsp;&#187; Atlas Billing</option><option value="7">Customer Support</option><option value="6">Internal Tools</option><option value="8" selected="selected">&nbsp;&nbsp;&#187; Data Warehouse</option><option value="4">Mobile Apps</option><option value="5">Website Redesign</option></select></p>
+
+<p>
+  <label for="issue_tracker_id">Tracker<span class="required"> *</span></label><select onchange="updateIssueFrom(&#39;/issues/85/edit.js&#39;, this)" name="issue[tracker_id]" id="issue_tracker_id"><option value="1">Bug</option>
+<option selected="selected" value="2">Feature</option>
+<option value="3">Support</option></select>
+  
+</p>
+  <script>
+//<![CDATA[
+
+  function selectTracker(id) {
+    var target = $('#issue_tracker_id');
+    target.attr("selected", false);
+    target.find('option[value="' + id + '"]').prop('selected', true);
+    target.trigger('change');
+    hideModal('#trackers_description h3');
+  }
+
+//]]>
+</script>
+
+<p><label for="issue_subject">Subject<span class="required"> *</span></label><input size="80" maxlength="255" type="text" value="Login fails with SSO when the session cookie has expired" name="issue[subject]" id="issue_subject" /></p>
+
+<p>
+  <label for="issue_description">Description</label>
+  <span id="issue_description_and_toolbar" style="display:none">
+    <textarea cols="60" class="wiki-edit" rows="10" data-auto-complete="true" data-controller="list-autofill selection-indent table-paste" data-action="beforeinput-&gt;list-autofill#handleBeforeInput keydown.tab-&gt;selection-indent#run keydown.shift+tab-&gt;selection-indent#run paste-&gt;table-paste#handlePaste" data-list-autofill-text-formatting-param="common_mark" data-selection-indent-text-formatting-param="common_mark" data-table-paste-text-formatting-param="common_mark" name="issue[description]" id="issue_description">
+Steps to reproduce:
+
+1. Open the page
+2. Click **Save**
+3. See the error
+
+```ruby
+def retry_later(job, attempts: 3)
+  job.perform_in(2**attempts) # seconds
+end
+```
+
+&gt; Expected: it works.
+
+| Browser | Result |
+|---|---|
+| Firefox | ok |
+| Safari | fails |
+</textarea>
+</span>  <a href="#" onclick="$(this).hide(); $(&quot;#issue_description_and_toolbar&quot;).show(); return false;" class="icon icon-edit"><span><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></span></a>
+</p>
+<script>
+//<![CDATA[
+var wikiToolbar = new jsToolBar(document.getElementById('issue_description')); wikiToolbar.setHelpLink('/help/wiki_syntax'); wikiToolbar.setPreviewUrl('/issues/preview?issue_id=85&project_id=dwh'); wikiToolbar.draw();
+//]]>
+</script>
+
+<div id="attributes" class="attributes">
+  
+
+<div class="splitcontent">
+<div class="splitcontentleft">
+<p>
+  <label for="issue_status_id">Status<span class="required"> *</span></label><select onchange="updateIssueFrom(&#39;/issues/85/edit.js&#39;, this)" name="issue[status_id]" id="issue_status_id"><option value="1">New</option>
+<option value="2">In Progress</option>
+<option value="3">Resolved</option>
+<option selected="selected" value="4">Feedback</option></select>
+  
+    <span class="icon-only icon-warning" title="This issue cannot be closed because it has at least one open subtask."><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--warning"></use></svg><span class="icon-label">This issue cannot be closed because it has at least one open subtask.</span></span>
+</p>
+<script>
+//<![CDATA[
+
+  function selectIssueStatus(id) {
+    var target = $('#issue_status_id');
+    target.attr("selected", false);
+    target.find('option[value="' + id + '"]').prop('selected', true);
+    target.trigger('change');
+    hideModal('#issue_statuses_description h3');
+  }
+
+//]]>
+</script>
+
+
+
+<p>
+  <label for="issue_assigned_to_id">Assignee</label><select name="issue[assigned_to_id]" id="issue_assigned_to_id"><option value="" label=" "></option>
+<option value="3">&lt;&lt; me &gt;&gt;</option><optgroup label="Author / Previous assignee"><option value="4">Ana Kovač</option></optgroup><optgroup label="Users"><option value="4">Ana Kovač</option><option value="6">Jelena Ilić</option><option value="10">Lucía Fernández</option><option value="3">Redmine Admin</option><option value="7">Stefan Đorđević</option><option value="11" selected="selected">Wei Zhang</option></optgroup></select>
+    <a class="assign-to-me-link" href="#" data-id="3">Assign to me</a>
+</p>
+
+
+<p><label for="issue_fixed_version_id">Target version</label><select name="issue[fixed_version_id]" id="issue_fixed_version_id"><option value="" label=" "></option>
+<option value="23">1.1</option>
+<option value="24">2.0</option></select>
+<a title="New version" tabindex="200" class="icon-only icon-add" data-remote="true" data-method="get" href="/projects/dwh/versions/new"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--add"></use></svg><span class="icon-label">New version</span></a>
+</p>
+</div>
+
+<div class="splitcontentright">
+<p id="parent_issue"><label for="issue_parent_issue_id">Parent task</label><input size="10" onchange="updateIssueFrom(&#39;/issues/85/edit.js&#39;, this)" type="text" name="issue[parent_issue_id]" id="issue_parent_issue_id" /></p>
+<script>
+//<![CDATA[
+observeAutocompleteField('issue_parent_issue_id', '/issues/auto_complete?issue_id=85&project_id=dwh&scope=tree&status=o')
+//]]>
+</script>
+
+
+
+<p><label for="issue_estimated_hours">Estimated time</label><input placeholder="h:mm" size="6" value="" type="text" name="issue[estimated_hours]" id="issue_estimated_hours" /> Hours</p>
+
+</div>
+</div>
+
+
+<div class="splitcontent">
+<div class="splitcontentleft">
+  <p><label><span>Platforms</span></label><span class="list_cf cf_1 check_box_group"><label><input type="checkbox" name="issue[custom_field_values][1][]" value="Web" /> Web</label><label><input type="checkbox" name="issue[custom_field_values][1][]" value="iOS" checked="checked" /> iOS</label><label><input type="checkbox" name="issue[custom_field_values][1][]" value="Android" /> Android</label><label><input type="checkbox" name="issue[custom_field_values][1][]" value="Desktop" /> Desktop</label><input type="hidden" name="issue[custom_field_values][1][]" value="" autocomplete="off" /></span></p>
+</div><div class="splitcontentright">
+</div>
+</div>
+
+
+
+
+
+</div>
+
+<p>
+  
+      <label for="issue[expert_agile_data_attributes]_story_points">Story points</label><select id="issue_expert_agile_data_attributes_story_points" name="issue[expert_agile_data_attributes][story_points]"><option value="">none</option>
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="5">5</option>
+<option value="8">8</option>
+<option value="13">13</option>
+<option value="20">20</option>
+<option value="40">40</option>
+<option value="100">100</option></select>
+      <label for="issue_expert_agile_data_attributes_story_points">Story points</label>
+</p>
+
+
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=dwh\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=dwh\u0026q="}');
+//]]>
+</script>
+
+  <script>
+//<![CDATA[
+rm.AutoComplete.dataSources = Object.assign(rm.AutoComplete.dataSources, JSON.parse('{"users":"/watchers/autocomplete_for_mention?object_id=85\u0026object_type=issue\u0026project_id=dwh\u0026q="}'));
+//]]>
+</script>
+
+<script>
+//<![CDATA[
+
+$(document).ready(function(){
+  $("#issue_tracker_id, #issue_status_id").each(function(){
+    $(this).val($(this).find("option[selected=selected]").val());
+  });
+  $(".assign-to-me-link").click(function(event){
+    event.preventDefault();
+    var element = $(event.target);
+    $('#issue_assigned_to_id').val(element.data('id'));
+    element.hide();
+  });
+  $('#issue_assigned_to_id').change(function(event){
+    var assign_to_me_link = $(".assign-to-me-link");
+
+    if (assign_to_me_link.length > 0) {
+      var user_id = $(event.target).val();
+      var current_user_id = assign_to_me_link.data('id');
+
+      if (user_id == current_user_id) {
+        assign_to_me_link.hide();
+      } else {
+        assign_to_me_link.show();
+      }
+    }
+  });
+});
+
+//]]>
+</script>
+        </div>
+        </fieldset>
+        <fieldset class="tabular" id="log_time"><legend>Log time</legend>
+        
+        <div class="splitcontent">
+        <div class="splitcontentleft">
+        <p><label for="time_entry_hours">Spent time</label><input placeholder="h:mm" size="6" value="" type="text" name="time_entry[hours]" id="time_entry_hours" /> Hours</p>
+        </div>
+        <div class="splitcontentright">
+        <p><label for="time_entry_activity_id">Activity</label><select name="time_entry[activity_id]" id="time_entry_activity_id"><option selected="selected" value="">--- Please select ---</option>
+<option value="8">Design</option>
+<option value="9">Development</option></select></p>
+        </div>
+        </div>
+        <p><label for="time_entry_comments">Comment</label><input size="60" type="text" name="time_entry[comments]" id="time_entry_comments" /></p>
+    </fieldset>
+      <fieldset id="add_notes"><legend>Notes</legend>
+      <textarea cols="60" rows="10" class="wiki-edit" data-auto-complete="true" data-controller="list-autofill selection-indent table-paste" data-action="beforeinput-&gt;list-autofill#handleBeforeInput keydown.tab-&gt;selection-indent#run keydown.shift+tab-&gt;selection-indent#run paste-&gt;table-paste#handlePaste" data-list-autofill-text-formatting-param="common_mark" data-selection-indent-text-formatting-param="common_mark" data-table-paste-text-formatting-param="common_mark" name="issue[notes]" id="issue_notes">
+</textarea>
+      <script>
+//<![CDATA[
+var wikiToolbar = new jsToolBar(document.getElementById('issue_notes')); wikiToolbar.setHelpLink('/help/wiki_syntax'); wikiToolbar.setPreviewUrl('/issues/preview?issue_id=85&project_id=dwh'); wikiToolbar.draw();
+//]]>
+</script>
+
+      <input name="issue[private_notes]" type="hidden" value="0" autocomplete="off" /><input type="checkbox" value="1" name="issue[private_notes]" id="issue_private_notes" /> <label for="issue_private_notes">Private notes</label>
+
+      
+      </fieldset>
+      <fieldset id="add_attachments"><legend>Files</legend>
+
+        <div id="new-attachments" style="display:inline-block;">
+          
+<span class="attachments_form">
+  <span class="attachments_icons hidden">
+    <svg class="s18 icon-svg svg-del" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--del"></use></svg>
+    <svg class="s16 icon-svg svg-attachment" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--file"></use></svg>
+    <svg class="s16 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--loader"></use></svg>
+    <svg class="s16 icon-svg svg-hourglass" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--hourglass"></use></svg>
+  </span>
+  <span class="attachments_fields">
+  </span>
+  <span class="add_attachment" style="">
+    <input type="file" name="attachments[dummy][file]" class="file_selector filedrop" multiple="multiple" onchange="addInputFiles(this);" data-max-number-of-files-message="This file cannot be uploaded because it exceeds the maximum number of files that can be attached simultaneously (10)" data-max-file-size="5242880" data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (5 MB)" data-max-concurrent-uploads="2" data-upload-path="/uploads.js" data-param="attachments" data-description="true" data-description-placeholder="Optional description" />
+    (Maximum size: 5 MB)
+  </span>
+</span>
+
+
+        </div>
+      </fieldset>
+    </div>
+
+    <input autocomplete="off" type="hidden" value="9" name="issue[lock_version]" id="issue_lock_version" />
+    <input type="hidden" name="last_journal_id" id="last_journal_id" value="162" autocomplete="off" />
+    <input type="submit" name="commit" value="Submit" data-disable-with="Submit" />
+    <a onclick="$(&#39;#update&#39;).hide(); return false;" href="./issues-85.html">Cancel</a>
+    <input type="hidden" name="prev_issue_id" id="prev_issue_id" value="86" autocomplete="off" />
+    <input type="hidden" name="next_issue_id" id="next_issue_id" value="84" autocomplete="off" />
+    <input type="hidden" name="issue_position" id="issue_position" value="7" autocomplete="off" />
+    <input type="hidden" name="issue_count" id="issue_count" value="65" autocomplete="off" />
+</form>
+  </div>
+
+
+<p class="other-formats hide-when-print">Also available in:  <span><a class="pdf" rel="nofollow" href="/issues/85.pdf">PDF</a></span>
+  <span><a class="atom" rel="nofollow" href="/issues/85.atom?key=4c6e2d127fa6232cc9b1d6805c4c046f79f90c88">Atom</a></span>
+</p>
+
+
+
+
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>

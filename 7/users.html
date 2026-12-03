@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>Users - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-921e7f8d.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "tablesort": "./assets/tablesort.min-8f8a27b3.js",
+    "tablesort.number": "./assets/tablesort.number.min-5c169183.js",
+    "chart.js": "./assets/chart.min-cae696ba.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers/clipboard_controller": "./assets/controllers/clipboard_controller-33f6e136.js",
+    "controllers/custom_field_default_value_controller": "./assets/controllers/custom_field_default_value_controller-8e4989aa.js",
+    "controllers/dropdown_controller": "./assets/controllers/dropdown_controller-9c4fc4bc.js",
+    "controllers/gantt/chart_controller": "./assets/controllers/gantt/chart_controller-c7840aff.js",
+    "controllers/gantt/column_controller": "./assets/controllers/gantt/column_controller-94c327ff.js",
+    "controllers/gantt/options_controller": "./assets/controllers/gantt/options_controller-ac0d91d9.js",
+    "controllers/gantt/subjects_controller": "./assets/controllers/gantt/subjects_controller-f9af7aea.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/reports/details_controller": "./assets/controllers/reports/details_controller-21eb4cbd.js",
+    "controllers/repositories/stats_controller": "./assets/controllers/repositories/stats_controller-d8c4e406.js",
+    "controllers/selection_indent_controller": "./assets/controllers/selection_indent_controller-01007880.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js",
+    "controllers/table_paste_controller": "./assets/controllers/table_paste_controller-acd8726d.js",
+    "controllers/tablesort_controller": "./assets/controllers/tablesort_controller-0dce155e.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/tablesort.min-8f8a27b3.js">
+<link rel="modulepreload" href="./assets/tablesort.number.min-5c169183.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/clipboard_controller-33f6e136.js">
+<link rel="modulepreload" href="./assets/controllers/custom_field_default_value_controller-8e4989aa.js">
+<link rel="modulepreload" href="./assets/controllers/dropdown_controller-9c4fc4bc.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/chart_controller-c7840aff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/column_controller-94c327ff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/options_controller-ac0d91d9.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/subjects_controller-f9af7aea.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/reports/details_controller-21eb4cbd.js">
+<link rel="modulepreload" href="./assets/controllers/repositories/stats_controller-d8c4e406.js">
+<link rel="modulepreload" href="./assets/controllers/selection_indent_controller-01007880.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<link rel="modulepreload" href="./assets/controllers/table_paste_controller-acd8726d.js">
+<link rel="modulepreload" href="./assets/controllers/tablesort_controller-0dce155e.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 7","otherName":"Redmine 6","otherHref":"../6/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-b3e39fba.js"></script>
+<script src="./assets/responsive-73a80fb9.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/redmine-modern-theme/theme-eee87335.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?q=","wiki_pages":"/wiki_pages/auto_complete?q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<script>
+//<![CDATA[
+var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', buttonImageOnly: true, buttonImage: './assets/calendar-503585d1.png', showButtonPanel: true, showWeek: true, showOtherMonths: true, selectOtherMonths: true, changeMonth: true, changeYear: true, beforeShow: beforeShowDatePicker};
+//]]>
+</script><script src="./assets/context_menu-40f5ee8f.js"></script><link rel="stylesheet" href="./assets/themes/redmine-modern-theme/context_menu-fdec6408.css" media="screen" /><meta name="robots" content="noindex">
+</head>
+<body class="theme-Redmine-modern-theme controller-users action-index" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/search" accept-charset="UTF-8" name="form-daa5aa83" method="get">
+            
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-3.html"><span role="img" class="avatar-color-3 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-3.html">admin</a>
+        </div>
+
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+<nav class="top-menu" id="top-menu">
+  <div class="general-menu">
+    <div class="top-menu__links">
+        <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul>    </div>
+  </div>
+
+  <div class="profile-menu">
+    <div id="account" class="dropdown" data-controller="dropdown">
+      <a href="#" class="dropdown-trigger" data-action="click->dropdown#toggle">
+        <span role="img" class="avatar-color-3 s22 avatar">RA</span>
+        <svg class="s14 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      </a>
+      <div class="dropdown-content hidden" data-dropdown-target="content">
+        <div class="user-info">
+          <span class="user-name">Redmine Admin</span>
+          <span class="user-login">@admin</span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <ul><li><a class="my-profile" href="/users/current">Profile</a></li><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/search" accept-charset="UTF-8" name="form-dd53cb71" method="get">
+        <input type="hidden" name="scope" autocomplete="off" />
+        
+        <label for='q'>
+          <a accesskey="4" href="./search.html">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Jump to a project...</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=users" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><strong>All Projects</strong><a title="Atlas Platform" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1>Redmine</h1>
+
+</div>
+
+<div id="main" class="collapsiblesidebar">
+  <script>
+//<![CDATA[
+$('#main.collapsiblesidebar').collapsibleSidebar();
+//]]>
+</script>
+    <div id="sidebar">
+          <div id="sidebar-switch-panel" style="visibility: hidden;">
+            <a id="sidebar-switch-button" class="" href="#">
+              <svg class="s20 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--chevrons-right"></use></svg></a>
+          </div>
+          <script>
+//<![CDATA[
+$('#sidebar-switch-panel').css('visibility', 'visible');
+//]]>
+</script>
+        <div id="sidebar-wrapper">
+          
+    <h3>Administration</h3>
+    <div id="admin-menu">
+  <ul><li><a class="icon icon-projects projects" href="./admin-projects.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--projects"></use></svg><span class="icon-label">Projects</span></a></li><li><a class="icon icon-user users selected" href="./users.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--user"></use></svg><span class="icon-label">Users</span></a></li><li><a class="icon icon-group groups" href="./groups.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--group"></use></svg><span class="icon-label">Groups</span></a></li><li><a class="icon icon-roles roles" href="./roles.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--roles"></use></svg><span class="icon-label">Roles and permissions</span></a></li><li><a class="icon icon-issue trackers" href="./trackers.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--issue"></use></svg><span class="icon-label">Trackers</span></a></li><li><a class="icon icon-issue-edit issue-statuses" href="./issue_statuses.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--issue-edit"></use></svg><span class="icon-label">Issue statuses</span></a></li><li><a class="icon icon-workflows workflows" href="/workflows/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--workflows"></use></svg><span class="icon-label">Workflow</span></a></li><li><a class="icon icon-custom-fields custom-fields" href="./custom_fields.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--custom-fields"></use></svg><span class="icon-label">Custom fields</span></a></li><li><a class="icon icon-list enumerations" href="./enumerations.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--list"></use></svg><span class="icon-label">Enumerations</span></a></li><li><a class="icon icon-settings settings" href="./settings.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--settings"></use></svg><span class="icon-label">Settings</span></a></li><li><a class="icon icon-server-authentication ldap-authentication" href="/auth_sources"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--server-authentication"></use></svg><span class="icon-label">LDAP authentication</span></a></li><li><a class="icon icon-applications applications" href="/oauth/applications"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--apps"></use></svg><span class="icon-label">Applications</span></a></li><li><a class="icon icon-webhook webhooks" href="/admin/webhooks"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--webhook"></use></svg><span class="icon-label">Webhooks</span></a></li><li><a class="icon redmine-expert-agile" href="/settings/plugin/redmine_expert_agile"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/plugin_assets/redmine_expert_agile/icons-7e59fd02.svg#icon--expert-agile"></use></svg><span class="icon-label">expert Agile</span></a></li><li><a class="icon icon-plugins plugins" href="./admin-plugins.html"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--plugins"></use></svg><span class="icon-label">Plugins</span></a></li><li><a class="icon icon-help info" href="/admin/info"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--help"></use></svg><span class="icon-label">Information</span></a></li></ul>
+</div>
+
+
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <div class="contextual">
+<a class="icon icon-add" href="/users/new"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--add"></use></svg><span class="icon-label">New user</span></a>
+  <span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items">
+      <a class="icon icon-import" href="/users/imports/new"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--import"></use></svg><span class="icon-label">Import</span></a>
+</div></div></span></div>
+
+<h2>Users</h2>
+
+
+<form id="query_form" action="/users" accept-charset="UTF-8" name="query_form-03cf5b6e" method="get">
+  <input type="hidden" name="set_filter" id="set_filter" value="1" autocomplete="off" />
+<input type="hidden" name="type" id="query_type" value="UserQuery" disabled="disabled" autocomplete="off" />
+<input type="hidden" name="sort" value="login" autocomplete="off" />
+
+<div id="query_form_with_buttons" class="hide-when-print">
+<div id="query_form_content">
+  <fieldset id="filters" class="collapsible ">
+    <legend onclick="toggleFieldset(this);" class="icon icon-expanded">
+      <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      Filters
+    </legend>
+    <div style="">
+      <script>
+//<![CDATA[
+
+var operatorLabels = {"=":"is","!":"is not","o":"open","c":"closed","!*":"none","*":"any","\u003e=":"\u003e=","\u003c=":"\u003c=","\u003e\u003c":"between","\u003ct+":"in less than","\u003et+":"in more than","\u003e\u003ct+":"in the next","t+":"in","nd":"tomorrow","t":"today","ld":"yesterday","nw":"next week","w":"this week","lw":"last week","l2w":"last 2 weeks","nm":"next month","m":"this month","lm":"last month","y":"this year","\u003et-":"less than days ago","\u003ct-":"more than days ago","\u003e\u003ct-":"in the past","t-":"days ago","~":"contains","!~":"doesn't contain","*~":"contains any of","^":"starts with","$":"ends with","=p":"any issues in project","=!p":"any issues not in project","!p":"no issues in project","*o":"any open issues","!o":"no open issues","ev":"has been","!ev":"has never been","cf":"changed from"};
+var operatorByType = {"list":["=","!"],"list_with_history":["=","!","ev","!ev","cf"],"list_status":["o","=","!","ev","!ev","cf","c","*"],"list_optional":["=","!","!*","*"],"list_optional_with_history":["=","!","ev","!ev","cf","!*","*"],"list_subprojects":["*","!*","=","!"],"date":["=","\u003e=","\u003c=","\u003e\u003c","\u003ct+","\u003et+","\u003e\u003ct+","t+","nd","t","ld","nw","w","lw","l2w","nm","m","lm","y","\u003et-","\u003ct-","\u003e\u003ct-","t-","!*","*"],"date_past":["=","\u003e=","\u003c=","\u003e\u003c","\u003et-","\u003ct-","\u003e\u003ct-","t-","t","ld","w","lw","l2w","m","lm","y","!*","*"],"string":["~","*~","=","!~","!","^","$","!*","*"],"text":["~","*~","!~","^","$","!*","*"],"search":["~","*~","!~"],"integer":["=","\u003e=","\u003c=","\u003e\u003c","!*","*"],"float":["=","\u003e=","\u003c=","\u003e\u003c","!*","*"],"hour":["=","\u003e=","\u003c=","\u003e\u003c","!*","*"],"relation":["=","!","=p","=!p","!p","*o","!o","!*","*"],"tree":["=","~","!*","*"]};
+var availableFilters = {"status":{"type":"list_optional","name":"Status","remote":true,"values":[["active","1"],["registered","2"],["locked","3"]]},"auth_source_id":{"type":"list_optional","name":"Authentication mode","remote":true},"is_member_of_group":{"type":"list_optional","name":"Member of group","remote":true},"twofa_scheme":{"type":"list_optional","name":"Two-factor authentication scheme","remote":true},"name":{"type":"text","name":"Name, email or login","values":null},"login":{"type":"string","name":"Login","values":null},"firstname":{"type":"string","name":"First name","values":null},"lastname":{"type":"string","name":"Last name","values":null},"mail":{"type":"string","name":"Email","values":null},"created_on":{"type":"date_past","name":"Created","values":null},"last_login_on":{"type":"date_past","name":"Last sign in","values":null},"admin":{"type":"list","name":"Administrator","values":[["yes","1"],["no","0"]]}};
+var labelDayPlural = "days";
+
+var filtersUrl = "\/queries\/filter?type=UserQuery";
+
+$(document).ready(function(){
+  initFilters();
+  addFilter("status", "=", [1]);
+});
+
+//]]>
+</script>
+<div id="filters-table">
+</div>
+
+<div class="add-filter">
+<label for="add_filter_select">Add filter</label>
+<select id="add_filter_select"><option value=""></option>
+<option value="status">Status</option>
+<option value="auth_source_id">Authentication mode</option>
+<option value="is_member_of_group">Member of group</option>
+<option value="twofa_scheme">Two-factor authentication scheme</option>
+<option value="admin">Administrator</option><optgroup label="Text"><option value="name">Name, email or login</option>
+<option value="login">Login</option>
+<option value="firstname">First name</option>
+<option value="lastname">Last name</option>
+<option value="mail">Email</option></optgroup><optgroup label="Date"><option value="created_on">Created</option>
+<option value="last_login_on">Last sign in</option></optgroup></select>
+</div>
+
+<input type="hidden" name="f[]" id="f_" value="" autocomplete="off" />
+
+    </div>
+  </fieldset>
+
+    <fieldset id="options" class="collapsible collapsed">
+      <legend onclick="toggleFieldset(this);" class="icon icon-collapsed">
+        <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-right"></use></svg>
+        Options
+      </legend>
+        <div class="hidden">
+          <div id="list-definition" class="">
+            <div>
+              <div class="field">Columns</div>
+              
+<div class="query-columns">
+      <label for="available_c">Available Columns</label>
+      <select name="available_columns[]" id="available_c" multiple="multiple" size="10" ondblclick="moveOptions(this.form.available_c, this.form.selected_c);"><option value="updated_on">Updated</option>
+<option value="passwd_changed_on">Password last changed</option>
+<option value="status">Status</option>
+<option value="auth_source.name">Authentication mode</option>
+<option value="twofa_scheme">Two-factor authentication scheme</option></select>
+</div>
+<div class="buttons">
+      <button type="button" class="move-right" onclick="moveOptions(this.form.available_c, this.form.selected_c);"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--arrow-narrow-right"></use></svg></button>
+      <button type="button" class="move-left" onclick="moveOptions(this.form.selected_c, this.form.available_c);"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--arrow-narrow-left"></use></svg></button>
+</div>
+<div class="query-columns">
+      <label for="selected_c">Selected Columns</label>
+      <select name="c[]" id="selected_c" multiple="multiple" size="10" ondblclick="moveOptions(this.form.selected_c, this.form.available_c);"><option value="login">Login</option>
+<option value="firstname">First name</option>
+<option value="lastname">Last name</option>
+<option value="mail">Email</option>
+<option value="admin">Administrator</option>
+<option value="created_on">Created</option>
+<option value="last_login_on">Last sign in</option></select>
+</div>
+<div class="buttons">
+      <button type="button" onclick="moveOptionTop(this.form.selected_c);">&#8648;</button>
+      <button type="button" onclick="moveOptionUp(this.form.selected_c);">&#8593;</button>
+      <button type="button" onclick="moveOptionDown(this.form.selected_c);">&#8595;</button>
+      <button type="button" onclick="moveOptionBottom(this.form.selected_c);">&#8650;</button>
+</div>
+
+<script>
+//<![CDATA[
+
+$(document).ready(function(){
+  $('.query-columns').closest('form').submit(function(){
+    $('#selected_c option:not(:disabled)').prop('selected', true);
+  });
+});
+
+//]]>
+</script>
+            </div>
+        </div>
+      </div>
+    </fieldset>
+</div>
+
+<p class="buttons">
+  <a href="#" onclick="$(&quot;#query_form&quot;).submit(); return false;" class="icon icon-checked"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--checked"></use></svg><span class="icon-label">Apply</span></a>
+  <a class="icon icon-reload" href="/users?set_filter=1&amp;sort="><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--reload"></use></svg><span class="icon-label">Clear</span></a>
+      <a href="#" onclick="$(&#39;#query_type&#39;).prop(&#39;disabled&#39;,false);$(&#39;#query_form&#39;).attr(&#39;action&#39;, &#39;/queries/new&#39;).submit(); return false;" class="icon icon-save"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--save"></use></svg><span class="icon-label">Save custom query</span></a>
+</p>
+</div>
+
+
+
+<script>
+//<![CDATA[
+
+$(function ($) {
+  $('input[name=display_type]').change(function (e) {
+    if ($("#display_type_list").is(':checked')) {
+      $('#list-definition').show();
+    } else {
+      $('#list-definition').hide();
+    }
+  })
+});
+
+
+//]]>
+</script>
+</form>
+    
+    <form data-cm-url="/users/context_menu" action="/users" accept-charset="UTF-8" name="form-23b13050" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/users" autocomplete="off" />
+<div class="autoscroll">
+<table class="list odd-even users">
+<thead>
+  <tr>
+    <th class="checkbox hide-when-print">
+      <input type="checkbox" name="check_all" id="check_all" value="" class="toggle-selection" title="Check all / Uncheck all" />
+    </th>
+      <th class="login"><a title="Sort by &quot;Login&quot;" class="sort asc icon icon-sorted-desc" href="/users?sort=login%3Adesc"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-up"></use></svg><span class="icon-label">Login</span></a></th>
+      <th class="firstname"><a title="Sort by &quot;First name&quot;" href="/users?sort=firstname%2Clogin">First name</a></th>
+      <th class="lastname"><a title="Sort by &quot;Last name&quot;" href="/users?sort=lastname%2Clogin">Last name</a></th>
+      <th class="mail"><a title="Sort by &quot;Email&quot;" href="/users?sort=mail%2Clogin">Email</a></th>
+      <th class="admin"><a title="Sort by &quot;Administrator&quot;" href="/users?sort=admin%2Clogin">Administrator</a></th>
+      <th class="created_on"><a title="Sort by &quot;Created&quot;" href="/users?sort=created_on%2Clogin">Created</a></th>
+      <th class="last_login_on"><a title="Sort by &quot;Last sign in&quot;" href="/users?sort=last_login_on%2Clogin">Last sign in</a></th>
+    <th></th>
+  </tr>
+</thead>
+<tbody>
+  <tr id="user-3" class="hascontextmenu odd user active">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="3" /></td>
+        <td class="login"><a href="/users/3/edit">admin</a></td>
+        <td class="firstname">Redmine</td>
+        <td class="lastname">Admin</td>
+        <td class="mail">admin@example.test</td>
+        <td class="admin">Yes</td>
+        <td class="created_on">11/12/2026 03:15 PM</td>
+        <td class="last_login_on">12/03/2026 02:15 PM</td>
+    <td class="buttons">
+      <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
+    </td>
+  </tr>
+  <tr id="user-4" class="hascontextmenu even user active">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="4" /></td>
+        <td class="login"><a href="/users/4/edit">user1</a></td>
+        <td class="firstname">Ana</td>
+        <td class="lastname">Kovač</td>
+        <td class="mail">user1@example.test</td>
+        <td class="admin">No</td>
+        <td class="created_on">11/12/2026 03:15 PM</td>
+        <td class="last_login_on"></td>
+    <td class="buttons">
+      <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
+    </td>
+  </tr>
+  <tr id="user-5" class="hascontextmenu odd user active">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="5" /></td>
+        <td class="login"><a href="/users/5/edit">user2</a></td>
+        <td class="firstname">Marko</td>
+        <td class="lastname">Petrović</td>
+        <td class="mail">user2@example.test</td>
+        <td class="admin">No</td>
+        <td class="created_on">11/12/2026 03:15 PM</td>
+        <td class="last_login_on"></td>
+    <td class="buttons">
+      <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
+    </td>
+  </tr>
+  <tr id="user-6" class="hascontextmenu even user active">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="6" /></td>
+        <td class="login"><a href="/users/6/edit">user3</a></td>
+        <td class="firstname">Jelena</td>
+        <td class="lastname">Ilić</td>
+        <td class="mail">user3@example.test</td>
+        <td class="admin">No</td>
+        <td class="created_on">11/12/2026 03:15 PM</td>
+        <td class="last_login_on"></td>
+    <td class="buttons">
+      <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
+    </td>
+  </tr>
+  <tr id="user-7" class="hascontextmenu odd user active">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="7" /></td>
+        <td class="login"><a href="/users/7/edit">user4</a></td>
+        <td class="firstname">Stefan</td>
+        <td class="lastname">Đorđević</td>
+        <td class="mail">user4@example.test</td>
+        <td class="admin">No</td>
+        <td class="created_on">11/12/2026 03:15 PM</td>
+        <td class="last_login_on"></td>
+    <td class="buttons">
+      <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
+    </td>
+  </tr>
+  <tr id="user-8" class="hascontextmenu even user active">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="8" /></td>
+        <td class="login"><a href="/users/8/edit">user5</a></td>
+        <td class="firstname">Mila</td>
+        <td class="lastname">Šarić</td>
+        <td class="mail">user5@example.test</td>
+        <td class="admin">No</td>
+        <td class="created_on">11/12/2026 03:15 PM</td>
+        <td class="last_login_on"></td>
+    <td class="buttons">
+      <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
+    </td>
+  </tr>
+  <tr id="user-9" class="hascontextmenu odd user active">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="9" /></td>
+        <td class="login"><a href="/users/9/edit">user6</a></td>
+        <td class="firstname">Omar</td>
+        <td class="lastname">Haddad</td>
+        <td class="mail">user6@example.test</td>
+        <td class="admin">No</td>
+        <td class="created_on">11/12/2026 03:15 PM</td>
+        <td class="last_login_on"></td>
+    <td class="buttons">
+      <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
+    </td>
+  </tr>
+  <tr id="user-10" class="hascontextmenu even user active">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="10" /></td>
+        <td class="login"><a href="/users/10/edit">user7</a></td>
+        <td class="firstname">Lucía</td>
+        <td class="lastname">Fernández</td>
+        <td class="mail">user7@example.test</td>
+        <td class="admin">No</td>
+        <td class="created_on">11/12/2026 03:15 PM</td>
+        <td class="last_login_on"></td>
+    <td class="buttons">
+      <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
+    </td>
+  </tr>
+  <tr id="user-11" class="hascontextmenu odd user active">
+    <td class="checkbox hide-when-print"><input type="checkbox" name="ids[]" value="11" /></td>
+        <td class="login"><a href="/users/11/edit">user8</a></td>
+        <td class="firstname">Wei</td>
+        <td class="lastname">Zhang</td>
+        <td class="mail">user8@example.test</td>
+        <td class="admin">No</td>
+        <td class="created_on">11/12/2026 03:15 PM</td>
+        <td class="last_login_on"></td>
+    <td class="buttons">
+      <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
+    </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</form>
+
+
+    <span class="pagination"><ul class="pages"></ul><span><span class="items">(1-9/9)</span> </span></span>
+<p class="other-formats hide-when-print">Also available in:    <span><a class="csv" rel="nofollow" onclick="showModal(&#39;csv-export-options&#39;, &#39;350px&#39;); return false;" href="/users.csv">CSV</a></span>
+</p>
+  <div id="csv-export-options" style="display:none;">
+    <h3 class="title">CSV export options</h3>
+    <form id="csv-export-form" action="/users.csv" accept-charset="UTF-8" name="csv-export-form-a1066b2b" method="get">
+    <input type="hidden" name="set_filter" value="1" autocomplete="off" /><input type="hidden" name="f[]" value="status" autocomplete="off" /><input type="hidden" name="op[status]" value="=" autocomplete="off" /><input type="hidden" name="v[status][]" value="1" autocomplete="off" /><input type="hidden" name="c[]" value="login" autocomplete="off" /><input type="hidden" name="c[]" value="firstname" autocomplete="off" /><input type="hidden" name="c[]" value="lastname" autocomplete="off" /><input type="hidden" name="c[]" value="mail" autocomplete="off" /><input type="hidden" name="c[]" value="admin" autocomplete="off" /><input type="hidden" name="c[]" value="created_on" autocomplete="off" /><input type="hidden" name="c[]" value="last_login_on" autocomplete="off" /><input type="hidden" name="sort" value="login" autocomplete="off" />
+    <input type="hidden" name="query_name" id="query_name" value="_" autocomplete="off" />
+    <p>
+      <label><input type="radio" name="c[]" id="c__" value="" checked="checked" /> Selected Columns</label><br />
+      <label><input type="radio" name="c[]" id="c__all_inline" value="all_inline" /> All Columns</label>
+    </p>
+    <p><label>Encoding <select name="encoding" id="encoding"><option selected="selected" value="UTF-8">UTF-8</option>
+<option value="ISO-8859-1">ISO-8859-1</option></select></label></p>
+    <p><label>Field separator <select name="field_separator" id="field_separator"><option selected="selected" value=",">Comma</option>
+<option value=";">Semicolon</option></select></label></p>
+    <p class="buttons">
+      <input type="submit" value="Export" onclick="hideModal(this);" />
+      <a href="#" onclick="hideModal(this);; return false;">Cancel</a>
+    </p>
+</form>  </div>
+
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>
+

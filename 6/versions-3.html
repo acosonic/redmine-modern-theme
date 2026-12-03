@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>2.0 - Atlas Platform - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/modern-redmine-theme/application-fca510d3.css" media="all" />
+<link rel="stylesheet" href="./assets/responsive-194751d3.css" media="all" />
+
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 6","otherName":"Redmine 7","otherHref":"../7/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-aa3117da.js"></script>
+<script src="./assets/responsive-aa0cdb6f.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/modern-redmine-theme/theme-1cd31c90.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=atlas\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=atlas\u0026q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<meta name="robots" content="noindex">
+</head>
+<body class="theme-Modern-redmine-theme project-atlas has-main-menu controller-versions action-show avatars-off" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-0fc25a20" method="get">
+            
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-1.html"><span role="img" class="avatar-color-1 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-1.html">admin</a>
+        </div>
+
+        <h3>Project</h3>
+        <span class="js-project-menu"></span>
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+
+<div id="top-menu">
+    <div id="account">
+        <ul><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>    </div>
+    <div id="loggedas">Logged in as <a class="user active" href="./users-1.html">admin</a></div>
+    <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul></div>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-daf899cf" method="get">
+        <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
+        
+        <label for='q'>
+          <a accesskey="4" href="/projects/atlas/search?scope=subprojects">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Atlas Platform</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=roadmap" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a><strong>All Projects</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1><span class="current-project">Atlas Platform</span></h1>
+
+    <div id="main-menu" class="tabs">
+        <ul><li>
+<a onclick="toggleNewObjectDropdown(); return false;" id="new-object" class="new-object" href="#"> + </a>
+<ul class="menu-children"><li><a accesskey="7" class="new-issue-sub" href="./projects-atlas-issues-new.html">New issue</a></li><li><a class="new-issue-category" href="/projects/atlas/issue_categories/new">New category</a></li><li><a class="new-version" href="/projects/atlas/versions/new">New version</a></li><li><a class="new-timelog" href="/projects/atlas/time_entries/new">Log time</a></li><li><a class="new-news" href="/projects/atlas/news/new">Add news</a></li><li><a class="new-document" href="/projects/atlas/documents/new">New document</a></li><li><a class="new-wiki-page" href="/projects/atlas/wiki/new">New wiki page</a></li><li><a class="new-file" href="/projects/atlas/files/new">New file</a></li></ul>
+</li><li><a class="overview" href="./projects-atlas.html">Overview</a></li><li><a class="activity" href="./projects-atlas-activity.html">Activity</a></li><li><a class="roadmap selected" href="./projects-atlas-roadmap.html">Roadmap</a></li><li><a class="issues" href="./index.html">Issues</a></li><li><a class="time-entries" href="./projects-atlas-time_entries.html">Spent time</a></li><li><a class="gantt" href="./projects-atlas-issues-gantt.html">Gantt</a></li><li><a class="calendar" href="./projects-atlas-issues-calendar.html">Calendar</a></li><li><a class="news" href="./projects-atlas-news.html">News</a></li><li><a class="documents" href="./projects-atlas-documents.html">Documents</a></li><li><a class="wiki" href="./projects-atlas-wiki.html">Wiki</a></li><li><a class="files" href="./projects-atlas-files.html">Files</a></li><li><a class="settings" href="./projects-atlas-settings.html">Settings</a></li></ul>
+        <div class="tabs-buttons" style="display:none;">
+            <button class="tab-left icon-only" onclick="moveTabLeft(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-left"></use></svg>
+            </button>
+            <button class="tab-right icon-only" onclick="moveTabRight(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-right"></use></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="main" class="nosidebar">
+  
+    <div id="sidebar">
+        <div id="sidebar-wrapper">
+          
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <div class="contextual">
+<a class="icon icon-edit" href="/versions/3/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+
+<a data-confirm="Are you sure?" class="icon icon-del" rel="nofollow" data-method="delete" href="/versions/3?back_url=%2Fprojects%2Fatlas%2Froadmap"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--del"></use></svg><span class="icon-label">Delete</span></a>
+<a class="icon icon-add" href="/projects/atlas/issues/new?back_url=%2Fversions%2F3&amp;issue%5Bfixed_version_id%5D=3&amp;issue%5Btracker_id%5D=1"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--add"></use></svg><span class="icon-label">New issue</span></a>
+
+</div>
+
+<div id="roadmap" class="version-incompleted version-open">
+  <h2 class="inline-flex">2.0</h2>
+  <span class="badge badge-status-open">open</span>
+
+<div class="version-overview">
+  <p><strong>Due in 29 days</strong> (01/01/2027)</p>
+
+<p>Release 2.0</p>
+
+    <p class="progress-info">No issues for this version</p>
+</div>
+
+
+
+<div id="version-summary">
+<fieldset class="time-tracking"><legend>Time tracking</legend>
+<table>
+<tr>
+    <th>Estimated time</th>
+    <td class="total-hours"><a href="/projects/atlas/issues?c%5B%5D=tracker&amp;c%5B%5D=status&amp;c%5B%5D=subject&amp;c%5B%5D=estimated_hours&amp;fixed_version_id=3&amp;set_filter=1&amp;status_id=%2A&amp;t%5B%5D=estimated_hours"><span class="hours hours-int">0</span><span class="hours hours-dec">:00</span> hour</a></td>
+</tr>
+<tr>
+  <th>Estimated remaining time</th>
+  <td class="total-hours">
+    <a href="/projects/atlas/issues?c%5B%5D=tracker&amp;c%5B%5D=status&amp;c%5B%5D=subject&amp;c%5B%5D=estimated_remaining_hours&amp;fixed_version_id=3&amp;set_filter=1&amp;status_id=%2A&amp;t%5B%5D=estimated_remaining_hours"><span class="hours hours-int">0</span><span class="hours hours-dec">:00</span> hour</a>
+  </td>
+</tr>
+<tr>
+    <th>Spent time</th>
+    <td class="total-hours"><a href="/projects/atlas/time_entries?issue.fixed_version_id=3&amp;set_filter=1"><span class="hours hours-int">0</span><span class="hours hours-dec">:00</span> hour</a></td>
+</tr>
+</table>
+</fieldset>
+
+<div id="status_by">
+
+</div>
+</div>
+
+</div>
+
+<p class="other-formats hide-when-print">Also available in:  <span><a class="txt" rel="nofollow" href="/versions/3.txt">TXT</a></span>
+</p>
+
+
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>

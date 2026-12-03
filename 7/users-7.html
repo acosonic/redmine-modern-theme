@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>Stefan Đorđević - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-921e7f8d.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "tablesort": "./assets/tablesort.min-8f8a27b3.js",
+    "tablesort.number": "./assets/tablesort.number.min-5c169183.js",
+    "chart.js": "./assets/chart.min-cae696ba.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers/clipboard_controller": "./assets/controllers/clipboard_controller-33f6e136.js",
+    "controllers/custom_field_default_value_controller": "./assets/controllers/custom_field_default_value_controller-8e4989aa.js",
+    "controllers/dropdown_controller": "./assets/controllers/dropdown_controller-9c4fc4bc.js",
+    "controllers/gantt/chart_controller": "./assets/controllers/gantt/chart_controller-c7840aff.js",
+    "controllers/gantt/column_controller": "./assets/controllers/gantt/column_controller-94c327ff.js",
+    "controllers/gantt/options_controller": "./assets/controllers/gantt/options_controller-ac0d91d9.js",
+    "controllers/gantt/subjects_controller": "./assets/controllers/gantt/subjects_controller-f9af7aea.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/reports/details_controller": "./assets/controllers/reports/details_controller-21eb4cbd.js",
+    "controllers/repositories/stats_controller": "./assets/controllers/repositories/stats_controller-d8c4e406.js",
+    "controllers/selection_indent_controller": "./assets/controllers/selection_indent_controller-01007880.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js",
+    "controllers/table_paste_controller": "./assets/controllers/table_paste_controller-acd8726d.js",
+    "controllers/tablesort_controller": "./assets/controllers/tablesort_controller-0dce155e.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/tablesort.min-8f8a27b3.js">
+<link rel="modulepreload" href="./assets/tablesort.number.min-5c169183.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/clipboard_controller-33f6e136.js">
+<link rel="modulepreload" href="./assets/controllers/custom_field_default_value_controller-8e4989aa.js">
+<link rel="modulepreload" href="./assets/controllers/dropdown_controller-9c4fc4bc.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/chart_controller-c7840aff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/column_controller-94c327ff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/options_controller-ac0d91d9.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/subjects_controller-f9af7aea.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/reports/details_controller-21eb4cbd.js">
+<link rel="modulepreload" href="./assets/controllers/repositories/stats_controller-d8c4e406.js">
+<link rel="modulepreload" href="./assets/controllers/selection_indent_controller-01007880.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<link rel="modulepreload" href="./assets/controllers/table_paste_controller-acd8726d.js">
+<link rel="modulepreload" href="./assets/controllers/tablesort_controller-0dce155e.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 7","otherName":"Redmine 6","otherHref":"../6/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-b3e39fba.js"></script>
+<script src="./assets/responsive-73a80fb9.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/redmine-modern-theme/theme-eee87335.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?q=","wiki_pages":"/wiki_pages/auto_complete?q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+  <link rel="alternate" type="application/atom+xml" title="ATOM" href="http://127.0.0.1:3000/projects/7/activity.atom?key=4c6e2d127fa6232cc9b1d6805c4c046f79f90c88&amp;user_id=7" />
+<meta name="robots" content="noindex">
+</head>
+<body class="theme-Redmine-modern-theme controller-users action-show" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/search" accept-charset="UTF-8" name="form-fdf8ff79" method="get">
+            
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-3.html"><span role="img" class="avatar-color-3 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-3.html">admin</a>
+        </div>
+
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+<nav class="top-menu" id="top-menu">
+  <div class="general-menu">
+    <div class="top-menu__links">
+        <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul>    </div>
+  </div>
+
+  <div class="profile-menu">
+    <div id="account" class="dropdown" data-controller="dropdown">
+      <a href="#" class="dropdown-trigger" data-action="click->dropdown#toggle">
+        <span role="img" class="avatar-color-3 s22 avatar">RA</span>
+        <svg class="s14 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      </a>
+      <div class="dropdown-content hidden" data-dropdown-target="content">
+        <div class="user-info">
+          <span class="user-name">Redmine Admin</span>
+          <span class="user-login">@admin</span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <ul><li><a class="my-profile" href="/users/current">Profile</a></li><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/search" accept-charset="UTF-8" name="form-0f416fb5" method="get">
+        <input type="hidden" name="scope" autocomplete="off" />
+        
+        <label for='q'>
+          <a accesskey="4" href="./search.html">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Jump to a project...</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=users" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:0px;">Data Warehouse</span></a><a title="Atlas Platform" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:0px;">Atlas API</span></a><strong>All Projects</strong><a title="Atlas Platform" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1>Redmine</h1>
+
+</div>
+
+<div id="main" class="nosidebar">
+  
+    <div id="sidebar">
+        <div id="sidebar-wrapper">
+          
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <div class="contextual">
+<a class="icon icon-edit" href="/users/7/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+</div>
+
+<h2><span role="img" class="avatar-color-7 s50 avatar">SĐ</span> Stefan Đorđević</h2>
+
+<div class="splitcontent">
+<div class="splitcontentleft">
+<ul>
+  <li>Login: user4</li>
+    <li>Registered on: 11/12/2026</li>
+</ul>
+
+<h3>Issues</h3>
+
+<table class="list issue-report">
+<thead>
+  <tr>
+    <th></th>
+    <th>open</th>
+    <th>closed</th>
+    <th>Total</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="name">
+      <a href="/issues?assigned_to_id=7&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc">Assigned issues</a>
+    </td>
+    <td>
+      <a href="/issues?assigned_to_id=7&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc">3</a>
+    </td>
+    <td>
+      <a href="/issues?assigned_to_id=7&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc&amp;status_id=c">2</a>
+    </td>
+    <td class="total">
+      <a href="/issues?assigned_to_id=7&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc&amp;status_id=%2A">5</a>
+    </td>
+  </tr>
+  <tr>
+    <td class="name">
+      <a href="/issues?author_id=7&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc">Reported issues</a>
+    </td>
+    <td>
+      <a href="/issues?author_id=7&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc">3</a>
+    </td>
+    <td>
+      <a href="/issues?author_id=7&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc&amp;status_id=c">1</a>
+    </td>
+    <td class="total">
+      <a href="/issues?author_id=7&amp;set_filter=1&amp;sort=priority%3Adesc%2Cupdated_on%3Adesc&amp;status_id=%2A">4</a>
+    </td>
+  </tr>
+</tbody>
+</table>
+
+<h3>Projects</h3>
+<table class="list projects">
+<thead>
+  <tr>
+    <th>Project</th>
+    <th>Roles</th>
+    <th>Registered on</th>
+  </tr>
+</thead>
+<tbody>
+  <tr class="project root parent public ">
+    <td class="name"><span><a href="./projects-atlas.html">Atlas Platform</a></span></td>
+    <td class="roles">Manager</td>
+    <td>11/12/2026</td>
+  </tr>
+  <tr class="project child leaf public idnt idnt-1">
+    <td class="name"><span><a href="./projects-atlas-api.html">Atlas API</a></span></td>
+    <td class="roles">Reporter</td>
+    <td>11/12/2026</td>
+  </tr>
+  <tr class="project child leaf public ">
+    <td class="name"><span><a href="./projects-dwh.html">Data Warehouse</a></span></td>
+    <td class="roles">Manager</td>
+    <td>11/12/2026</td>
+  </tr>
+</tbody>
+</table>
+
+
+
+</div>
+
+<div class="splitcontentright">
+
+<h3><a href="/activity?from=2026-11-12&amp;user_id=7">Activity</a></h3>
+<div id="activity">
+<h3>11/12/2026</h3>
+<dl>
+  <dt class="news icon icon-news  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Data Warehouse</span>
+  <a href="./news-24.html">Data Warehouse: sprint 3 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+  <dt class="time-entry icon icon-time-entry  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--time"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Data Warehouse</span>
+  <a href="/projects/dwh/time_entries?issue_id=96">1:00 hour (Bug #96 (Closed): Add 2FA recovery codes)</a>
+  </dt>
+  <dd class=""><span class="description">Investigation</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Data Warehouse</span>
+  <a href="./issues-95.html#change-158">Bug #95: Push notifications arrive twice on Android (Data Warehouse)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Data Warehouse</span>
+  <a href="./issues-94.html#change-156">Bug #94: Document the deployment runbook</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Data Warehouse</span>
+  <a href="./issues-92.html#change-151">Bug #92 (In Progress): Dark mode: unreadable text in tooltips</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue icon icon-issue  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Data Warehouse</span>
+  <a href="./issues-90.html">Bug #90 (Feedback): Slow query on the activity page</a>
+  </dt>
+  <dd class=""><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+  <dt class="time-entry icon icon-time-entry  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--time"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Data Warehouse</span>
+  <a href="/projects/dwh/time_entries?issue_id=88">2:00 hours (Support #88 (In Progress): Push notifications arrive twice on Android)</a>
+  </dt>
+  <dd class=""><span class="description">Investigation</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Data Warehouse</span>
+  <a href="./issues-86.html#change-142">Feature #86 (In Progress): Document the deployment runbook</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue icon icon-issue  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-23.html">Bug #23 (Resolved): Dark mode: unreadable text in tooltips</a>
+  </dt>
+  <dd class=""><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">SĐ</span>
+  <span class="time">03:15 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-21.html#change-32">Support #21 (In Progress): Push notifications arrive twice on Android (Atlas API)</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-7.html">Stefan Đorđević</a></span></dd>
+</dl>
+</div>
+
+
+<p class="other-formats hide-when-print">Also available in:  <span><a class="atom" rel="nofollow" href="/activity.atom?key=4c6e2d127fa6232cc9b1d6805c4c046f79f90c88&amp;user_id=7">Atom</a></span>
+</p>
+
+</div>
+</div>
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>

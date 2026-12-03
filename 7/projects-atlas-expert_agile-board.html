@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>Agile board - Atlas Platform - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-921e7f8d.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "tablesort": "./assets/tablesort.min-8f8a27b3.js",
+    "tablesort.number": "./assets/tablesort.number.min-5c169183.js",
+    "chart.js": "./assets/chart.min-cae696ba.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers/clipboard_controller": "./assets/controllers/clipboard_controller-33f6e136.js",
+    "controllers/custom_field_default_value_controller": "./assets/controllers/custom_field_default_value_controller-8e4989aa.js",
+    "controllers/dropdown_controller": "./assets/controllers/dropdown_controller-9c4fc4bc.js",
+    "controllers/gantt/chart_controller": "./assets/controllers/gantt/chart_controller-c7840aff.js",
+    "controllers/gantt/column_controller": "./assets/controllers/gantt/column_controller-94c327ff.js",
+    "controllers/gantt/options_controller": "./assets/controllers/gantt/options_controller-ac0d91d9.js",
+    "controllers/gantt/subjects_controller": "./assets/controllers/gantt/subjects_controller-f9af7aea.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/reports/details_controller": "./assets/controllers/reports/details_controller-21eb4cbd.js",
+    "controllers/repositories/stats_controller": "./assets/controllers/repositories/stats_controller-d8c4e406.js",
+    "controllers/selection_indent_controller": "./assets/controllers/selection_indent_controller-01007880.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js",
+    "controllers/table_paste_controller": "./assets/controllers/table_paste_controller-acd8726d.js",
+    "controllers/tablesort_controller": "./assets/controllers/tablesort_controller-0dce155e.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/tablesort.min-8f8a27b3.js">
+<link rel="modulepreload" href="./assets/tablesort.number.min-5c169183.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/clipboard_controller-33f6e136.js">
+<link rel="modulepreload" href="./assets/controllers/custom_field_default_value_controller-8e4989aa.js">
+<link rel="modulepreload" href="./assets/controllers/dropdown_controller-9c4fc4bc.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/chart_controller-c7840aff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/column_controller-94c327ff.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/options_controller-ac0d91d9.js">
+<link rel="modulepreload" href="./assets/controllers/gantt/subjects_controller-f9af7aea.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/reports/details_controller-21eb4cbd.js">
+<link rel="modulepreload" href="./assets/controllers/repositories/stats_controller-d8c4e406.js">
+<link rel="modulepreload" href="./assets/controllers/selection_indent_controller-01007880.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<link rel="modulepreload" href="./assets/controllers/table_paste_controller-acd8726d.js">
+<link rel="modulepreload" href="./assets/controllers/tablesort_controller-0dce155e.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 7","otherName":"Redmine 6","otherHref":"../6/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-b3e39fba.js"></script>
+<script src="./assets/responsive-73a80fb9.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/redmine-modern-theme/theme-eee87335.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=atlas\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=atlas\u0026q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<script>
+//<![CDATA[
+var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', buttonImageOnly: true, buttonImage: './assets/calendar-503585d1.png', showButtonPanel: true, showWeek: true, showOtherMonths: true, selectOtherMonths: true, changeMonth: true, changeYear: true, beforeShow: beforeShowDatePicker};
+//]]>
+</script>  <link rel="stylesheet" href="./assets/plugin_assets/redmine_expert_agile/expert_agile-641ddca8.css" media="screen" />
+  <script src="./assets/plugin_assets/redmine_expert_agile/expert_agile_board-b15c43cd.js"></script>
+<meta name="robots" content="noindex">
+</head>
+<body class="theme-Redmine-modern-theme project-atlas has-main-menu controller-expert_agile_boards action-index" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-4afeb9b1" method="get">
+            
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-3.html"><span role="img" class="avatar-color-3 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-3.html">admin</a>
+        </div>
+
+        <h3>Project</h3>
+        <span class="js-project-menu"></span>
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+<nav class="top-menu" id="top-menu">
+  <div class="general-menu">
+    <div class="top-menu__links">
+        <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul>    </div>
+  </div>
+
+  <div class="profile-menu">
+    <div id="account" class="dropdown" data-controller="dropdown">
+      <a href="#" class="dropdown-trigger" data-action="click->dropdown#toggle">
+        <span role="img" class="avatar-color-3 s22 avatar">RA</span>
+        <svg class="s14 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-down"></use></svg>
+      </a>
+      <div class="dropdown-content hidden" data-dropdown-target="content">
+        <div class="user-info">
+          <span class="user-name">Redmine Admin</span>
+          <span class="user-login">@admin</span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <ul><li><a class="my-profile" href="/users/current">Profile</a></li><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-c11a6ad8" method="get">
+        <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
+        
+        <label for='q'>
+          <a accesskey="4" href="/projects/atlas/search?scope=subprojects">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Atlas Platform</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=expert_agile" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:0px;">Data Warehouse</span></a><strong>All Projects</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1><span class="current-project">Atlas Platform</span></h1>
+
+    <div id="main-menu" class="tabs">
+        <ul><li>
+<a onclick="toggleNewObjectDropdown(); return false;" id="new-object" class="new-object" href="#"> + </a>
+<ul class="menu-children"><li><a accesskey="7" class="new-issue-sub" href="./projects-atlas-issues-new.html">New issue</a></li><li><a class="new-issue-category" href="/projects/atlas/issue_categories/new">New category</a></li><li><a class="new-version" href="/projects/atlas/versions/new">New version</a></li><li><a class="new-timelog" href="/projects/atlas/time_entries/new">Log time</a></li><li><a class="new-news" href="/projects/atlas/news/new">Add news</a></li><li><a class="new-document" href="/projects/atlas/documents/new">New document</a></li><li><a class="new-wiki-page" href="/projects/atlas/wiki/new">New wiki page</a></li><li><a class="new-file" href="/projects/atlas/files/new">New file</a></li></ul>
+</li><li><a class="overview" href="./projects-atlas.html">Overview</a></li><li><a class="activity" href="./projects-atlas-activity.html">Activity</a></li><li><a class="roadmap" href="./projects-atlas-roadmap.html">Roadmap</a></li><li><a class="issues" href="./index.html">Issues</a></li><li><a class="time-entries" href="./projects-atlas-time_entries.html">Spent time</a></li><li><a class="gantt" href="./projects-atlas-issues-gantt.html">Gantt</a></li><li><a class="expert-agile selected" href="./projects-atlas-expert_agile-board.html">Agile board</a></li><li><a class="expert-agile-charts" href="./projects-atlas-expert_agile-charts.html">Agile charts</a></li><li><a class="expert-agile-backlog" href="./projects-atlas-expert_agile-backlog.html">Backlog</a></li><li><a class="calendar" href="./projects-atlas-issues-calendar.html">Calendar</a></li><li><a class="news" href="./projects-atlas-news.html">News</a></li><li><a class="documents" href="./projects-atlas-documents.html">Documents</a></li><li><a class="wiki" href="./projects-atlas-wiki.html">Wiki</a></li><li><a class="files" href="./projects-atlas-files.html">Files</a></li><li><a class="settings" href="./projects-atlas-settings.html">Settings</a></li></ul>
+        <div class="tabs-buttons" style="display:none;">
+            <button class="tab-left icon-only" onclick="moveTabLeft(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-left"></use></svg>
+            </button>
+            <button class="tab-right icon-only" onclick="moveTabRight(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--angle-right"></use></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="main" class="collapsiblesidebar">
+  <script>
+//<![CDATA[
+$('#main.collapsiblesidebar').collapsibleSidebar();
+//]]>
+</script>
+    <div id="sidebar">
+          <div id="sidebar-switch-panel" style="visibility: hidden;">
+            <a id="sidebar-switch-button" class="" href="#">
+              <svg class="s20 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--chevrons-right"></use></svg></a>
+          </div>
+          <script>
+//<![CDATA[
+$('#sidebar-switch-panel').css('visibility', 'visible');
+//]]>
+</script>
+        <div id="sidebar-wrapper">
+            
+<h3>expert Agile</h3>
+<ul class="ea-sidebar-nav">
+  <li><a class="selected" href="./projects-atlas-expert_agile-board.html">Agile board</a></li>
+    <li><a href="./projects-atlas-expert_agile-charts.html">Agile charts</a></li>
+    <li><a href="./projects-atlas-expert_agile-backlog.html">Backlog</a></li>
+</ul>
+
+
+
+
+  <h3>Sprints</h3>
+  <ul class="ea-sidebar-nav">
+      <li>
+        <a class="ea-sprint-active" href="/projects/atlas/expert_agile_sprints/1/edit">Sprint 12</a>
+      </li>
+      <li>
+        <a class="ea-sprint-open" href="/projects/atlas/expert_agile_sprints/2/edit">Sprint 13</a>
+      </li>
+    <li><a class="icon icon-add" href="/projects/atlas/expert_agile_sprints/new">New sprint</a></li>
+  </ul>
+
+
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        
+<h2>Agile board</h2>
+
+<form id="ea_query_form" action="/projects/atlas/expert_agile/board" accept-charset="UTF-8" name="ea_query_form-3ec82292" method="get">
+  
+<div id="query_form_with_buttons" class="hide-when-print">
+  <div id="query_form_content">
+    
+<input type="hidden" name="set_filter" id="set_filter" value="1" autocomplete="off" />
+
+<fieldset id="filters" class="collapsible ">
+  <legend onclick="toggleFieldset(this);" class="icon icon-expanded">
+    Filters
+  </legend>
+  <div style="">
+    <script>
+//<![CDATA[
+
+var operatorLabels = {"=":"is","!":"is not","o":"open","c":"closed","!*":"none","*":"any","\u003e=":"\u003e=","\u003c=":"\u003c=","\u003e\u003c":"between","\u003ct+":"in less than","\u003et+":"in more than","\u003e\u003ct+":"in the next","t+":"in","nd":"tomorrow","t":"today","ld":"yesterday","nw":"next week","w":"this week","lw":"last week","l2w":"last 2 weeks","nm":"next month","m":"this month","lm":"last month","y":"this year","\u003et-":"less than days ago","\u003ct-":"more than days ago","\u003e\u003ct-":"in the past","t-":"days ago","~":"contains","!~":"doesn't contain","*~":"contains any of","^":"starts with","$":"ends with","=p":"any issues in project","=!p":"any issues not in project","!p":"no issues in project","*o":"any open issues","!o":"no open issues","ev":"has been","!ev":"has never been","cf":"changed from"};
+var operatorByType = {"list":["=","!"],"list_with_history":["=","!","ev","!ev","cf"],"list_status":["o","=","!","ev","!ev","cf","c","*"],"list_optional":["=","!","!*","*"],"list_optional_with_history":["=","!","ev","!ev","cf","!*","*"],"list_subprojects":["*","!*","=","!"],"date":["=","\u003e=","\u003c=","\u003e\u003c","\u003ct+","\u003et+","\u003e\u003ct+","t+","nd","t","ld","nw","w","lw","l2w","nm","m","lm","y","\u003et-","\u003ct-","\u003e\u003ct-","t-","!*","*"],"date_past":["=","\u003e=","\u003c=","\u003e\u003c","\u003et-","\u003ct-","\u003e\u003ct-","t-","t","ld","w","lw","l2w","m","lm","y","!*","*"],"string":["~","*~","=","!~","!","^","$","!*","*"],"text":["~","*~","!~","^","$","!*","*"],"search":["~","*~","!~"],"integer":["=","\u003e=","\u003c=","\u003e\u003c","!*","*"],"float":["=","\u003e=","\u003c=","\u003e\u003c","!*","*"],"hour":["=","\u003e=","\u003c=","\u003e\u003c","!*","*"],"relation":["=","!","=p","=!p","!p","*o","!o","!*","*"],"tree":["=","~","!*","*"]};
+var availableFilters = {"status_id":{"type":"list_status","name":"Status","remote":true,"values":[["New","1"],["In Progress","2"],["Resolved","3"],["Feedback","4"],["Closed","5"],["Rejected","6"]]},"tracker_id":{"type":"list_with_history","name":"Tracker","values":[["Bug","1"],["Feature","2"],["Support","3"]]},"priority_id":{"type":"list_with_history","name":"Priority","values":[["Low","1"],["Normal","2"],["High","3"],["Urgent","4"],["Immediate","5"]]},"author_id":{"type":"list","name":"Author","remote":true},"author.group":{"type":"list","name":"Author's Group","remote":true},"author.role":{"type":"list","name":"Author's Role","remote":true},"assigned_to_id":{"type":"list_optional_with_history","name":"Assignee","remote":true},"member_of_group":{"type":"list_optional","name":"Assignee's group","remote":true},"assigned_to_role":{"type":"list_optional","name":"Assignee's role","remote":true},"fixed_version_id":{"type":"list_optional_with_history","name":"Target version","remote":true},"fixed_version.due_date":{"type":"date","name":"Target version's Due date","values":null},"fixed_version.status":{"type":"list","name":"Target version's Status","values":[["open","open"],["locked","locked"],["closed","closed"]]},"category_id":{"type":"list_optional_with_history","name":"Category","remote":true},"subject":{"type":"text","name":"Subject","values":null},"description":{"type":"text","name":"Description","values":null},"notes":{"type":"text","name":"Notes","values":null},"created_on":{"type":"date_past","name":"Created","values":null},"updated_on":{"type":"date_past","name":"Updated","values":null},"closed_on":{"type":"date_past","name":"Closed","values":null},"start_date":{"type":"date","name":"Start date","values":null},"due_date":{"type":"date","name":"Due date","values":null},"estimated_hours":{"type":"hour","name":"Estimated time","values":null},"spent_time":{"type":"hour","name":"Spent time","values":null},"done_ratio":{"type":"integer","name":"% Done","values":null},"is_private":{"type":"list","name":"Private","values":[["yes","1"],["no","0"]]},"attachment":{"type":"text","name":"File","values":null},"attachment_description":{"type":"text","name":"File description","values":null},"watcher_id":{"type":"list","name":"Watcher","remote":true},"updated_by":{"type":"list","name":"Updated by","remote":true},"last_updated_by":{"type":"list","name":"Last updated by","remote":true},"subproject_id":{"type":"list_subprojects","name":"Subproject","remote":true},"project.status":{"type":"list","name":"Project's Status","remote":true},"relates":{"type":"relation","name":"Related to","remote":true},"duplicates":{"type":"relation","name":"Is duplicate of","remote":true},"duplicated":{"type":"relation","name":"Has duplicate","remote":true},"blocks":{"type":"relation","name":"Blocks","remote":true},"blocked":{"type":"relation","name":"Blocked by","remote":true},"precedes":{"type":"relation","name":"Precedes","remote":true},"follows":{"type":"relation","name":"Follows","remote":true},"copied_to":{"type":"relation","name":"Copied to","remote":true},"copied_from":{"type":"relation","name":"Copied from","remote":true},"parent_id":{"type":"tree","name":"Parent task","values":null},"child_id":{"type":"tree","name":"Subtasks","values":null},"issue_id":{"type":"integer","name":"Issue","values":null},"any_searchable":{"type":"search","name":"Any searchable text","values":null},"story_points":{"type":"integer","name":"Story points","values":null},"expert_agile_sprint_id":{"type":"list_optional","name":"Sprint","remote":true}};
+var labelDayPlural = "days";
+
+var filtersUrl = "\/queries\/filter?project_id=1\u0026type=ExpertAgileQuery";
+
+$(document).ready(function(){
+  initFilters();
+  addFilter("status_id", "o", [""]);
+});
+
+//]]>
+</script>
+<div id="filters-table">
+</div>
+
+<div class="add-filter">
+<label for="add_filter_select">Add filter</label>
+<select id="add_filter_select"><option value=""></option>
+<option value="status_id">Status</option>
+<option value="tracker_id">Tracker</option>
+<option value="priority_id">Priority</option>
+<option value="author_id">Author</option>
+<option value="assigned_to_id">Assignee</option>
+<option value="fixed_version_id">Target version</option>
+<option value="category_id">Category</option>
+<option value="done_ratio">% Done</option>
+<option value="is_private">Private</option>
+<option value="watcher_id">Watcher</option>
+<option value="updated_by">Updated by</option>
+<option value="last_updated_by">Last updated by</option>
+<option value="subproject_id">Subproject</option>
+<option value="issue_id">Issue</option>
+<option value="story_points">Story points</option>
+<option value="expert_agile_sprint_id">Sprint</option><optgroup label="Text"><option value="subject">Subject</option>
+<option value="description">Description</option>
+<option value="notes">Notes</option>
+<option value="any_searchable">Any searchable text</option></optgroup><optgroup label="Date"><option value="created_on">Created</option>
+<option value="updated_on">Updated</option>
+<option value="closed_on">Closed</option>
+<option value="start_date">Start date</option>
+<option value="due_date">Due date</option></optgroup><optgroup label="Time tracking"><option value="estimated_hours">Estimated time</option>
+<option value="spent_time">Spent time</option></optgroup><optgroup label="File"><option value="attachment">File</option>
+<option value="attachment_description">File description</option></optgroup><optgroup label="Author"><option value="author.group">Author&#39;s Group</option>
+<option value="author.role">Author&#39;s Role</option></optgroup><optgroup label="Assignee"><option value="member_of_group">Assignee&#39;s group</option>
+<option value="assigned_to_role">Assignee&#39;s role</option></optgroup><optgroup label="Target version"><option value="fixed_version.due_date">Target version&#39;s Due date</option>
+<option value="fixed_version.status">Target version&#39;s Status</option></optgroup><optgroup label="Project"><option value="project.status">Project&#39;s Status</option></optgroup><optgroup label="Relations"><option value="relates">Related to</option>
+<option value="duplicates">Is duplicate of</option>
+<option value="duplicated">Has duplicate</option>
+<option value="blocks">Blocks</option>
+<option value="blocked">Blocked by</option>
+<option value="precedes">Precedes</option>
+<option value="follows">Follows</option>
+<option value="copied_to">Copied to</option>
+<option value="copied_from">Copied from</option>
+<option value="parent_id">Parent task</option>
+<option value="child_id">Subtasks</option></optgroup></select>
+</div>
+
+<input type="hidden" name="f[]" id="f_" value="" autocomplete="off" />
+
+  </div>
+</fieldset>
+
+<fieldset id="options" class="collapsible collapsed">
+  <legend onclick="toggleFieldset(this);" class="icon icon-collapsed">Options</legend>
+  <div class="hidden">
+    <div class="ea-options-grid">
+
+      <section class="ea-options-panel">
+        <h4>Card fields</h4>
+        <div class="ea-field-options">
+          <label class="ea-field-option" title="#"><input type="checkbox" name="c[]" value="id" checked="checked" /><span>#</span></label><label class="ea-field-option" title="Project"><input type="checkbox" name="c[]" value="project" /><span>Project</span></label><label class="ea-field-option" title="Tracker"><input type="checkbox" name="c[]" value="tracker" checked="checked" /><span>Tracker</span></label><label class="ea-field-option" title="Parent task"><input type="checkbox" name="c[]" value="parent" /><span>Parent task</span></label><label class="ea-field-option" title="Parent task subject"><input type="checkbox" name="c[]" value="parent.subject" /><span>Parent task subject</span></label><label class="ea-field-option" title="Status"><input type="checkbox" name="c[]" value="status" /><span>Status</span></label><label class="ea-field-option" title="Priority"><input type="checkbox" name="c[]" value="priority" /><span>Priority</span></label><label class="ea-field-option" title="Subject"><input type="checkbox" name="c[]" value="subject" /><span>Subject</span></label><label class="ea-field-option" title="Author"><input type="checkbox" name="c[]" value="author" /><span>Author</span></label><label class="ea-field-option" title="Assignee"><input type="checkbox" name="c[]" value="assigned_to" checked="checked" /><span>Assignee</span></label><label class="ea-field-option" title="Watchers"><input type="checkbox" name="c[]" value="watcher_users" /><span>Watchers</span></label><label class="ea-field-option" title="Updated"><input type="checkbox" name="c[]" value="updated_on" /><span>Updated</span></label><label class="ea-field-option" title="Category"><input type="checkbox" name="c[]" value="category" /><span>Category</span></label><label class="ea-field-option" title="Target version"><input type="checkbox" name="c[]" value="fixed_version" /><span>Target version</span></label><label class="ea-field-option" title="Start date"><input type="checkbox" name="c[]" value="start_date" /><span>Start date</span></label><label class="ea-field-option" title="Due date"><input type="checkbox" name="c[]" value="due_date" /><span>Due date</span></label><label class="ea-field-option" title="Estimated time"><input type="checkbox" name="c[]" value="estimated_hours" /><span>Estimated time</span></label><label class="ea-field-option" title="Estimated remaining time"><input type="checkbox" name="c[]" value="estimated_remaining_hours" /><span>Estimated remaining time</span></label><label class="ea-field-option" title="Total estimated time"><input type="checkbox" name="c[]" value="total_estimated_hours" /><span>Total estimated time</span></label><label class="ea-field-option" title="Spent time"><input type="checkbox" name="c[]" value="spent_hours" /><span>Spent time</span></label><label class="ea-field-option" title="Total spent time"><input type="checkbox" name="c[]" value="total_spent_hours" /><span>Total spent time</span></label><label class="ea-field-option" title="% Done"><input type="checkbox" name="c[]" value="done_ratio" /><span>% Done</span></label><label class="ea-field-option" title="Created"><input type="checkbox" name="c[]" value="created_on" /><span>Created</span></label><label class="ea-field-option" title="Closed"><input type="checkbox" name="c[]" value="closed_on" /><span>Closed</span></label><label class="ea-field-option" title="Last updated by"><input type="checkbox" name="c[]" value="last_updated_by" /><span>Last updated by</span></label><label class="ea-field-option" title="Related issues"><input type="checkbox" name="c[]" value="relations" /><span>Related issues</span></label><label class="ea-field-option" title="Files"><input type="checkbox" name="c[]" value="attachments" /><span>Files</span></label><label class="ea-field-option" title="Description"><input type="checkbox" name="c[]" value="description" /><span>Description</span></label><label class="ea-field-option" title="Last notes"><input type="checkbox" name="c[]" value="last_notes" /><span>Last notes</span></label><label class="ea-field-option" title="Platforms"><input type="checkbox" name="c[]" value="cf_1" /><span>Platforms</span></label><label class="ea-field-option" title="Private"><input type="checkbox" name="c[]" value="is_private" /><span>Private</span></label><label class="ea-field-option" title="Story points"><input type="checkbox" name="c[]" value="story_points" /><span>Story points</span></label><label class="ea-field-option" title="Time in status"><input type="checkbox" name="c[]" value="day_in_state" /><span>Time in status</span></label><label class="ea-field-option" title="Subtasks"><input type="checkbox" name="c[]" value="subtasks" /><span>Subtasks</span></label>
+        </div>
+      </section>
+
+      <section class="ea-options-panel">
+        <h4>Appearance</h4>
+        <p class="ea-options-row">
+          <label for="group_by">Swimlanes</label>
+          <select name="group_by" id="group_by"><option value=""></option>
+<option value="project">Project</option>
+<option value="tracker">Tracker</option>
+<option value="status">Status</option>
+<option value="priority">Priority</option>
+<option value="author">Author</option>
+<option value="assigned_to">Assignee</option>
+<option value="category">Category</option>
+<option value="fixed_version">Target version</option></select>
+        </p>
+        <p class="ea-options-row">
+          <label for="color_base">Color cards by</label>
+          <select name="color_base" id="color_base"><option value="none">No color</option>
+<option selected="selected" value="tracker">Tracker</option>
+<option value="priority">Priority</option>
+<option value="status">Status</option>
+<option value="assignee">Assignee</option>
+<option value="project">Project</option>
+<option value="spent_time">Spent time</option></select>
+        </p>
+        <p class="ea-options-row">
+          <label for="show_avatar">Show assignee avatar</label>
+          <span>
+            <input type="hidden" name="show_avatar" id="show_avatar" value="0" autocomplete="off" />
+            <input type="checkbox" name="show_avatar" id="show_avatar" value="1" checked="checked" />
+          </span>
+        </p>
+          <p class="ea-options-row">
+            <label for="sprint_id">Sprint</label>
+            <select name="sprint_id" id="sprint_id"><option selected="selected" value="">All issues</option>
+<option value="active">Active sprint (follows automatically)</option>
+<option value="1">Sprint 12 (Active)</option>
+<option value="2">Sprint 13 (Open)</option></select>
+          </p>
+      </section>
+
+      <section class="ea-options-panel" id="ea-columns-options">
+        <h4>Columns and WIP limits</h4>
+        <p class="ea-hint">Tick the statuses to show as board columns. With none ticked the board shows every open status of this project&#39;s workflows.</p>
+        <input type="hidden" name="board_status_ids[]" id="board_status_ids_" value="" autocomplete="off" />
+        <div class="ea-status-grid">
+          <span class="ea-status-grid-head">Status</span>
+          <span class="ea-status-grid-head">Min</span>
+          <span class="ea-status-grid-head">Max</span>
+            <label class="ea-status-name">
+              <input type="checkbox" name="board_status_ids[]" id="ea_status_1" value="1" checked="checked" />
+              New
+            </label>
+            <input type="text" name="wip_limits[1][]" size="2" class="ea-wip-input" />
+            <input type="text" name="wip_limits[1][]" size="2" class="ea-wip-input" />
+            <label class="ea-status-name">
+              <input type="checkbox" name="board_status_ids[]" id="ea_status_2" value="2" checked="checked" />
+              In Progress
+            </label>
+            <input type="text" name="wip_limits[2][]" size="2" class="ea-wip-input" />
+            <input type="text" name="wip_limits[2][]" size="2" class="ea-wip-input" />
+            <label class="ea-status-name">
+              <input type="checkbox" name="board_status_ids[]" id="ea_status_3" value="3" checked="checked" />
+              Resolved
+            </label>
+            <input type="text" name="wip_limits[3][]" size="2" class="ea-wip-input" />
+            <input type="text" name="wip_limits[3][]" size="2" class="ea-wip-input" />
+            <label class="ea-status-name">
+              <input type="checkbox" name="board_status_ids[]" id="ea_status_4" value="4" checked="checked" />
+              Feedback
+            </label>
+            <input type="text" name="wip_limits[4][]" size="2" class="ea-wip-input" />
+            <input type="text" name="wip_limits[4][]" size="2" class="ea-wip-input" />
+            <label class="ea-status-name ea-status-closed">
+              <input type="checkbox" name="board_status_ids[]" id="ea_status_5" value="5" />
+              Closed
+            </label>
+            <input type="text" name="wip_limits[5][]" size="2" class="ea-wip-input" />
+            <input type="text" name="wip_limits[5][]" size="2" class="ea-wip-input" />
+            <label class="ea-status-name ea-status-closed">
+              <input type="checkbox" name="board_status_ids[]" id="ea_status_6" value="6" />
+              Rejected
+            </label>
+            <input type="text" name="wip_limits[6][]" size="2" class="ea-wip-input" />
+            <input type="text" name="wip_limits[6][]" size="2" class="ea-wip-input" />
+        </div>
+      </section>
+
+    </div>
+  </div>
+</fieldset>
+
+  </div>
+
+  <p class="buttons hide-when-print">
+    <input type="submit" value="Apply" class="icon icon-checked" data-disable-with="Apply" />
+    <a class="icon icon-reload" href="./projects-atlas-expert_agile-board.html">Clear</a>
+      <input type="submit" value="Save" class="icon icon-save" formaction="/projects/atlas/expert_agile_queries/new" data-disable-with="Save" />
+  </p>
+</div>
+
+</form>
+
+<div id="ea-board"
+     class="ea-board"
+     data-ea-board="1">
+  <table class="ea-board-table">
+    <thead>
+        <tr>
+            <th class="ea-column-header  ea-status-colored" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+                colspan="1"
+                rowspan="1"
+                data-column-id="1">
+              <span class="ea-column-name">New</span>
+                <span class="ea-column-count">8</span>
+            </th>
+            <th class="ea-column-header  ea-status-colored" style="--ea-accent: #8dc63f; --ea-tint: #f7fbf2;"
+                colspan="1"
+                rowspan="1"
+                data-column-id="2">
+              <span class="ea-column-name">In Progress</span>
+                <span class="ea-column-count">5</span>
+            </th>
+            <th class="ea-column-header  ea-status-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+                colspan="1"
+                rowspan="1"
+                data-column-id="3">
+              <span class="ea-column-name">Resolved</span>
+                <span class="ea-column-count">6</span>
+            </th>
+            <th class="ea-column-header  ea-status-colored" style="--ea-accent: #29a8a0; --ea-tint: #f0f9f8;"
+                colspan="1"
+                rowspan="1"
+                data-column-id="4">
+              <span class="ea-column-name">Feedback</span>
+                <span class="ea-column-count">7</span>
+            </th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr class="ea-swimlane">
+            <td class="ea-cell"
+      data-column-id="1"
+      data-drop-id="1"
+      data-swimlane-id="">
+    <div class="ea-cell-issues">
+        <div class="ea-card ea-card-tracker-1 ea-card-overdue ea-colored" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+     id="ea-card-1"
+     data-issue-id="1"
+     data-status-id="1"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-1.html">#1</a></span>
+    <span class="ea-card-tracker">Bug</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-1.html">Document the deployment runbook (Atlas Platform)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Redmine Admin">
+        <span role="img" class="avatar-color-3 s16 avatar ea-avatar">RA</span>
+        <span class="ea-card-assignee-name">Redmine Admin</span>
+      </span>
+      <span class="ea-card-story-points" title="Story points">
+        2
+      </span>
+      <span class="ea-card-done">100%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-1 ea-card-overdue ea-colored" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+     id="ea-card-6"
+     data-issue-id="6"
+     data-status-id="1"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-6.html">#6</a></span>
+    <span class="ea-card-tracker">Bug</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-6.html">Add CSV export to the invoices list</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Redmine Admin">
+        <span role="img" class="avatar-color-3 s16 avatar ea-avatar">RA</span>
+        <span class="ea-card-assignee-name">Redmine Admin</span>
+      </span>
+      <span class="ea-card-story-points" title="Story points">
+        2
+      </span>
+      <span class="ea-card-done">30%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-card-private ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-7"
+     data-issue-id="7"
+     data-status-id="1"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-7.html">#7</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-7.html">Push notifications arrive twice on Android (Atlas Platform)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Marko Petrović">
+        <span role="img" class="avatar-color-5 s16 avatar ea-avatar">MP</span>
+        <span class="ea-card-assignee-name">Marko Petrović</span>
+      </span>
+      <span class="ea-card-story-points" title="Story points">
+        3
+      </span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-1 ea-card-overdue ea-colored" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+     id="ea-card-10"
+     data-issue-id="10"
+     data-status-id="1"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-10.html">#10</a></span>
+    <span class="ea-card-tracker">Bug</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-10.html">Slow query on the activity page</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Redmine Admin">
+        <span role="img" class="avatar-color-3 s16 avatar ea-avatar">RA</span>
+        <span class="ea-card-assignee-name">Redmine Admin</span>
+      </span>
+      <span class="ea-card-story-points" title="Story points">
+        1
+      </span>
+      <span class="ea-card-done">80%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-2 ea-card-overdue ea-colored" style="--ea-accent: #8dc63f; --ea-tint: #f7fbf2;"
+     id="ea-card-12"
+     data-issue-id="12"
+     data-status-id="1"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-12.html">#12</a></span>
+    <span class="ea-card-tracker">Feature</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-12.html">Support ticket auto-assignment rules</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Mila Šarić">
+        <span role="img" class="avatar-color-0 s16 avatar ea-avatar">MŠ</span>
+        <span class="ea-card-assignee-name">Mila Šarić</span>
+      </span>
+      <span class="ea-card-story-points" title="Story points">
+        3
+      </span>
+      <span class="ea-card-done">30%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-1 ea-colored" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+     id="ea-card-17"
+     data-issue-id="17"
+     data-status-id="1"
+     data-movable="1"
+     data-allowed-status-ids="1">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-17.html">#17</a></span>
+    <span class="ea-card-tracker">Bug</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-17.html">Dark mode: unreadable text in tooltips</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Wei Zhang">
+        <span role="img" class="avatar-color-3 s16 avatar ea-avatar">WZ</span>
+        <span class="ea-card-assignee-name">Wei Zhang</span>
+      </span>
+      <span class="ea-card-hours">16:00 h</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-2 ea-card-overdue ea-colored" style="--ea-accent: #8dc63f; --ea-tint: #f7fbf2;"
+     id="ea-card-22"
+     data-issue-id="22"
+     data-status-id="1"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-22.html">#22</a></span>
+    <span class="ea-card-tracker">Feature</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-22.html">Login fails with SSO when the session cookie has expired</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Ana Kovač">
+        <span role="img" class="avatar-color-4 s16 avatar ea-avatar">AK</span>
+        <span class="ea-card-assignee-name">Ana Kovač</span>
+      </span>
+      <span class="ea-card-hours">4:00 h</span>
+      <span class="ea-card-done">100%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-2 ea-card-overdue ea-colored" style="--ea-accent: #8dc63f; --ea-tint: #f7fbf2;"
+     id="ea-card-28"
+     data-issue-id="28"
+     data-status-id="1"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-28.html">#28</a></span>
+    <span class="ea-card-tracker">Feature</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-28.html">Upgrade PostgreSQL to 17</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Lucía Fernández">
+        <span role="img" class="avatar-color-2 s16 avatar ea-avatar">LF</span>
+        <span class="ea-card-assignee-name">Lucía Fernández</span>
+      </span>
+      <span class="ea-card-hours">16:00 h</span>
+      <span class="ea-card-done">50%</span>
+  </div>
+
+  
+
+
+</div>
+
+    </div>
+  </td>
+  <td class="ea-cell"
+      data-column-id="2"
+      data-drop-id="2"
+      data-swimlane-id="">
+    <div class="ea-cell-issues">
+        <div class="ea-card ea-card-tracker-2 ea-card-overdue ea-colored" style="--ea-accent: #8dc63f; --ea-tint: #f7fbf2;"
+     id="ea-card-9"
+     data-issue-id="9"
+     data-status-id="2"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-9.html">#9</a></span>
+    <span class="ea-card-tracker">Feature</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-9.html">Upgrade PostgreSQL to 17 (Atlas Platform)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Omar Haddad">
+        <span role="img" class="avatar-color-1 s16 avatar ea-avatar">OH</span>
+        <span class="ea-card-assignee-name">Omar Haddad</span>
+      </span>
+      <span class="ea-card-story-points" title="Story points">
+        8
+      </span>
+      <span class="ea-card-done">30%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-2 ea-card-overdue ea-colored" style="--ea-accent: #8dc63f; --ea-tint: #f7fbf2;"
+     id="ea-card-11"
+     data-issue-id="11"
+     data-status-id="2"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-11.html">#11</a></span>
+    <span class="ea-card-tracker">Feature</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-11.html">Refactor payment provider adapters (Atlas Platform)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Mila Šarić">
+        <span role="img" class="avatar-color-0 s16 avatar ea-avatar">MŠ</span>
+        <span class="ea-card-assignee-name">Mila Šarić</span>
+      </span>
+      <span class="ea-card-story-points" title="Story points">
+        3
+      </span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-21"
+     data-issue-id="21"
+     data-status-id="2"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-21.html">#21</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-21.html">Push notifications arrive twice on Android (Atlas API)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-done">80%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-26"
+     data-issue-id="26"
+     data-status-id="2"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-26.html">#26</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-26.html">Add 2FA recovery codes (Atlas Billing)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-done">80%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-1 ea-card-overdue ea-colored" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+     id="ea-card-29"
+     data-issue-id="29"
+     data-status-id="2"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-29.html">#29</a></span>
+    <span class="ea-card-tracker">Bug</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-29.html">Email Program Remediation Plan: Template Rebuild, Sending Infrastructure, List Warm-Up &amp; Launch Gate (Atlas Billing)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Lucía Fernández">
+        <span role="img" class="avatar-color-2 s16 avatar ea-avatar">LF</span>
+        <span class="ea-card-assignee-name">Lucía Fernández</span>
+      </span>
+      <span class="ea-card-hours">4:00 h</span>
+      <span class="ea-card-done">80%</span>
+  </div>
+
+  
+
+
+</div>
+
+    </div>
+  </td>
+  <td class="ea-cell"
+      data-column-id="3"
+      data-drop-id="3"
+      data-swimlane-id="">
+    <div class="ea-cell-issues">
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-19"
+     data-issue-id="19"
+     data-status-id="3"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-19.html">#19</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-19.html">Email Program Remediation Plan: Template Rebuild, Sending Infrastructure, List Warm-Up &amp; Launch Gate</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Marko Petrović">
+        <span role="img" class="avatar-color-5 s16 avatar ea-avatar">MP</span>
+        <span class="ea-card-assignee-name">Marko Petrović</span>
+      </span>
+      <span class="ea-card-done">10%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-1 ea-colored" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+     id="ea-card-23"
+     data-issue-id="23"
+     data-status-id="3"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-23.html">#23</a></span>
+    <span class="ea-card-tracker">Bug</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-23.html">Dark mode: unreadable text in tooltips</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Mila Šarić">
+        <span role="img" class="avatar-color-0 s16 avatar ea-avatar">MŠ</span>
+        <span class="ea-card-assignee-name">Mila Šarić</span>
+      </span>
+      <span class="ea-card-done">100%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-25"
+     data-issue-id="25"
+     data-status-id="3"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-25.html">#25</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-25.html">Nightly ETL job times out on large tenants</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Lucía Fernández">
+        <span role="img" class="avatar-color-2 s16 avatar ea-avatar">LF</span>
+        <span class="ea-card-assignee-name">Lucía Fernández</span>
+      </span>
+      <span class="ea-card-hours">16:00 h</span>
+      <span class="ea-card-done">50%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-30"
+     data-issue-id="30"
+     data-status-id="3"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-30.html">#30</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-30.html">Login fails with SSO when the session cookie has expired (Atlas Billing)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Wei Zhang">
+        <span role="img" class="avatar-color-3 s16 avatar ea-avatar">WZ</span>
+        <span class="ea-card-assignee-name">Wei Zhang</span>
+      </span>
+      <span class="ea-card-done">80%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-3 ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-34"
+     data-issue-id="34"
+     data-status-id="3"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-34.html">#34</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-34.html">Refactor payment provider adapters</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Lucía Fernández">
+        <span role="img" class="avatar-color-2 s16 avatar ea-avatar">LF</span>
+        <span class="ea-card-assignee-name">Lucía Fernández</span>
+      </span>
+      <span class="ea-card-hours">2:00 h</span>
+      <span class="ea-card-done">30%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-36"
+     data-issue-id="36"
+     data-status-id="3"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-36.html">#36</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-36.html">Nightly ETL job times out on large tenants</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-hours">2:00 h</span>
+      <span class="ea-card-done">30%</span>
+  </div>
+
+  
+
+
+</div>
+
+    </div>
+  </td>
+  <td class="ea-cell"
+      data-column-id="4"
+      data-drop-id="4"
+      data-swimlane-id="">
+    <div class="ea-cell-issues">
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-5"
+     data-issue-id="5"
+     data-status-id="4"
+     data-movable="1"
+     data-allowed-status-ids="4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-5.html">#5</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-5.html">Add CSV export to the invoices list</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Marko Petrović">
+        <span role="img" class="avatar-color-5 s16 avatar ea-avatar">MP</span>
+        <span class="ea-card-assignee-name">Marko Petrović</span>
+      </span>
+      <span class="ea-card-story-points" title="Story points">
+        1
+      </span>
+      <span class="ea-card-done">100%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-2 ea-colored" style="--ea-accent: #8dc63f; --ea-tint: #f7fbf2;"
+     id="ea-card-14"
+     data-issue-id="14"
+     data-status-id="4"
+     data-movable="1"
+     data-allowed-status-ids="4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-14.html">#14</a></span>
+    <span class="ea-card-tracker">Feature</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-14.html">Image upload crashes with HEIC files (Atlas API)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Ana Kovač">
+        <span role="img" class="avatar-color-4 s16 avatar ea-avatar">AK</span>
+        <span class="ea-card-assignee-name">Ana Kovač</span>
+      </span>
+      <span class="ea-card-hours">4:00 h</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-18"
+     data-issue-id="18"
+     data-status-id="4"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-18.html">#18</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-18.html">Dashboard charts render blank on Safari</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Redmine Admin">
+        <span role="img" class="avatar-color-3 s16 avatar ea-avatar">RA</span>
+        <span class="ea-card-assignee-name">Redmine Admin</span>
+      </span>
+      <span class="ea-card-hours">8:00 h</span>
+      <span class="ea-card-done">80%</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+     id="ea-card-24"
+     data-issue-id="24"
+     data-status-id="4"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-24.html">#24</a></span>
+    <span class="ea-card-tracker">Support</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-24.html">Webhook retries with exponential backoff (Atlas API)</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Redmine Admin">
+        <span role="img" class="avatar-color-3 s16 avatar ea-avatar">RA</span>
+        <span class="ea-card-assignee-name">Redmine Admin</span>
+      </span>
+      <span class="ea-card-hours">16:00 h</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-1 ea-card-overdue ea-colored" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+     id="ea-card-27"
+     data-issue-id="27"
+     data-status-id="4"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-27.html">#27</a></span>
+    <span class="ea-card-tracker">Bug</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-27.html">Image upload crashes with HEIC files</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Redmine Admin">
+        <span role="img" class="avatar-color-3 s16 avatar ea-avatar">RA</span>
+        <span class="ea-card-assignee-name">Redmine Admin</span>
+      </span>
+      <span class="ea-card-hours">2:00 h</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-2 ea-card-overdue ea-colored" style="--ea-accent: #8dc63f; --ea-tint: #f7fbf2;"
+     id="ea-card-31"
+     data-issue-id="31"
+     data-status-id="4"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-31.html">#31</a></span>
+    <span class="ea-card-tracker">Feature</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-31.html">Document the deployment runbook</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Ana Kovač">
+        <span role="img" class="avatar-color-4 s16 avatar ea-avatar">AK</span>
+        <span class="ea-card-assignee-name">Ana Kovač</span>
+      </span>
+      <span class="ea-card-hours">8:00 h</span>
+  </div>
+
+  
+
+
+</div>
+
+        <div class="ea-card ea-card-tracker-1 ea-card-overdue ea-colored" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+     id="ea-card-32"
+     data-issue-id="32"
+     data-status-id="4"
+     data-movable="1"
+     data-allowed-status-ids="1,2,3,4">
+
+  <div class="ea-card-header">
+    <span class="ea-card-id"><a href="./issues-32.html">#32</a></span>
+    <span class="ea-card-tracker">Bug</span>
+  </div>
+  
+
+  <div class="ea-card-subject">
+    <a href="./issues-32.html">Translate onboarding screens to Serbian</a>
+  </div>
+
+  <div class="ea-card-footer">
+      <span class="ea-card-assignee" title="Mila Šarić">
+        <span role="img" class="avatar-color-0 s16 avatar ea-avatar">MŠ</span>
+        <span class="ea-card-assignee-name">Mila Šarić</span>
+      </span>
+      <span class="ea-card-hours">2:00 h</span>
+      <span class="ea-card-done">50%</span>
+  </div>
+
+  
+
+
+</div>
+
+    </div>
+  </td>
+
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+<script type="application/json" id="ea-board-data">{"mode":"board","dropParam":"status_id","updateUrlTemplate":"/expert_agile/board/issues/__ID__","tooltipUrlTemplate":"/expert_agile/board/issues/__ID__/tooltip","queryId":null,"projectId":1,"editable":true,"columns":[{"id":1,"name":"New","closed":false,"issue_count":8,"wip_min":null,"wip_max":null,"over_wip_limit":false},{"id":2,"name":"In Progress","closed":false,"issue_count":5,"wip_min":null,"wip_max":null,"over_wip_limit":false},{"id":3,"name":"Resolved","closed":false,"issue_count":6,"wip_min":null,"wip_max":null,"over_wip_limit":false},{"id":4,"name":"Feedback","closed":false,"issue_count":7,"wip_min":null,"wip_max":null,"over_wip_limit":false}],"swimlaneField":null,"swimlaneWritable":false,"labels":{"wipExceeded":"The WIP limit for this column is exceeded","moveFailed":"The move could not be saved","notPermitted":"You are not allowed to move cards on this board","sessionExpired":"Your session has expired. Reload the page and sign in again","saveNotShown":"The move was saved, but the board could not be updated. Reload the page","dropAllowed":"This card may be dropped here","dropBlocked":"The workflow does not allow this card here","transitionBlocked":"The workflow does not allow a %{tracker} to change from %{from} to %{to}","transitionsAllowed":"Open from %{from}: %{statuses}","transitionsNone":"No status change is open to you from %{from}","laneBlocked":null,"laneNotShown":"The move was saved. The card now belongs to a lane that is not on the board. Reload the page to see it"}}</script>
+
+
+
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>

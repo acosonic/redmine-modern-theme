@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Roadmap - Atlas Platform - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/modern-redmine-theme/application-fca510d3.css" media="all" />
+<link rel="stylesheet" href="./assets/responsive-194751d3.css" media="all" />
+
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 6","otherName":"Redmine 7","otherHref":"../7/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-aa3117da.js"></script>
+<script src="./assets/responsive-aa0cdb6f.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/modern-redmine-theme/theme-1cd31c90.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=atlas\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=atlas\u0026q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<script src="./assets/context_menu-1b55f0bf.js"></script><link rel="stylesheet" href="./assets/context_menu-a52e1524.css" media="screen" /><meta name="robots" content="noindex">
+</head>
+<body class="theme-Modern-redmine-theme project-atlas has-main-menu controller-versions action-index avatars-off" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-b00b40cf" method="get">
+            
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-1.html"><span role="img" class="avatar-color-1 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-1.html">admin</a>
+        </div>
+
+        <h3>Project</h3>
+        <span class="js-project-menu"></span>
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+
+<div id="top-menu">
+    <div id="account">
+        <ul><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>    </div>
+    <div id="loggedas">Logged in as <a class="user active" href="./users-1.html">admin</a></div>
+    <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul></div>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-8c393669" method="get">
+        <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
+        
+        <label for='q'>
+          <a accesskey="4" href="/projects/atlas/search?scope=subprojects">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Atlas Platform</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=roadmap" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><strong>All Projects</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1><span class="current-project">Atlas Platform</span></h1>
+
+    <div id="main-menu" class="tabs">
+        <ul><li>
+<a onclick="toggleNewObjectDropdown(); return false;" id="new-object" class="new-object" href="#"> + </a>
+<ul class="menu-children"><li><a accesskey="7" class="new-issue-sub" href="./projects-atlas-issues-new.html">New issue</a></li><li><a class="new-issue-category" href="/projects/atlas/issue_categories/new">New category</a></li><li><a class="new-version" href="/projects/atlas/versions/new">New version</a></li><li><a class="new-timelog" href="/projects/atlas/time_entries/new">Log time</a></li><li><a class="new-news" href="/projects/atlas/news/new">Add news</a></li><li><a class="new-document" href="/projects/atlas/documents/new">New document</a></li><li><a class="new-wiki-page" href="/projects/atlas/wiki/new">New wiki page</a></li><li><a class="new-file" href="/projects/atlas/files/new">New file</a></li></ul>
+</li><li><a class="overview" href="./projects-atlas.html">Overview</a></li><li><a class="activity" href="./projects-atlas-activity.html">Activity</a></li><li><a class="roadmap selected" href="./projects-atlas-roadmap.html">Roadmap</a></li><li><a class="issues" href="./index.html">Issues</a></li><li><a class="time-entries" href="./projects-atlas-time_entries.html">Spent time</a></li><li><a class="gantt" href="./projects-atlas-issues-gantt.html">Gantt</a></li><li><a class="calendar" href="./projects-atlas-issues-calendar.html">Calendar</a></li><li><a class="news" href="./projects-atlas-news.html">News</a></li><li><a class="documents" href="./projects-atlas-documents.html">Documents</a></li><li><a class="wiki" href="./projects-atlas-wiki.html">Wiki</a></li><li><a class="files" href="./projects-atlas-files.html">Files</a></li><li><a class="settings" href="./projects-atlas-settings.html">Settings</a></li></ul>
+        <div class="tabs-buttons" style="display:none;">
+            <button class="tab-left icon-only" onclick="moveTabLeft(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-left"></use></svg>
+            </button>
+            <button class="tab-right icon-only" onclick="moveTabRight(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-right"></use></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="main" class="collapsiblesidebar">
+  <script>
+//<![CDATA[
+$('#main.collapsiblesidebar').collapsibleSidebar();
+//]]>
+</script>
+    <div id="sidebar">
+          <div id="sidebar-switch-panel" style="visibility: hidden;">
+            <a id="sidebar-switch-button" class="" href="#">
+              <svg class="s20 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--chevrons-right"></use></svg></a>
+          </div>
+          <script>
+//<![CDATA[
+$('#sidebar-switch-panel').css('visibility', 'visible');
+//]]>
+</script>
+        <div id="sidebar-wrapper">
+            <form action="/projects/atlas/roadmap" accept-charset="UTF-8" name="form-9ca59e46" method="get">
+<input type="hidden" name="tracker_ids[]" autocomplete="off" />
+<h3>Roadmap</h3>
+<ul>
+  <li>
+    <label>
+      <input type="checkbox" name="tracker_ids[]" value="1" />
+      Bug
+    </label>
+  </li>
+  <li>
+    <label>
+      <input type="checkbox" name="tracker_ids[]" value="2" checked="checked" />
+      Feature
+    </label>
+  </li>
+  <li>
+    <label>
+      <input type="checkbox" name="tracker_ids[]" value="3" />
+      Support
+    </label>
+  </li>
+</ul>
+<p></p>
+<ul>
+  <li>
+    <label for="completed">
+      <input type="checkbox" name="completed" id="completed" value="1" /> Show completed versions
+    </label>
+  </li>
+  <li>
+    <input type="hidden" name="with_subprojects" value="0" autocomplete="off" />
+    <label>
+      <input type="checkbox" name="with_subprojects" id="with_subprojects" value="1" checked="checked" /> Subprojects
+    </label>
+  </li>
+</ul>
+<p><input type="submit" value="Apply" class="button-small" data-disable-with="Apply" /></p>
+</form>
+<h3>Versions</h3>
+<ul>
+  <li>
+    <a href="#1.1">1.1</a>
+  </li>
+  <li>
+    <a href="#atlas-api-1.1">Atlas API - 1.1</a>
+  </li>
+  <li>
+    <a href="#atlas-billing-1.1">Atlas Billing - 1.1</a>
+  </li>
+  <li>
+    <a href="#2.0">2.0</a>
+  </li>
+  <li>
+    <a href="#atlas-api-2.0">Atlas API - 2.0</a>
+  </li>
+  <li>
+    <a href="#atlas-billing-2.0">Atlas Billing - 2.0</a>
+  </li>
+</ul>
+<p>
+  <a href="#" onclick="$(&quot;#toggle-completed-versions&quot;).toggleClass(&quot;icon-collapsed icon-expanded&quot;); $(&quot;#completed-versions&quot;).toggle(); toggleExpendCollapseIcon(this);; return false;" id="toggle-completed-versions" class="icon icon-collapsed collapsible"><svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-right"></use></svg><span class="icon-label">Completed versions</span></a>
+  <ul id = "completed-versions" style = "display:none;">
+      <li><a title="11/02/2026" href="./versions-7.html">Atlas Billing - 1.0</a></li>
+      <li><a title="11/02/2026" href="./versions-4.html">Atlas API - 1.0</a></li>
+      <li><a title="11/02/2026" href="./versions-1.html">1.0</a></li>
+  </ul>
+</p>
+
+
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <div class="contextual">
+  <a class="icon icon-add" href="/projects/atlas/versions/new"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--add"></use></svg><span class="icon-label">New version</span></a>
+  <span class="drdn"><span class="drdn-trigger"><span class="icon-only icon-actions" title="Actions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></span></span><div class="drdn-content"><div class="drdn-items">
+  <a class="icon icon-settings" href="/projects/atlas/settings/versions"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--settings"></use></svg><span class="icon-label">Settings</span></a>
+</div></div></span></div>
+
+<h2>Roadmap</h2>
+
+  <div id="roadmap">
+  <article class="version-article version-incompleted version-open">
+      <div class="contextual">
+        <a title="Edit" class="icon-only icon-edit" href="/versions/2/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+      </div>
+    <header>
+      <h3 class="icon icon-package version inline-flex">
+        <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--package"></use></svg>
+        <a title="12/02/2026" name="1.1" href="./versions-2.html">1.1</a>
+      </h3>
+      <span class="badge badge-status-open">open</span>
+    </header>
+    <div class="version-overview">
+  <p><strong>1 day late</strong> (12/02/2026)</p>
+
+<p>Release 1.1</p>
+
+    <table class="progress progress-33"><tr><td style="width: 33%;" class="closed" title="closed: 33%"></td><td style="width: 27%;" class="done" title="% Done: 60%"></td><td style="width: 40%;" class="todo"></td></tr></table><p class="percent">60%</p>
+    <p class="progress-info">
+      <a href="/projects/atlas/issues?fixed_version_id=2&amp;set_filter=1&amp;status_id=%2A">4 issues</a>
+      &nbsp;
+      (<a href="/projects/atlas/issues?fixed_version_id=2&amp;set_filter=1&amp;status_id=c">1 closed</a>
+      &#8212;
+      <a href="/projects/atlas/issues?fixed_version_id=2&amp;set_filter=1&amp;status_id=o">3 open</a>)
+    </p>
+</div>
+
+    
+      <form data-cm-url="/issues/context_menu" action="/projects/atlas/roadmap" accept-charset="UTF-8" name="form-c00e9b3d" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />        <table class="list related-issues">
+        <caption>Related issues</caption>
+          <tr class="hascontextmenu issue tracker-2 status-6 priority-2 priority-default closed child parent behind-schedule">
+            <td class="checkbox"><input type="checkbox" name="ids[]" value="2" /></td>
+            <td class="assigned_to"><span role="img" class="avatar-color-6 s16 avatar" title="Assignee: Marko Petrović">MP</span></td>
+            <td class="subject"><a class="issue tracker-2 status-6 priority-2 priority-default closed child parent behind-schedule" href="./issues-2.html">Feature #2</a>: Dark mode: unreadable text in tooltips</td>
+            <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+          </tr>
+          <tr class="hascontextmenu issue tracker-2 status-2 priority-3 priority-high3 overdue behind-schedule">
+            <td class="checkbox"><input type="checkbox" name="ids[]" value="8" /></td>
+            <td class="assigned_to"><span role="img" class="avatar-color-3 s16 avatar" title="Assignee: Lucía Fernández">LF</span></td>
+            <td class="subject"><a class="issue tracker-2 status-2 priority-3 priority-high3 overdue behind-schedule" href="./issues-8.html">Feature #8</a>: Search results ignore diacritics (č, ć, š, ž, đ) (Atlas Platform)</td>
+            <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+          </tr>
+          <tr class="hascontextmenu issue tracker-2 status-1 priority-3 priority-high3">
+            <td class="checkbox"><input type="checkbox" name="ids[]" value="12" /></td>
+            <td class="assigned_to"><span role="img" class="avatar-color-1 s16 avatar" title="Assignee: Mila Šarić">MŠ</span></td>
+            <td class="subject"><a class="issue tracker-2 status-1 priority-3 priority-high3" href="./issues-12.html">Feature #12</a>: Rate limiting for the public API (Atlas Platform)</td>
+            <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+          </tr>
+        </table>
+</form>    
+  </article>
+  <article class="version-article version-incompleted version-open">
+      <div class="contextual">
+        <a title="Edit" class="icon-only icon-edit" href="/versions/5/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+      </div>
+    <header>
+      <h3 class="icon icon-package version inline-flex">
+        <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--package"></use></svg>
+        <a title="12/02/2026" name="atlas-api-1.1" href="./versions-5.html">Atlas API - 1.1</a>
+      </h3>
+      <span class="badge badge-status-open">open</span>
+    </header>
+    <div class="version-overview">
+  <p><strong>1 day late</strong> (12/02/2026)</p>
+
+<p>Release 1.1</p>
+
+    <table class="progress progress-16"><tr><td style="width: 16%;" class="closed" title="closed: 16%"></td><td style="width: 53%;" class="done" title="% Done: 69%"></td><td style="width: 31%;" class="todo"></td></tr></table><p class="percent">69%</p>
+    <p class="progress-info">
+      <a href="/projects/atlas-api/issues?fixed_version_id=5&amp;set_filter=1&amp;status_id=%2A">6 issues</a>
+      &nbsp;
+      (<a href="/projects/atlas-api/issues?fixed_version_id=5&amp;set_filter=1&amp;status_id=c">1 closed</a>
+      &#8212;
+      <a href="/projects/atlas-api/issues?fixed_version_id=5&amp;set_filter=1&amp;status_id=o">5 open</a>)
+    </p>
+</div>
+
+    
+      <form data-cm-url="/issues/context_menu" action="/projects/atlas/roadmap" accept-charset="UTF-8" name="form-8bd05c65" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />        <table class="list related-issues">
+        <caption>Related issues</caption>
+          <tr class="hascontextmenu issue tracker-2 status-2 priority-1 priority-lowest">
+            <td class="checkbox"><input type="checkbox" name="ids[]" value="18" /></td>
+            <td class="assigned_to"><span role="img" class="avatar-color-1 s16 avatar" title="Assignee: Mila Šarić">MŠ</span></td>
+            <td class="subject">Atlas API - <a class="issue tracker-2 status-2 priority-1 priority-lowest" href="./issues-18.html">Feature #18</a>: Accessibility audit of the checkout flow</td>
+            <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+          </tr>
+          <tr class="hascontextmenu issue tracker-2 status-1 priority-5 priority-highest created-by-me">
+            <td class="checkbox"><input type="checkbox" name="ids[]" value="22" /></td>
+            <td class="assigned_to"><span role="img" class="avatar-color-0 s16 avatar" title="Assignee: Stefan Đorđević">SĐ</span></td>
+            <td class="subject">Atlas API - <a class="issue tracker-2 status-1 priority-5 priority-highest created-by-me" href="./issues-22.html">Feature #22</a>: Login fails with SSO when the session cookie has expired</td>
+            <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+          </tr>
+        </table>
+</form>    
+  </article>
+  <article class="version-article version-incompleted version-open">
+      <div class="contextual">
+        <a title="Edit" class="icon-only icon-edit" href="/versions/8/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+      </div>
+    <header>
+      <h3 class="icon icon-package version inline-flex">
+        <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--package"></use></svg>
+        <a title="12/02/2026" name="atlas-billing-1.1" href="./versions-8.html">Atlas Billing - 1.1</a>
+      </h3>
+      <span class="badge badge-status-open">open</span>
+    </header>
+    <div class="version-overview">
+  <p><strong>1 day late</strong> (12/02/2026)</p>
+
+<p>Release 1.1</p>
+
+    <table class="progress progress-50"><tr><td style="width: 50%;" class="closed" title="closed: 50%"></td><td style="width: 15%;" class="done" title="% Done: 65%"></td><td style="width: 35%;" class="todo"></td></tr></table><p class="percent">65%</p>
+    <p class="progress-info">
+      <a href="/projects/atlas-billing/issues?fixed_version_id=8&amp;set_filter=1&amp;status_id=%2A">2 issues</a>
+      &nbsp;
+      (<a href="/projects/atlas-billing/issues?fixed_version_id=8&amp;set_filter=1&amp;status_id=c">1 closed</a>
+      &#8212;
+      <a href="/projects/atlas-billing/issues?fixed_version_id=8&amp;set_filter=1&amp;status_id=o">1 open</a>)
+    </p>
+</div>
+
+    
+      <form data-cm-url="/issues/context_menu" action="/projects/atlas/roadmap" accept-charset="UTF-8" name="form-c71f7ad8" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />        <table class="list related-issues">
+        <caption>Related issues</caption>
+          <tr class="hascontextmenu issue tracker-2 status-6 priority-2 priority-default closed private behind-schedule">
+            <td class="checkbox"><input type="checkbox" name="ids[]" value="35" /></td>
+            <td class="assigned_to"><span role="img" class="avatar-color-4 s16 avatar" title="Assignee: Wei Zhang">WZ</span></td>
+            <td class="subject">Atlas Billing - <a class="issue tracker-2 status-6 priority-2 priority-default closed private behind-schedule" href="./issues-35.html">Feature #35</a>: Image upload crashes with HEIC files (Atlas Billing)</td>
+            <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+          </tr>
+        </table>
+</form>    
+  </article>
+  <article class="version-article version-incompleted version-open">
+      <div class="contextual">
+        <a title="Edit" class="icon-only icon-edit" href="/versions/3/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+      </div>
+    <header>
+      <h3 class="icon icon-package version inline-flex">
+        <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--package"></use></svg>
+        <a title="01/01/2027" name="2.0" href="./versions-3.html">2.0</a>
+      </h3>
+      <span class="badge badge-status-open">open</span>
+    </header>
+    <div class="version-overview">
+  <p><strong>Due in 29 days</strong> (01/01/2027)</p>
+
+<p>Release 2.0</p>
+
+    <p class="progress-info">No issues for this version</p>
+</div>
+
+    
+    
+  </article>
+  <article class="version-article version-incompleted version-open">
+      <div class="contextual">
+        <a title="Edit" class="icon-only icon-edit" href="/versions/6/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+      </div>
+    <header>
+      <h3 class="icon icon-package version inline-flex">
+        <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--package"></use></svg>
+        <a title="01/01/2027" name="atlas-api-2.0" href="./versions-6.html">Atlas API - 2.0</a>
+      </h3>
+      <span class="badge badge-status-open">open</span>
+    </header>
+    <div class="version-overview">
+  <p><strong>Due in 29 days</strong> (01/01/2027)</p>
+
+<p>Release 2.0</p>
+
+    <table class="progress progress-77"><tr><td style="width: 77%;" class="closed" title="closed: 77%"></td><td style="width: 7%;" class="done" title="% Done: 84%"></td><td style="width: 16%;" class="todo"></td></tr></table><p class="percent">84%</p>
+    <p class="progress-info">
+      <a href="/projects/atlas-api/issues?fixed_version_id=6&amp;set_filter=1&amp;status_id=%2A">3 issues</a>
+      &nbsp;
+      (<a href="/projects/atlas-api/issues?fixed_version_id=6&amp;set_filter=1&amp;status_id=c">2 closed</a>
+      &#8212;
+      <a href="/projects/atlas-api/issues?fixed_version_id=6&amp;set_filter=1&amp;status_id=o">1 open</a>)
+    </p>
+</div>
+
+    
+      <form data-cm-url="/issues/context_menu" action="/projects/atlas/roadmap" accept-charset="UTF-8" name="form-ff2efd64" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />        <table class="list related-issues">
+        <caption>Related issues</caption>
+          <tr class="hascontextmenu issue tracker-2 status-5 priority-3 priority-high3 closed behind-schedule assigned-to-me">
+            <td class="checkbox"><input type="checkbox" name="ids[]" value="20" /></td>
+            <td class="assigned_to"><span role="img" class="avatar-color-1 s16 avatar" title="Assignee: Redmine Admin">RA</span></td>
+            <td class="subject">Atlas API - <a class="issue tracker-2 status-5 priority-3 priority-high3 closed behind-schedule assigned-to-me" href="./issues-20.html">Feature #20</a>: Dark mode: unreadable text in tooltips (Atlas API)</td>
+            <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+          </tr>
+        </table>
+</form>    
+  </article>
+  <article class="version-article version-incompleted version-open">
+      <div class="contextual">
+        <a title="Edit" class="icon-only icon-edit" href="/versions/9/edit"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--edit"></use></svg><span class="icon-label">Edit</span></a>
+      </div>
+    <header>
+      <h3 class="icon icon-package version inline-flex">
+        <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--package"></use></svg>
+        <a title="01/01/2027" name="atlas-billing-2.0" href="./versions-9.html">Atlas Billing - 2.0</a>
+      </h3>
+      <span class="badge badge-status-open">open</span>
+    </header>
+    <div class="version-overview">
+  <p><strong>Due in 29 days</strong> (01/01/2027)</p>
+
+<p>Release 2.0</p>
+
+    <table class="progress progress-0"><tr><td style="width: 46%;" class="done" title="% Done: 46%"></td><td style="width: 54%;" class="todo"></td></tr></table><p class="percent">46%</p>
+    <p class="progress-info">
+      <a href="/projects/atlas-billing/issues?fixed_version_id=9&amp;set_filter=1&amp;status_id=%2A">6 issues</a>
+      &nbsp;
+      (0 closed
+      &#8212;
+      <a href="/projects/atlas-billing/issues?fixed_version_id=9&amp;set_filter=1&amp;status_id=o">6 open</a>)
+    </p>
+</div>
+
+    
+      <form data-cm-url="/issues/context_menu" action="/projects/atlas/roadmap" accept-charset="UTF-8" name="form-e956104b" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />        <table class="list related-issues">
+        <caption>Related issues</caption>
+          <tr class="hascontextmenu issue tracker-2 status-1 priority-5 priority-highest child">
+            <td class="checkbox"><input type="checkbox" name="ids[]" value="28" /></td>
+            <td class="assigned_to"><span role="img" class="avatar-color-7 s16 avatar" title="Assignee: Jelena Ilić">JI</span></td>
+            <td class="subject">Atlas Billing - <a class="issue tracker-2 status-1 priority-5 priority-highest child" href="./issues-28.html">Feature #28</a>: Upgrade PostgreSQL to 17</td>
+            <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+          </tr>
+          <tr class="hascontextmenu issue tracker-2 status-4 priority-3 priority-high3 behind-schedule">
+            <td class="checkbox"><input type="checkbox" name="ids[]" value="31" /></td>
+            <td class="assigned_to"><span role="img" class="avatar-color-5 s16 avatar" title="Assignee: Ana Kovač">AK</span></td>
+            <td class="subject">Atlas Billing - <a class="issue tracker-2 status-4 priority-3 priority-high3 behind-schedule" href="./issues-31.html">Feature #31</a>: Document the deployment runbook</td>
+            <td class="buttons hide-when-print"><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td>
+          </tr>
+        </table>
+</form>    
+  </article>
+  </div>
+
+
+
+
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>

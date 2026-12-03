@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Activity - Atlas Platform - Redmine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Redmine" />
+<meta name="keywords" content="issue,bug,tracker" />
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="" />
+<link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
+<link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
+<link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/modern-redmine-theme/application-fca510d3.css" media="all" />
+<link rel="stylesheet" href="./assets/responsive-194751d3.css" media="all" />
+
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "@rails/request.js": "./assets/requestjs-64720317.js",
+    "application": "./assets/application-20c5ac24.js",
+    "@hotwired/stimulus": "./assets/stimulus.min-7ea3d58b.js",
+    "@hotwired/stimulus-loading": "./assets/stimulus-loading-25917588.js",
+    "turndown": "./assets/turndown-93630580.js",
+    "controllers/api_key_copy_controller": "./assets/controllers/api_key_copy_controller-75f835b3.js",
+    "controllers/application": "./assets/controllers/application-fab29967.js",
+    "controllers": "./assets/controllers/index-dfefe98d.js",
+    "controllers/list_autofill_controller": "./assets/controllers/list_autofill_controller-5f013171.js",
+    "controllers/quote_reply_controller": "./assets/controllers/quote_reply_controller-3e6a21f7.js",
+    "controllers/sticky_issue_header_controller": "./assets/controllers/sticky_issue_header_controller-18502bbe.js"
+  }
+}</script>
+<link rel="modulepreload" href="./assets/requestjs-64720317.js">
+<link rel="modulepreload" href="./assets/application-20c5ac24.js">
+<link rel="modulepreload" href="./assets/stimulus.min-7ea3d58b.js">
+<link rel="modulepreload" href="./assets/stimulus-loading-25917588.js">
+<link rel="modulepreload" href="./assets/turndown-93630580.js">
+<link rel="modulepreload" href="./assets/controllers/api_key_copy_controller-75f835b3.js">
+<link rel="modulepreload" href="./assets/controllers/application-fab29967.js">
+<link rel="modulepreload" href="./assets/controllers/index-dfefe98d.js">
+<link rel="modulepreload" href="./assets/controllers/list_autofill_controller-5f013171.js">
+<link rel="modulepreload" href="./assets/controllers/quote_reply_controller-3e6a21f7.js">
+<link rel="modulepreload" href="./assets/controllers/sticky_issue_header_controller-18502bbe.js">
+<script type="module">import "application"</script>
+<script src="./assets/jquery-3.7.1-ui-1.13.3-3ca148b8.js"></script>
+<script>window.rmPreview={"label":"Redmine 6","otherName":"Redmine 7","otherHref":"../7/"}</script>
+<script src="./preview.js"></script>
+
+<script src="./assets/rails-ujs-3de06f48.js"></script>
+<script src="./assets/tribute-5.1.3.min-6c16c47a.js"></script><script src="./assets/application-legacy-aa3117da.js"></script>
+<script src="./assets/responsive-aa0cdb6f.js"></script>
+<script>
+//<![CDATA[
+$(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+//]]>
+</script>
+<script src="./assets/themes/modern-redmine-theme/theme-1cd31c90.js"></script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
+//]]>
+</script>
+<script>
+//<![CDATA[
+rm = window.rm || {};rm.AutoComplete = rm.AutoComplete || {};rm.AutoComplete.dataSources = JSON.parse('{"issues":"/issues/auto_complete?project_id=atlas\u0026q=","wiki_pages":"/wiki_pages/auto_complete?project_id=atlas\u0026q="}');
+//]]>
+</script>
+
+<!-- page specific tags -->
+<link rel="alternate" type="application/atom+xml" title="ATOM" href="http://127.0.0.1:3001/projects/atlas/activity.atom?key=b21f0f96ddfafae5025f5f5f3cdbf5d2ac92bb06" />
+<script>
+//<![CDATA[
+var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', buttonImageOnly: true, buttonImage: './assets/calendar-503585d1.png', showButtonPanel: true, showWeek: true, showOtherMonths: true, selectOtherMonths: true, changeMonth: true, changeYear: true, beforeShow: beforeShowDatePicker};
+//]]>
+</script><meta name="robots" content="noindex">
+</head>
+<body class="theme-Modern-redmine-theme project-atlas has-main-menu controller-activities action-index avatars-off" data-text-formatting="common_mark">
+
+<div id="wrapper">
+
+<div class="flyout-menu js-flyout-menu">
+
+        <div class="flyout-menu__search">
+            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-3dff16f1" method="get">
+            
+            <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
+            <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
+</form>        </div>
+
+        <div class="flyout-menu__avatar">
+          <a href="./users-1.html"><span role="img" class="avatar-color-1 s40 avatar">RA</span></a>
+          <a class="user active" href="./users-1.html">admin</a>
+        </div>
+
+        <h3>Project</h3>
+        <span class="js-project-menu"></span>
+
+    <h3>General</h3>
+    <span class="js-general-menu"></span>
+
+    <span class="js-sidebar flyout-menu__sidebar"></span>
+
+    <h3>Profile</h3>
+    <span class="js-profile-menu"></span>
+
+</div>
+
+
+<div id="top-menu">
+    <div id="account">
+        <ul><li><a class="my-account" href="./my-account.html">My account</a></li><li><a class="logout" rel="nofollow" data-method="post" href="/logout">Sign out</a></li></ul>    </div>
+    <div id="loggedas">Logged in as <a class="user active" href="./users-1.html">admin</a></div>
+    <ul><li><a class="home" href="./home.html">Home</a></li><li><a class="my-page" href="./my-page.html">My page</a></li><li><a class="projects" href="./projects.html">Projects</a></li><li><a class="administration" href="./admin.html">Administration</a></li><li><a target="_blank" rel="noopener" class="help" href="https://www.redmine.org/guide">Help</a></li></ul></div>
+
+<div id="header">
+
+    <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+    <div id="quick-search">
+        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-f773c527" method="get">
+        <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
+        
+        <label for='q'>
+          <a accesskey="4" href="/projects/atlas/search?scope=subprojects">Search</a>:
+        </label>
+        <input type="text" name="q" id="q" size="20" class="small" accesskey="f" data-auto-complete="true" />
+</form>        <div id="project-jump" class="drdn"><span class="drdn-trigger">Atlas Platform</span><div class="drdn-content"><div class="quick-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><input type="text" name="q" id="projects-quick-search" value="" class="autocomplete" data-automcomplete-url="/projects/autocomplete.js?jump=activity" autocomplete="off" /></div><div class="drdn-items projects selection"><strong>Recently used</strong><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:0px;">Data Warehouse</span></a><strong>All Projects</strong><a title="Atlas Platform" class="selected" href="./projects-atlas.html"><span style="padding-inline-start:0px;">Atlas Platform</span></a><a title="Atlas API" href="./projects-atlas-api.html"><span style="padding-inline-start:16px;">Atlas API</span></a><a title="Atlas Billing" href="./projects-atlas-billing.html"><span style="padding-inline-start:16px;">Atlas Billing</span></a><a title="Customer Support" href="./projects-support.html"><span style="padding-inline-start:0px;">Customer Support</span></a><a title="Internal Tools" href="./projects-tools.html"><span style="padding-inline-start:0px;">Internal Tools</span></a><a title="Data Warehouse" href="./projects-dwh.html"><span style="padding-inline-start:16px;">Data Warehouse</span></a><a title="Mobile Apps" href="./projects-mobile.html"><span style="padding-inline-start:0px;">Mobile Apps</span></a><a title="Website Redesign" href="./projects-website.html"><span style="padding-inline-start:0px;">Website Redesign</span></a></div><div class="drdn-items all-projects selection"><a href="./projects.html">All Projects</a></div></div></div>
+    </div>
+
+    <h1><span class="current-project">Atlas Platform</span></h1>
+
+    <div id="main-menu" class="tabs">
+        <ul><li>
+<a onclick="toggleNewObjectDropdown(); return false;" id="new-object" class="new-object" href="#"> + </a>
+<ul class="menu-children"><li><a accesskey="7" class="new-issue-sub" href="./projects-atlas-issues-new.html">New issue</a></li><li><a class="new-issue-category" href="/projects/atlas/issue_categories/new">New category</a></li><li><a class="new-version" href="/projects/atlas/versions/new">New version</a></li><li><a class="new-timelog" href="/projects/atlas/time_entries/new">Log time</a></li><li><a class="new-news" href="/projects/atlas/news/new">Add news</a></li><li><a class="new-document" href="/projects/atlas/documents/new">New document</a></li><li><a class="new-wiki-page" href="/projects/atlas/wiki/new">New wiki page</a></li><li><a class="new-file" href="/projects/atlas/files/new">New file</a></li></ul>
+</li><li><a class="overview" href="./projects-atlas.html">Overview</a></li><li><a class="activity selected" href="./projects-atlas-activity.html">Activity</a></li><li><a class="roadmap" href="./projects-atlas-roadmap.html">Roadmap</a></li><li><a class="issues" href="./index.html">Issues</a></li><li><a class="time-entries" href="./projects-atlas-time_entries.html">Spent time</a></li><li><a class="gantt" href="./projects-atlas-issues-gantt.html">Gantt</a></li><li><a class="calendar" href="./projects-atlas-issues-calendar.html">Calendar</a></li><li><a class="news" href="./projects-atlas-news.html">News</a></li><li><a class="documents" href="./projects-atlas-documents.html">Documents</a></li><li><a class="wiki" href="./projects-atlas-wiki.html">Wiki</a></li><li><a class="files" href="./projects-atlas-files.html">Files</a></li><li><a class="settings" href="./projects-atlas-settings.html">Settings</a></li></ul>
+        <div class="tabs-buttons" style="display:none;">
+            <button class="tab-left icon-only" onclick="moveTabLeft(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-left"></use></svg>
+            </button>
+            <button class="tab-right icon-only" onclick="moveTabRight(this); return false;">
+              <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--angle-right"></use></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="main" class="collapsiblesidebar">
+  <script>
+//<![CDATA[
+$('#main.collapsiblesidebar').collapsibleSidebar();
+//]]>
+</script>
+    <div id="sidebar">
+          <div id="sidebar-switch-panel" style="visibility: hidden;">
+            <a id="sidebar-switch-button" class="" href="#">
+              <svg class="s20 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--chevrons-right"></use></svg></a>
+          </div>
+          <script>
+//<![CDATA[
+$('#sidebar-switch-panel').css('visibility', 'visible');
+//]]>
+</script>
+        <div id="sidebar-wrapper">
+          <form id="activity_scope_form" action="/projects/atlas/activity" accept-charset="UTF-8" name="activity_scope_form-60a0ca35" method="get">
+<h3>Activity</h3>
+<p>
+  10 days up to <input type="date" name="from" id="from" value="2026-12-03" max="9999-12-31" size="10" />
+  <script>
+//<![CDATA[
+$(function() { $('#from').addClass('date').datepickerFallback(datepickerOptions); });
+//]]>
+</script>
+</p>
+<p>
+  User
+  <select name="user_id" id="user_id"><option value="" label=" "></option><option value="1">&lt;&lt; me &gt;&gt;</option>
+<option value="5">Ana Kovač</option>
+<option value="7">Jelena Ilić</option>
+<option value="11">Lucía Fernández</option>
+<option value="6">Marko Petrović</option>
+<option value="9">Mila Šarić</option>
+<option value="10">Omar Haddad</option>
+<option value="1">Redmine Admin</option>
+<option value="8">Stefan Đorđević</option>
+<option value="12">Wei Zhang</option></select>
+</p>
+<ul>
+  <li>
+    <input type="checkbox" name="show_issues" id="show_issues" value="1" checked="checked" />
+    <label for="show_issues">
+      <a href="/projects/atlas/activity?show_issues=1">Issues</a>
+    </label>
+  </li>
+  <li>
+    <input type="checkbox" name="show_changesets" id="show_changesets" value="1" checked="checked" />
+    <label for="show_changesets">
+      <a href="/projects/atlas/activity?show_changesets=1">Changesets</a>
+    </label>
+  </li>
+  <li>
+    <input type="checkbox" name="show_news" id="show_news" value="1" checked="checked" />
+    <label for="show_news">
+      <a href="/projects/atlas/activity?show_news=1">News</a>
+    </label>
+  </li>
+  <li>
+    <input type="checkbox" name="show_documents" id="show_documents" value="1" checked="checked" />
+    <label for="show_documents">
+      <a href="/projects/atlas/activity?show_documents=1">Documents</a>
+    </label>
+  </li>
+  <li>
+    <input type="checkbox" name="show_files" id="show_files" value="1" checked="checked" />
+    <label for="show_files">
+      <a href="/projects/atlas/activity?show_files=1">Files</a>
+    </label>
+  </li>
+  <li>
+    <input type="checkbox" name="show_wiki_edits" id="show_wiki_edits" value="1" />
+    <label for="show_wiki_edits">
+      <a href="/projects/atlas/activity?show_wiki_edits=1">Wiki edits</a>
+    </label>
+  </li>
+  <li>
+    <input type="checkbox" name="show_messages" id="show_messages" value="1" />
+    <label for="show_messages">
+      <a href="/projects/atlas/activity?show_messages=1">Messages</a>
+    </label>
+  </li>
+  <li>
+    <input type="checkbox" name="show_time_entries" id="show_time_entries" value="1" />
+    <label for="show_time_entries">
+      <a href="/projects/atlas/activity?show_time_entries=1">Spent time</a>
+    </label>
+  </li>
+</ul>
+    <input type="hidden" name="with_subprojects" value="0" autocomplete="off" />
+    <p><label><input type="checkbox" name="with_subprojects" id="with_subprojects" value="1" checked="checked" /> Subprojects</label></p>
+<p><input type="submit" name="submit" value="Apply" class="button-small" data-disable-with="Apply" /></p>
+</form>
+          
+        </div>
+    </div>
+
+    <div id="content">
+        
+        <h2>Activity</h2>
+
+<p class="subtitle">From 11/24/2026 to 12/03/2026</p>
+
+<div id="activity">
+<h3>12/02/2026</h3>
+<dl>
+  <dt class="news icon icon-news  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./news-9.html">Atlas Billing: sprint 3 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="news icon icon-news  me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./news-8.html">Atlas Billing: sprint 2 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="news icon icon-news  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./news-7.html">Atlas Billing: sprint 1 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-36.html#change-55">Support #36: Nightly ETL job times out on large tenants</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-36.html#change-54">Support #36 (Resolved): Nightly ETL job times out on large tenants</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue icon icon-issue grouped me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-36.html">Support #36 (Resolved): Nightly ETL job times out on large tenants</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-35.html#change-53">Feature #35: Image upload crashes with HEIC files (Atlas Billing)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-35.html#change-52">Feature #35 (Rejected): Image upload crashes with HEIC files (Atlas Billing)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-35.html">Feature #35 (Rejected): Image upload crashes with HEIC files (Atlas Billing)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-34.html#change-51">Support #34: Refactor payment provider adapters</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-34.html#change-50">Support #34 (Resolved): Refactor payment provider adapters</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue icon icon-issue grouped me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-34.html">Support #34 (Resolved): Refactor payment provider adapters</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">JI</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-33.html#change-49">Bug #33 (Rejected): Rate limiting for the public API (Atlas Billing)</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-7.html">Jelena Ilić</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-33.html">Bug #33 (Rejected): Rate limiting for the public API (Atlas Billing)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-32.html#change-48">Bug #32: Translate onboarding screens to Serbian</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-32.html#change-47">Bug #32 (Feedback): Translate onboarding screens to Serbian</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-32.html">Bug #32 (Feedback): Translate onboarding screens to Serbian</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">JI</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-31.html#change-46">Feature #31 (Feedback): Document the deployment runbook</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-7.html">Jelena Ilić</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-31.html">Feature #31 (Feedback): Document the deployment runbook</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-30.html#change-45">Support #30: Login fails with SSO when the session cookie has expired (Atlas Billing)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-30.html#change-44">Support #30 (Resolved): Login fails with SSO when the session cookie has expired (Atlas Billing)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-30.html">Support #30 (Resolved): Login fails with SSO when the session cookie has expired (Atlas Billing)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-29.html#change-43">Bug #29 (In Progress): Email Program Remediation Plan: Template Rebuild, Sending Infrastructure, List Warm-Up &amp; Launch Gate (Atlas Billing)</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-29.html">Bug #29 (In Progress): Email Program Remediation Plan: Template Rebuild, Sending Infrastructure, List Warm-Up &amp; Launch Gate (Atlas Billing)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-28.html#change-42">Feature #28: Upgrade PostgreSQL to 17</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-28.html">Feature #28 (New): Upgrade PostgreSQL to 17</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-27.html#change-41">Bug #27 (Feedback): Image upload crashes with HEIC files</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-27.html">Bug #27 (Feedback): Image upload crashes with HEIC files</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-26.html#change-40">Support #26: Add 2FA recovery codes (Atlas Billing)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-26.html#change-39">Support #26 (In Progress): Add 2FA recovery codes (Atlas Billing)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-26.html">Support #26 (In Progress): Add 2FA recovery codes (Atlas Billing)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">JI</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-25.html#change-38">Support #25: Nightly ETL job times out on large tenants</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-7.html">Jelena Ilić</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-7 s24 avatar">JI</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-25.html#change-37">Support #25 (Resolved): Nightly ETL job times out on large tenants</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-7.html">Jelena Ilić</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas Billing</span>
+  <a href="./issues-25.html">Support #25 (Resolved): Nightly ETL job times out on large tenants</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="news icon icon-news  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./news-6.html">Atlas API: sprint 3 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="news icon icon-news  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">MŠ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./news-5.html">Atlas API: sprint 2 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-9.html">Mila Šarić</a></span></dd>
+  <dt class="news icon icon-news  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./news-4.html">Atlas API: sprint 1 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-24.html#change-32">Support #24 (Feedback): Webhook retries with exponential backoff (Atlas API)</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-24.html">Support #24 (Feedback): Webhook retries with exponential backoff (Atlas API)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">MŠ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-23.html#change-31">Bug #23: Dark mode: unreadable text in tooltips</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-9.html">Mila Šarić</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-23.html#change-30">Bug #23 (Resolved): Dark mode: unreadable text in tooltips</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-23.html">Bug #23 (Resolved): Dark mode: unreadable text in tooltips</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-22.html#change-29">Feature #22: Login fails with SSO when the session cookie has expired</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue icon icon-issue grouped me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-22.html">Feature #22 (New): Login fails with SSO when the session cookie has expired</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-21.html#change-28">Support #21 (In Progress): Push notifications arrive twice on Android (Atlas API)</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-21.html">Support #21 (In Progress): Push notifications arrive twice on Android (Atlas API)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-20.html#change-27">Feature #20: Dark mode: unreadable text in tooltips (Atlas API)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-20.html#change-26">Feature #20 (Closed): Dark mode: unreadable text in tooltips (Atlas API)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-20.html">Feature #20 (Closed): Dark mode: unreadable text in tooltips (Atlas API)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue icon icon-issue  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-19.html">Bug #19 (New): Accessibility audit of the checkout flow</a>
+  </dt>
+  <dd class=""><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-18.html#change-25">Feature #18 (In Progress): Accessibility audit of the checkout flow</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-18.html">Feature #18 (In Progress): Accessibility audit of the checkout flow</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue icon icon-issue  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-17.html">Support #17 (New): Password reset e-mail lands in spam</a>
+  </dt>
+  <dd class=""><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-16.html#change-24">Support #16 (Closed): Add 2FA recovery codes (Atlas API)</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-16.html">Support #16 (Closed): Add 2FA recovery codes (Atlas API)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-5 s24 avatar">AK</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-15.html#change-23">Support #15 (Closed): Login fails with SSO when the session cookie has expired</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-5.html">Ana Kovač</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-15.html">Support #15 (Closed): Login fails with SSO when the session cookie has expired</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-14.html#change-22">Feature #14: Search results ignore diacritics (č, ć, š, ž, đ)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-14.html#change-21">Feature #14 (Resolved): Search results ignore diacritics (č, ć, š, ž, đ)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-14.html">Feature #14 (Resolved): Search results ignore diacritics (č, ć, š, ž, đ)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-13.html#change-20">Support #13 (Resolved): Rate limiting for the public API</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-0 s24 avatar">SĐ</span>
+  <span class="time">03:02 PM</span>
+  <span class="project">Atlas API</span>
+  <a href="./issues-13.html">Support #13 (Resolved): Rate limiting for the public API</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-8.html">Stefan Đorđević</a></span></dd>
+  <dt class="news icon icon-news  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./news-3.html">Atlas Platform: sprint 3 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="news icon icon-news  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./news-2.html">Atlas Platform: sprint 2 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="news icon icon-news  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--news"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./news-1.html">Atlas Platform: sprint 1 review</a>
+  </dt>
+  <dd class=""><span class="description">## Shipped<br>- New invoice export<br>- Faster search<br>## Next<br>See the roadmap.</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue icon icon-issue  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-12.html">Feature #12 (New): Rate limiting for the public API (Atlas Platform)</a>
+  </dt>
+  <dd class=""><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-11.html#change-15">Support #11 (Closed): Image upload crashes with HEIC files (Atlas Platform)</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-2 s24 avatar">OH</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-11.html">Support #11 (Closed): Image upload crashes with HEIC files (Atlas Platform)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-10.html">Omar Haddad</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-10.html#change-14">Support #10 (Feedback): Document the deployment runbook</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-10.html">Support #10 (Feedback): Document the deployment runbook</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-9.html#change-13">Bug #9: Search results ignore diacritics (č, ć, š, ž, đ)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-6 s24 avatar">MP</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-9.html#change-12">Bug #9 (In Progress): Search results ignore diacritics (č, ć, š, ž, đ)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-6.html">Marko Petrović</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-9.html">Bug #9 (In Progress): Search results ignore diacritics (č, ć, š, ž, đ)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-2 s24 avatar">OH</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-8.html#change-11">Feature #8 (In Progress): Search results ignore diacritics (č, ć, š, ž, đ) (Atlas Platform)</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-10.html">Omar Haddad</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-8.html">Feature #8 (In Progress): Search results ignore diacritics (č, ć, š, ž, đ) (Atlas Platform)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue icon icon-issue  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-2 s24 avatar">OH</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-7.html">Bug #7 (New): Email Program Remediation Plan: Template Rebuild, Sending Infrastructure, List Warm-Up &amp; Launch Gate</a>
+  </dt>
+  <dd class=""><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-10.html">Omar Haddad</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-6.html#change-10">Support #6: Translate onboarding screens to Serbian</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">MŠ</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-6.html#change-9">Support #6 (In Progress): Translate onboarding screens to Serbian</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-9.html">Mila Šarić</a></span></dd>
+  <dt class="issue icon icon-issue grouped me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-6.html">Support #6 (In Progress): Translate onboarding screens to Serbian</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-5.html#change-8">Feature #5: Search results ignore diacritics (č, ć, š, ž, đ)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-5.html#change-7">Feature #5 (Closed): Search results ignore diacritics (č, ć, š, ž, đ)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-5.html">Feature #5 (Closed): Search results ignore diacritics (č, ć, š, ž, đ)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-4.html#change-6">Support #4: Dashboard charts render blank on Safari</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-edit icon icon-issue-edit grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-edit"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-4.html#change-5">Support #4 (In Progress): Dashboard charts render blank on Safari</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-4.html">Support #4 (In Progress): Dashboard charts render blank on Safari</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  me">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-1 s24 avatar">RA</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-3.html#change-4">Feature #3: Image upload crashes with HEIC files (Atlas Platform)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-1.html">Redmine Admin</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-4 s24 avatar">WZ</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-3.html#change-3">Feature #3 (Rejected): Image upload crashes with HEIC files (Atlas Platform)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-12.html">Wei Zhang</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-3 s24 avatar">LF</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-3.html">Feature #3 (Rejected): Image upload crashes with HEIC files (Atlas Platform)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-11.html">Lucía Fernández</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-2 s24 avatar">OH</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-2.html#change-2">Feature #2 (Rejected): Dark mode: unreadable text in tooltips</a>
+  </dt>
+  <dd class=""><span class="description">Looked into this. The root cause is in the *adapter* layer — see `lib/adapters/base.rb`.</span>
+  <span class="author"><a class="user active" href="./users-10.html">Omar Haddad</a></span></dd>
+  <dt class="issue-closed icon icon-issue-closed grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-closed"></use></svg>
+  <span role="img" class="avatar-color-2 s24 avatar">OH</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-2.html">Feature #2 (Rejected): Dark mode: unreadable text in tooltips</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-10.html">Omar Haddad</a></span></dd>
+  <dt class="issue-note icon icon-issue-note  ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue-note"></use></svg>
+  <span role="img" class="avatar-color-2 s24 avatar">OH</span>
+  <span class="time">03:02 PM</span>
+  
+  <a href="./issues-1.html#change-1">Bug #1: Document the deployment runbook (Atlas Platform)</a>
+  </dt>
+  <dd class=""><span class="description">I can reproduce it on staging.<br>- Chrome 147: fails<br>- Firefox: ok</span>
+  <span class="author"><a class="user active" href="./users-10.html">Omar Haddad</a></span></dd>
+  <dt class="issue icon icon-issue grouped ">
+  <svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--issue"></use></svg>
+  <span role="img" class="avatar-color-2 s24 avatar">OH</span>
+  <span class="time">03:01 PM</span>
+  
+  <a href="./issues-1.html">Bug #1 (New): Document the deployment runbook (Atlas Platform)</a>
+  </dt>
+  <dd class="grouped"><span class="description">Steps to reproduce:<br>1. Open the page<br>2. Click **Save**<br>3. See the error<br>```ruby<br>def retry_later(job, attempts: 3)<br>  job.perform_in(2**attempts) # seconds<br>end<br>```<br>&gt; Expected: it works.<br>| Browser | Result |<br>|---|---|<br>| ...</span>
+  <span class="author"><a class="user active" href="./users-10.html">Omar Haddad</a></span></dd>
+</dl>
+</div>
+
+
+
+<span class="pagination">
+  <ul class="pages">
+    <li class="previous page">
+<a title="From 11/14/2026 to 11/23/2026" accesskey="p" href="/projects/atlas/activity?from=2026-11-23">« Previous</a>
+    </li>
+  </ul>
+</span>
+&nbsp;
+<p class="other-formats hide-when-print">Also available in:  <span><a class="atom" rel="nofollow" href="/projects/atlas/activity.atom?key=b21f0f96ddfafae5025f5f5f3cdbf5d2ac92bb06">Atom</a></span>
+</p>
+
+
+
+        
+        <div style="clear:both;"></div>
+    </div>
+</div>
+<div id="footer">
+    Powered by <a target="_blank" rel="noopener" href="https://www.redmine.org/">Redmine</a> &copy; 2006-2026 Jean-Philippe Lang
+</div>
+
+<div id="ajax-indicator" style="display:none;">
+  <span class="icon">
+    <svg class="s18 icon-svg svg-loader" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--loader"></use></svg><span class="icon-label">Loading...</span>
+  </span>
+</div>
+<div id="ajax-modal" style="display:none;"></div>
+<div id="icon-copy-source" style="display: none;"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--"></use></svg></div>
+
+</div>
+
+</body>
+</html>
