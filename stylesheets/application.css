@@ -4555,3 +4555,39 @@ dialog.rm-lightbox::backdrop { background: rgb(0 0 0 / .55); }  /* same black as
 .rm-lightbox-stage img { display: block; max-width: 100%; max-height: calc(100dvh - 110px); object-fit: contain; border-radius: var(--r-sm); }
 @media (max-width: 599px) { .rm-lightbox-bar a.rm-lightbox-page { display: none !important; } }
 
+/* Phone (≤899px): the issue list as two-line rows instead of a table that scrolls
+   sideways — subject first, the other query columns beneath it. Issue list page only;
+   on desktop the "subjects stay on one line" decision in HANDOFF.md is unchanged.
+   Column labels come from the header via data-rm-label (theme.js initIssueRowLabels).
+   The header row stays, as a strip of sort links. Every selector uses ">": a
+   description column can hold tables of its own. */
+@media (max-width: 899px) {
+  .controller-issues.action-index table.list.issues { display:block !important; width:100% !important; border:0 !important; }
+  .controller-issues.action-index table.list.issues > thead,
+  .controller-issues.action-index table.list.issues > tbody { display:block !important; }
+  .controller-issues.action-index table.list.issues > thead > tr { display:flex !important; align-items:center !important; gap:2px !important; overflow-x:auto !important; border-bottom:1px solid var(--c-border) !important; }
+  .controller-issues.action-index table.list.issues > thead > tr > th { flex:none !important; width:auto !important; min-width:0 !important; padding:8px !important; border:0 !important; white-space:nowrap !important; position:static !important; }
+  .controller-issues.action-index table.list.issues > thead > tr > th.checkbox { width:36px !important; padding-left:0 !important; padding-right:0 !important; text-align:center !important; }
+  .controller-issues.action-index table.list.issues > thead > tr > th.buttons { display:none !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue { position:relative !important; display:flex !important; flex-wrap:wrap !important; align-items:baseline !important; gap:2px 12px !important; padding:10px 44px 10px 40px !important; border-bottom:1px solid var(--c-border) !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td { order:5 !important; flex:none !important; width:auto !important; min-width:0 !important; max-width:100% !important; height:auto !important; padding:0 !important; border:0 !important; background:none !important; color:var(--c-text-muted) !important; font-size:var(--text-xs) !important; line-height:1.5 !important; text-align:left !important; white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td:empty { display:none !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.subject { order:1 !important; flex:1 0 100% !important; max-width:none !important; color:var(--c-text) !important; font-size:var(--text-sm) !important; font-weight:500 !important; line-height:1.35 !important; white-space:normal !important; overflow-wrap:anywhere !important; overflow:visible !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.id,
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.project { order:2 !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.tracker,
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.priority { order:3 !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.status { order:4 !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.priority,
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.status { color:var(--c-text) !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.checkbox,
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.buttons { overflow:visible !important; position:absolute !important; top:4px !important; display:flex !important; align-items:center !important; justify-content:center !important; height:40px !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.checkbox { left:0 !important; width:40px !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.buttons { right:0 !important; left:auto !important; width:44px !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.buttons a { display:flex !important; align-items:center !important; justify-content:center !important; width:40px !important; height:40px !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr:not(.issue) { display:block !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr:not(.issue) > td { display:block !important; white-space:normal !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.done_ratio table.progress { width:80px !important; margin:0 !important; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td[data-rm-label]:not(.id, .tracker, .status, .priority, .subject, .project, .done_ratio, .checkbox, .buttons)::before { content: attr(data-rm-label) ": "; }
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td.id a::before { content: "#"; }
+}

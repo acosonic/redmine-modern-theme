@@ -74,6 +74,7 @@ rm -rf /path/to/redmine/themes/modern-redmine-theme
 - Density: **Comfortable** (default) or **Compact** on **My account** — Compact tightens rows in lists and the issue history on desktop; text size stays the same
 - Collapsed issue filters say what is filtered — `Status: open · Assignee: << me >>` — and the line reopens them; open or collapsed is remembered
 - **Side by side** in every text editor: the text next to Redmine's own rendered preview, refreshed after a pause in typing; stacked on a phone
+- On a phone the issue list is two-line rows (subject first, then number, tracker, priority, status and the query's other columns) with no sideways scrolling
 - Attachment thumbnails open enlarged in place — Escape or the close button to leave, arrow keys for the next image
 - **Zero layout changes required** — drop in and select in Admin settings
 
