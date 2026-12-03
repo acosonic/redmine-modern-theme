@@ -261,7 +261,7 @@
 
   /* Not a colour: where theme.js fetches every Gogh palette from for the search on
      My account. Propshaft rewrites this url() to the digested asset path. */
-  --rm-gogh-palettes: url("./gogh/palettes-39944819.json");
+  --rm-gogh-palettes: url("./assets/themes/modern-redmine-theme/gogh/palettes-39944819.json");
 }
 
 /* Modern browsers (color-mix supported): derive hover/light/ring from

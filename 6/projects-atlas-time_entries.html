@@ -80,7 +80,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
 <div class="flyout-menu js-flyout-menu">
 
         <div class="flyout-menu__search">
-            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-b8019bc6" method="get">
+            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-f41f31e5" method="get">
             
             <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-a9735328.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
             <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
@@ -116,7 +116,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
     <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
 
     <div id="quick-search">
-        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-806b40ea" method="get">
+        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-5a3b4042" method="get">
         <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
         
         <label for='q'>
@@ -183,7 +183,7 @@ $('#sidebar-switch-panel').css('visibility', 'visible');
 <h2>Spent time</h2>
 
 
-<form id="query_form" action="/projects/atlas/time_entries" accept-charset="UTF-8" name="query_form-acc63046" method="get">
+<form id="query_form" action="/projects/atlas/time_entries" accept-charset="UTF-8" name="query_form-c6a8bc12" method="get">
 <input type="hidden" name="set_filter" id="set_filter" value="1" autocomplete="off" />
 <input type="hidden" name="type" id="query_type" value="TimeEntryQuery" disabled="disabled" autocomplete="off" />
 <input type="hidden" name="sort" value="spent_on:desc" autocomplete="off" />
@@ -347,7 +347,7 @@ $(function ($) {
 
 </form>
 <p class="query-totals"><span class="total-for-hours"><span>Hours:</span> <span class="value">62:00</span></span></p>
-<form data-cm-url="/time_entries/context_menu" action="/projects/atlas/time_entries" accept-charset="UTF-8" name="form-9d0c7cfc" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/projects/atlas/time_entries" autocomplete="off" />
+<form data-cm-url="/time_entries/context_menu" action="/projects/atlas/time_entries" accept-charset="UTF-8" name="form-87af8feb" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/projects/atlas/time_entries" autocomplete="off" />
 <div class="autoscroll">
 <table class="list odd-even time-entries">
 <thead>
@@ -753,7 +753,7 @@ $(function ($) {
 </p>
 <div id="csv-export-options" style="display:none;">
   <h3 class="title">CSV export options</h3>
-  <form id="csv-export-form" action="/projects/atlas/time_entries.csv" accept-charset="UTF-8" name="csv-export-form-336eed5a" method="get">
+  <form id="csv-export-form" action="/projects/atlas/time_entries.csv" accept-charset="UTF-8" name="csv-export-form-a15b65c7" method="get">
   <input type="hidden" name="set_filter" value="1" autocomplete="off" /><input type="hidden" name="f[]" value="spent_on" autocomplete="off" /><input type="hidden" name="op[spent_on]" value="*" autocomplete="off" /><input type="hidden" name="c[]" value="spent_on" autocomplete="off" /><input type="hidden" name="c[]" value="user" autocomplete="off" /><input type="hidden" name="c[]" value="activity" autocomplete="off" /><input type="hidden" name="c[]" value="issue" autocomplete="off" /><input type="hidden" name="c[]" value="comments" autocomplete="off" /><input type="hidden" name="c[]" value="hours" autocomplete="off" /><input type="hidden" name="t[]" value="hours" autocomplete="off" /><input type="hidden" name="sort" value="spent_on:desc" autocomplete="off" />
   <input type="hidden" name="query_name" id="query_name" value="_" autocomplete="off" />
   <p>

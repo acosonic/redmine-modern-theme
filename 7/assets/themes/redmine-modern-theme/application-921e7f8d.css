@@ -227,7 +227,7 @@ html.dark-mode  { color-scheme: dark; }
   --rm-t: 150ms ease;
 
   /* Where theme.js fetches every Gogh palette from (Propshaft digests the url). */
-  --rm-gogh-palettes: url("./gogh/palettes-39944819.json");
+  --rm-gogh-palettes: url("./assets/themes/redmine-modern-theme/gogh/palettes-39944819.json");
 }
 
 /* ── 3. REDMINE CORE VARIABLES ───────────────────────────────
