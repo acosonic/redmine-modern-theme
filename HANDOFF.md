@@ -9,9 +9,11 @@ silently undone, and what is still open.**
 
 **Update 2026-12-03.** `main` is clean and pushed. Release **`v1.1.0`** (tag on
 `74e5dee`, marked Latest) carries the UX brief below plus everything since `v1.0.0`; the
-two later commits only add README screenshots. **Not deployed by this session** —
-production gets it on its next pull of `main`, and the UX brief has not been seen there
-or with the plugins (see the UX brief section). Redmine 7 lives on the `redmine-7`
+two later commits only add README screenshots. **Deployed to `redmine.inctime.com`
+on 2026-12-03 at `99782c1`** (rollback `91e3010`, what ran there before): pull, restart,
+login 200 after ~8 s, the served `application-*.css` and `theme-*.js` contain the new
+rules and functions. Nobody has looked at it logged in yet (2FA) — the UX brief is
+still unseen there with the plugins (see the UX brief section). Redmine 7 lives on the `redmine-7`
 branch (`v2.0.0-beta.2`); the branches are never merged, a fix wanted on both is
 written twice.
 
