@@ -1068,6 +1068,37 @@
     });
   }
 
+  /* ── ISSUE PAGE: THE SUBJECT IS THE HEADING ──────────────── */
+  /* Core heads the page with "Bug #23" and shows the subject inside the card. Here the
+     subject becomes the heading; "Bug #23" and the badges move to a small line under it
+     (.rm-issue-key). The card's own subject stays in the page — core's sticky header
+     watches it — and is hidden in application.css. Idea from the Klar theme (MIT, stbt.de). */
+  function initIssueTitle() {
+    var body = document.body;
+    if (!body.classList.contains('controller-issues') || !body.classList.contains('action-show')) return;
+    var title = qs('#content > h2');
+    var card = qs('#content > div.issue.details');
+    var subject = card && qs('div.subject h3', card);
+    if (!title || !subject || !subject.textContent.trim() || title.hasAttribute('data-rm-issue-title')) return;
+    var key = document.createElement('p');
+    key.className = 'rm-issue-key';
+    var label = document.createElement('span');
+    label.textContent = title.textContent.trim();
+    key.appendChild(label);
+    // The badges core puts right after the heading: open / closed, private
+    var next = title.nextElementSibling;
+    while (next && next.classList.contains('badge')) {
+      var after = next.nextElementSibling;
+      key.appendChild(next);
+      next = after;
+    }
+    title.textContent = subject.textContent.trim();
+    title.setAttribute('data-rm-issue-title', '');
+    title.insertAdjacentElement('afterend', key);
+    subject.setAttribute('aria-hidden', 'true');
+    card.setAttribute('data-rm-subject-promoted', '');
+  }
+
   // My account: every scheme as a preview card, next to Redmine's own Preferences
   function initSchemeSettings() {
     if (!document.body.classList.contains('controller-my') ||
@@ -1384,6 +1415,7 @@
     initFilterSummary();
     initSplitPreview();
     initLightbox();
+    initIssueTitle();
     initIssueRowLabels();
     initIssueRowSame();
     initLongPress();

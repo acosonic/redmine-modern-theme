@@ -1051,6 +1051,30 @@ div.issue.details {
 }
 div.issue.details div.subject h3 { font-size: 1.1875rem; font-weight: 700; letter-spacing: -.01em; }
 div.issue.details div.subject p, div.issue.details p.author { color: var(--rm-muted); }
+/* The subject is the page heading and "Bug #23" with its badges a line under it
+   (theme.js initIssueTitle). The card's own subject stays for core's sticky header. */
+#content > h2[data-rm-issue-title] { display: block; line-height: 1.25; margin-block-end: 6px; overflow-wrap: anywhere; }
+p.rm-issue-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-block: 0 16px;
+  color: var(--rm-muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+p.rm-issue-key .badge { margin: 0; }
+div.issue.details[data-rm-subject-promoted] div.subject { min-block-size: 1px; }
+div.issue.details[data-rm-subject-promoted] div.subject h3 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 div.issue.details .attributes { margin-block-start: 20px; gap: 16px; }
 div.issue.details .attributes > .splitcontent { gap: 16px; overflow: visible; }
 div.issue.details .attributes .splitcontentleft, div.issue.details .attributes .splitcontentright, div.issue.details .attributes .splitcontenttop {
@@ -1672,7 +1696,8 @@ div.issue.details .attribute.priority .value::before {
 .tracker-23, #content:has(> div.issue.tracker-23) { --rm-trk: var(--rm-trk-5); }
 .tracker-24, #content:has(> div.issue.tracker-24) { --rm-trk: var(--rm-trk-6); }
 table.list tr.issue td.tracker::before,
-#content:has(> div.issue.details) > h2::before {
+#content:has(> div.issue.details) > p.rm-issue-key::before,
+#content:has(> div.issue.details) > h2:not([data-rm-issue-title])::before {
   content: '';
   display: inline-block;
   inline-size: 8px;
@@ -1682,7 +1707,8 @@ table.list tr.issue td.tracker::before,
   vertical-align: 1px;
   background: var(--rm-trk, var(--rm-muted));
 }
-#content:has(> div.issue.details) > h2::before { inline-size: 10px; block-size: 10px; margin-inline-end: 8px; vertical-align: 2px; }
+#content:has(> div.issue.details) > p.rm-issue-key::before { margin: 0; }
+#content:has(> div.issue.details) > h2:not([data-rm-issue-title])::before { inline-size: 10px; block-size: 10px; margin-inline-end: 8px; vertical-align: 2px; }
 
 /* Syntax highlighting from the palette. Core colours ~50 Rouge token types for a white
    page; here every token starts as plain text and seven groups take a palette colour. */

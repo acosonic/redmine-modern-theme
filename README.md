@@ -62,6 +62,7 @@ had the general treatment. Reports and screenshots are welcome in the
   priority, status and the other columns of the query — with no sideways scrolling;
   the header stays as a strip of sort links. What the query fixes for every row (the
   grouping, or a filter on one value such as "Assignee: me") is not repeated in each row.
+- On an issue page the subject is the heading; tracker, number and the open / closed badge sit on a line under it
 - On a touch screen a long press on a list row opens its menu.
 - Print: light colours whatever mode or scheme is on screen, no menus or buttons, whole
   subjects. Portrait prints the issue list as rows, landscape as the table.
