@@ -7,8 +7,12 @@ The Redmine 6 history (production hosts, plugin audits, earlier decisions) is in
 
 ## State
 
-Branch `redmine-7`, pushed to GitHub on 2026-11-12 and released as the pre-release
-`v2.0.0-beta.2` (`main` keeps `v1.x` for Redmine 6). **Not deployed anywhere.** Started from
+Branch `redmine-7`, pushed to GitHub on 2026-11-12. Latest pre-release:
+`v2.0.0-beta.2` (2026-12-02, the UX brief below; tag on `967a963`; the later
+commits only add README screenshots). `main` keeps `v1.x` for Redmine 6; the same
+UX brief was ported there by hand and released as `v1.1.0` on 2026-12-03 — the branches
+are never merged, a fix wanted on both is written twice.
+**Not deployed anywhere.** Started from
 `main` at `346823f`; the first commit removes the Redmine 6 stylesheet and script.
 No production server runs Redmine 7 yet.
 
@@ -155,8 +159,17 @@ The brief was written for the Redmine 6 theme; items are ported here one at a ti
    mechanically (old `--c-*` tokens renamed); looked at once in dark mode, not polished.
 6. **i18n** — every string the theme adds is English ("Colour scheme", "Sidebar
    position", …), as on 6.x.
-7. **README screenshots** — twenty, regenerated with `node src/shot.mjs screenshots …`
-   (the 6.x README had 43). Regenerate the affected ones after a visible change.
+7. **README screenshots** — twenty-seven, regenerated with `node src/shot.mjs screenshots …`
+   (the 6.x README had 43). Regenerate the affected ones after a visible change. The
+   seven added on 2026-12-02 (`light-issues-compact`, `light-density-setting`,
+   `light-editor-split`, `light-dialog`, `dark-lightbox`, `mobile-light-issues`,
+   `mobile-dark-issues`) need state the tool does not set by itself: `LS` for
+   `rm-density` / `rm-filters-collapsed` / `rm-preview-split`, and a `PROBE` that opens
+   the dialog or clicks the second thumbnail on `/issues/1` before the shot.
+   Issue #1 in the dev database carries four of the theme's own screenshots as
+   attachments (`gantt-chart.png` is the one in the lightbox shot) plus `deploy.log`.
+   Release notes embed images by raw URL pinned to a commit SHA — after replacing a
+   screenshot, update the SHA in the release body (`gh release edit … --notes-file`).
 8. Core throws nothing new, but watch the console on issue pages after core upgrades:
    `theme.js` reads core ids (`#account .dropdown-content`, `#pref_comments_sorting`,
    `#issue_tree`, `#relations`, `#sidebar-wrapper`).
