@@ -4591,3 +4591,35 @@ dialog.rm-lightbox::backdrop { background: rgb(0 0 0 / .55); }  /* same black as
   .controller-issues.action-index table.list.issues > tbody > tr.issue > td[data-rm-label]:not(.id, .tracker, .status, .priority, .subject, .project, .done_ratio, .checkbox, .buttons)::before { content: attr(data-rm-label) ": "; }
   .controller-issues.action-index table.list.issues > tbody > tr.issue > td.id a::before { content: "#"; }
 }
+
+/* ── 41. FROM THE KLAR THEME (MIT, stbt.de): tabular figures, nothing said twice in a
+   phone row, print ───────────────────────────────────────────── */
+/* Digits of one width: ids, hours and dates line up down a column */
+table.list { font-variant-numeric: tabular-nums !important; }
+
+/* Phone rows: what the query fixes for every row is not repeated (theme.js initIssueRowSame) */
+@media (max-width: 899px) {
+  .controller-issues.action-index table.list.issues > tbody > tr.issue > td[data-rm-same] { display: none !important; }
+}
+
+/* Print. Core hides the header, menus, sidebar and action links; this theme re-displays
+   some of them, so they are hidden again here with what theme.js adds. Dark mode and the
+   colour scheme are taken off by theme.js (initPrint) while the page prints. A portrait
+   A4 page is narrower than 900px, so the phone layout prints; landscape prints the table. */
+@media print {
+  #top-menu, #header, #main-menu, #sidebar, #footer, .contextual, .other-formats,
+  #rm-sidebar-toggle, #rm-darkmode-toggle, #rm-toast-container, dialog.rm-lightbox,
+  .rm-split-tab, .next-prev-links, #query_form p.buttons, .copy-pre-content-link, .reaction,
+  table.list th.checkbox, table.list td.checkbox, table.list th.buttons, table.list td.buttons { display: none !important; }
+  html, body, #wrapper, #main, #content { background: #fff !important; }
+  body { min-width: 0 !important; }
+  #wrapper, #main { display: block !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; overflow: visible !important; }
+  #content { width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; }
+  div.issue.details, .box, .mypage-box, div.journal, fieldset { box-shadow: none !important; }
+  div.issue.details, div.journal, table.list tr, .wiki pre, .wiki table { break-inside: avoid !important; }
+  h2, h3, h4 { break-after: avoid !important; }
+  a { text-decoration: none !important; }
+  /* Paper cannot scroll: the whole subject, and no clipped table */
+  table.list td.subject { max-width: none !important; white-space: normal !important; overflow: visible !important; }
+  .autoscroll { overflow: visible !important; }
+}

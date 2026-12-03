@@ -244,6 +244,29 @@ dialog flex layout and the phone rows against plugin-added list columns.
 `src/contrast.mjs` reports existing link colours under 4.5:1 here (e.g. list links 3.51
 in Modern light); none of the new elements fail.
 
+## From the Klar theme — 2026-12-03 (same five items on `redmine-7`)
+
+The user compared with Klar (`stbt-de/redmine-klar-theme`, MIT) and asked for five things;
+all are in section 41 of `application.css` and four functions in `theme.js`. Not taken,
+on purpose: wrapped subjects in the list, Klar's "Select" mode, assignee initials, a
+footer credit.
+
+- **Print**: layout in `@media print` (section 41). Colours cannot be reset in CSS here —
+  dark mode and schemes are hundreds of `html.dark-mode …` rules — so `initPrint` removes
+  `dark-mode` and `data-scheme` on `beforeprint` and restores them on `afterprint`.
+  A portrait A4 page is under 900px wide, so **the phone layout prints** — intended;
+  landscape prints the table. Checked with a dispatched `beforeprint` plus
+  `page.emulateMediaType('print')` at 718px and 1047px. Not checked: a real print
+  dialog, Firefox, Safari, page breaks, plugin pages.
+- **Tabular figures**: `font-variant-numeric: tabular-nums` on `table.list`.
+- **Nothing said twice in a phone row** (`initIssueRowSame`): cells of the grouped column,
+  or of a filter with operator `=` and one value, get `data-rm-same`; hidden at ≤899px only.
+- **Long press** (`initLongPress`): any `tr.hascontextmenu`. Browser's `contextmenu`
+  event while a touch is down (Android), else a 500ms timer (iOS); both click the row's
+  `.js-contextmenu`. **Only tried in Chrome's touch emulation.** On a real phone watch
+  for the browser's link menu or text selection appearing as well.
+- **Dialog closes an open row menu** (`initDialogs`).
+
 ## Decisions that must not be silently reverted
 
 - **Exception to the nowrap subject (2026-12-02, user's decision):** on the issue list

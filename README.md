@@ -74,7 +74,9 @@ rm -rf /path/to/redmine/themes/modern-redmine-theme
 - Density: **Comfortable** (default) or **Compact** on **My account** — Compact tightens rows in lists and the issue history on desktop; text size stays the same
 - Collapsed issue filters say what is filtered — `Status: open · Assignee: << me >>` — and the line reopens them; open or collapsed is remembered
 - **Side by side** in every text editor: the text next to Redmine's own rendered preview, refreshed after a pause in typing; stacked on a phone
-- On a phone the issue list is two-line rows (subject first, then number, tracker, priority, status and the query's other columns) with no sideways scrolling
+- On a phone the issue list is two-line rows (subject first, then number, tracker, priority, status and the query's other columns) with no sideways scrolling; what the query fixes for every row (the grouping, or a filter on one value such as "Assignee: me") is not repeated in each row
+- On a touch screen a long press on a list row opens its menu
+- Print: light colours whatever mode or scheme is on screen, no menus or buttons, whole subjects — portrait prints the issue list as rows, landscape as the table
 - Attachment thumbnails open enlarged in place — Escape or the close button to leave, arrow keys for the next image
 - **Zero layout changes required** — drop in and select in Admin settings
 
@@ -226,6 +228,7 @@ The CSS starts with `@import url('../../application.css')` which pulls in Redmin
 | [Puppeteer](https://pptr.dev/) | Screenshot automation for README images — `src/screenshots.mjs`, run against a local Redmine with seed data |
 | [Tailwind CSS](https://tailwindcss.com/) | Design token methodology and spacing/colour scale inspiration |
 | [redmine-shadcn-theme](https://github.com/techolve/redmine-shadcn-theme) | Gantt and calendar design and the Gantt row/width script, adapted from it (MIT, © 2026 Techolve), which follows [ReUI](https://reui.io/)'s Gantt and Event Calendar |
+| [Klar](https://github.com/stbt-de/redmine-klar-theme) | Long press on a list row, leaving out what the query fixes for every row, closing the row menu when a dialog opens — adapted from it (MIT, © 2026 Tim Binder) |
 | [Opale](https://github.com/gagnieray/opale), [gitmike](https://github.com/makotokw/redmine-theme-gitmike) | Ideas only — priority icons and tracker colours (Opale), gradient menu bars (gitmike). No code was taken: both are GPL/AGPL |
 
 Design inspired by modern SaaS dashboards (Linear, GitHub, Notion).
