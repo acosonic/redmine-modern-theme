@@ -7,6 +7,26 @@ silently undone, and what is still open.**
 
 ## State at handoff
 
+**Update 2026-12-03.** `main` is clean and pushed. Release **`v1.1.0`** (tag on
+`74e5dee`, marked Latest) carries the UX brief below plus everything since `v1.0.0`; the
+two later commits only add README screenshots. **Not deployed by this session** —
+production gets it on its next pull of `main`, and the UX brief has not been seen there
+or with the plugins (see the UX brief section). Redmine 7 lives on the `redmine-7`
+branch (`v2.0.0-beta.2`); the branches are never merged, a fix wanted on both is
+written twice. A stash is left over, `README hero draft (superseded by 7e8276a?)` —
+the user's call whether to drop it.
+
+The seven screenshots added for `v1.1.0` (`light-issues-compact`,
+`light-density-setting`, `light-editor-split`, `light-dialog`, `dark-lightbox`,
+`mobile-light-issues` — replacing the old table shot — and `mobile-dark-issues`) were
+taken on the second machine's Redmine 6.1.6 (`CLAUDE.md`, port 3001) with the
+`redmine-7` branch's `src/shot.mjs` and `BASE=http://127.0.0.1:3001`, not with
+`src/screenshots.mjs`; that script does not know these scenes yet. Dark mode there is
+`LS='{"rm-dark":"1"}'`. Release notes embed images by raw URL pinned to a commit SHA —
+after replacing a screenshot, update the SHA in the release body.
+
+Older state, kept for the history:
+
 `main` is clean, pushed and deployed to `redmine.inctime.com` at `8fc89e0`
 (rollback `1a0c26e`; before the theme-ideas work `03f210b`). No open branches, issues or PRs.
 
