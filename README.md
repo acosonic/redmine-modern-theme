@@ -103,14 +103,27 @@ Below 899px the theme switches to a phone layout. The same theme files are used,
 - **Hamburger menu.** The top bar folds into one button that opens Home, My page, Projects, Administration, Help and your account.
 - **Sidebar as an overlay.** The round button at the bottom left slides the sidebar in from the left, over the page, and the same button closes it. Tapping outside it closes it too. The dark/light button sits at the bottom right. The sidebar's left/right position and its collapsed state apply to desktop only.
 - **Nothing scrolls the page sideways.** Project tabs stay in one row and scroll horizontally. Wide tables scroll inside their own card.
+- **The issue list is two-line rows.** Subject first, then number, tracker, priority, status and the query's other columns — no sideways scrolling.
 - **Forms are stacked.** Each label sits above a full-width field, and issue attributes are shown in one column.
 - **Larger tap targets.** Icon-only buttons grow to 36×36px, and the wiki toolbar wraps instead of overflowing.
 
-| Issues | Menu | New issue | Sidebar (dark) | Issue (dark) |
-|---|---|---|---|---|
-| <img src="screenshots/mobile-light-issues.png" width="160" alt="Issue list on a phone"> | <img src="screenshots/mobile-light-menu.png" width="160" alt="Hamburger menu open"> | <img src="screenshots/mobile-light-new-issue.png" width="160" alt="New issue form, stacked"> | <img src="screenshots/mobile-dark-sidebar.png" width="160" alt="Sidebar overlay open, dark mode"> | <img src="screenshots/mobile-dark-issue-detail.png" width="160" alt="Issue detail, dark mode"> |
+| Issues | Issues (dark) | Menu | New issue | Sidebar (dark) | Issue (dark) |
+|---|---|---|---|---|---|
+| <img src="screenshots/mobile-light-issues.png" width="140" alt="Issue list on a phone: two-line rows"> | <img src="screenshots/mobile-dark-issues.png" width="140" alt="Issue list on a phone, dark mode"> | <img src="screenshots/mobile-light-menu.png" width="140" alt="Hamburger menu open"> | <img src="screenshots/mobile-light-new-issue.png" width="140" alt="New issue form, stacked"> | <img src="screenshots/mobile-dark-sidebar.png" width="140" alt="Sidebar overlay open, dark mode"> | <img src="screenshots/mobile-dark-issue-detail.png" width="140" alt="Issue detail, dark mode"> |
 
 Screenshots are 390×844 (a current iPhone). Desktop screenshots below are 1440×900.
+
+### Density, filter summary, editor, dialogs & attachments
+
+| Compact rows, collapsed filters summarised | Density on My account |
+|-------|------|
+| ![Compact issue list with the filter summary line](screenshots/light-issues-compact.png) | ![Density setting on My account](screenshots/light-density-setting.png) |
+
+| Side by side: text and rendered preview | Attachment enlarged in place (dark) |
+|-------|------|
+| ![Editor with the preview next to the text](screenshots/light-editor-split.png) | ![Attachment image enlarged in a dialog, dark mode](screenshots/dark-lightbox.png) |
+
+![New member dialog](screenshots/light-dialog.png)
 
 ### Gantt & Calendar
 
