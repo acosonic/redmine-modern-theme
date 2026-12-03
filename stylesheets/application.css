@@ -4430,3 +4430,41 @@ button.rm-filter-summary[hidden] { display: none !important; }
 /* Remembered as collapsed: hidden until the script has collapsed core's fieldset */
 html[data-rm-filters="collapsed"] .controller-issues.action-index #query_form fieldset#filters > div { display: none; }
 
+/* Editor, "Side by side" (theme.js initSplitPreview): text and core's rendered preview
+   together. Two columns when the editor itself is wide enough, otherwise stacked. */
+.jstTabs.tabs li.rm-split-tab { margin-left: 6px !important; }
+button.rm-split-toggle {
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 4px 10px !important;
+  border: 1px solid var(--c-border) !important;
+  border-radius: var(--r-sm) !important;
+  background: var(--c-surface) !important;
+  box-shadow: none !important;
+  color: var(--c-text-muted) !important;
+  font: inherit !important;
+  font-size: var(--text-xs) !important;
+  cursor: pointer !important;
+}
+button.rm-split-toggle:hover { color: var(--c-text) !important; border-color: var(--c-border-2) !important; }
+button.rm-split-toggle[aria-pressed="true"] { background: var(--c-primary-light) !important; border-color: var(--c-primary) !important; color: var(--c-text) !important; }
+.jstBlock.rm-split { container-type: inline-size; }
+.jstBlock.rm-split .jstTabs li:has(> .tab-edit, > .tab-preview) { display: none !important; }
+.jstBlock.rm-split .jstEditor { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+.jstBlock.rm-split .jstEditor textarea { width: 100% !important; max-width: none !important; }
+.jstBlock.rm-split .wiki-preview {
+  width: auto !important;
+  min-height: 3em !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--c-border) !important;
+  border-radius: var(--r) !important;
+  background: var(--c-surface) !important;
+  overflow: auto !important;
+}
+.jstBlock.rm-split .wiki-preview:empty::before { content: 'Preview'; color: var(--c-text-muted); font-style: italic; }
+@container (min-width: 760px) {
+  .jstBlock.rm-split .jstEditor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  .jstBlock.rm-split .wiki-preview { max-height: 70vh !important; }
+}
+
