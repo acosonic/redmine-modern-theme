@@ -4482,3 +4482,76 @@ button.rm-split-toggle[aria-pressed="true"] { background: var(--c-primary-light)
   .ui-dialog.modal .ui-dialog-titlebar-close { right: 6px !important; width: 40px !important; height: 40px !important; }
 }
 
+/* Attachment thumbnails: tiles in the theme's colours, each image at its own ratio */
+div.thumbnails { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin: 10px 0 0 !important; }
+div.thumbnail, html.dark-mode div.thumbnail {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 64px !important;
+  min-height: 64px !important;
+  margin: 0 !important;
+  padding: 4px !important;
+  border: 1px solid var(--c-border) !important;
+  border-radius: var(--r) !important;
+  background: var(--c-surface-2) !important;
+}
+div.thumbnail:hover, div.thumbnail:focus-within { border-color: var(--c-primary) !important; }
+div.thumbnail a { display: block !important; border-radius: var(--r-sm) !important; }
+div.thumbnail img { display: block !important; margin: 0 !important; border-radius: var(--r-sm) !important; }
+
+/* Enlarged image (theme.js initLightbox): a native <dialog>, so Escape, focus trap and
+   focus return are the browser's. */
+dialog.rm-lightbox {
+  width: fit-content;
+  min-width: min(320px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  padding: 0;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+dialog.rm-lightbox[open] { display: flex; flex-direction: column; }
+dialog.rm-lightbox::backdrop { background: rgb(0 0 0 / .55); }  /* same black as .ui-widget-overlay */
+.rm-lightbox-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface-2);
+}
+.rm-lightbox-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: var(--text-sm); }
+.rm-lightbox-count { color: var(--c-text-muted); font-size: var(--text-xs); white-space: nowrap; }
+.rm-lightbox-bar a, .rm-lightbox-bar button {
+  display: inline-flex !important;
+  flex: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--r) !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--c-text) !important;
+  font: 500 var(--text-sm)/1 var(--font-sans) !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+.rm-lightbox-bar a { border-color: var(--c-border-2) !important; background: var(--c-surface) !important; }
+.rm-lightbox-bar a:hover, .rm-lightbox-bar button:hover { background: var(--c-primary-light) !important; }
+.rm-lightbox-bar button[disabled] { opacity: .4 !important; cursor: default !important; }
+.rm-lightbox-bar button[hidden] { display: none !important; }
+.rm-lightbox-close::before { content: '×'; font-size: 20px; line-height: 1; }
+.rm-lightbox-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; overflow: auto; }
+.rm-lightbox-stage img { display: block; max-width: 100%; max-height: calc(100dvh - 110px); object-fit: contain; border-radius: var(--r-sm); }
+@media (max-width: 599px) { .rm-lightbox-bar a.rm-lightbox-page { display: none !important; } }
+
