@@ -190,6 +190,18 @@
 }
 html.light-mode { color-scheme: light; }
 html.dark-mode  { color-scheme: dark; }
+/* Paper is white: print uses the Modern light inputs whatever mode or colour scheme is
+   on screen (section 22). The doubled :root outranks html[data-scheme] and .dark-mode. */
+@media print {
+  html:root:root {
+    color-scheme: light;
+    --rm-bg: #FFFFFF;  --rm-fg: #0F1923;  --rm-accent: #0C809E;  --rm-on-accent: #FFFFFF;
+    --rm-red: #DC2626;  --rm-green: #059669;  --rm-yellow: #D97706;  --rm-blue: #2563EB;
+    --rm-surface: #FFFFFF;  --rm-surface-2: #F7FAFC;  --rm-border: #C4CDD6;  --rm-border-2: #9AA7B4;
+    --rm-muted: #5A6A7A;
+    --rm-link: color-mix(in srgb, var(--rm-accent) 82%, var(--rm-fg));
+  }
+}
 
 /* ── 2. DERIVED TOKENS ─────────────────────────────────────── */
 :root {
@@ -923,6 +935,7 @@ fieldset.collapsible > legend { text-transform: none; letter-spacing: 0; font-si
 .autoscroll table.list { border: 0; margin: 0; }
 table.list, .table-list {
   font-size: .875rem;
+  font-variant-numeric: tabular-nums;   /* digits of one width: ids, hours and dates line up */
   border-color: var(--rm-border);
   background: var(--rm-surface);
 }
@@ -1130,6 +1143,8 @@ div.journal, .journals > div { border-color: var(--rm-border); }
       text-overflow: ellipsis;
     }
     > tbody > tr.issue > td:empty { display: none; }
+    /* What the query fixes for every row is not repeated in each (theme.js initIssueRowSame) */
+    > tbody > tr.issue > td[data-rm-same] { display: none; }
     > tbody > tr.issue > td[data-rm-label]:not(.id, .tracker, .status, .priority, .subject, .project, .done_ratio, .checkbox, .buttons)::before {
       content: attr(data-rm-label) ": ";
     }
@@ -1943,3 +1958,25 @@ input.autocomplete:not(.ajax-loading, .drdn-content input) {
 }
 
 #context-menu { z-index: 80; }
+
+/* ── 22. PRINT ───────────────────────────────────────────────
+   Core hides the header, menus, sidebar and action links for print; theme rules beat
+   core's, so the ones the theme re-displays are hidden again here, with what theme.js
+   adds. Colours: section 1. A portrait A4 page is narrower than 900px, so the phone
+   layout prints (issue list as two-line rows); landscape prints the desktop table. */
+@media print {
+  #top-menu, #header, #main-menu, #sidebar, #footer, #content > .contextual, .contextual,
+  .other-formats, #sidebar-switch-panel, #rm-mode-toggle, #rm-toast-container, dialog.rm-lightbox,
+  .rm-split-tab, .next-prev-links, #query_form p.buttons, .copy-pre-content-link, .reaction,
+  table.list :is(th, td):is(.checkbox, .buttons) { display: none; }
+  body, #main, #content { background: var(--rm-surface); }
+  body { min-inline-size: 0; }   /* core keeps 900px, wider than a portrait page */
+  #content { inline-size: auto; min-inline-size: 0; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  div.issue.details, .box, .mypage-box, div.journal, #roadmap article, fieldset { box-shadow: none; }
+  div.issue.details, div.journal, table.list tr, .wiki pre, .wiki table { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  /* Paper cannot scroll: the whole subject, and no clipped table */
+  table.list td.subject { max-inline-size: none; white-space: normal; overflow: visible; }
+  .autoscroll { overflow: visible; }
+  a { text-decoration: none; }
+}

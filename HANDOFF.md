@@ -136,6 +136,31 @@ The brief was written for the Redmine 6 theme; items are ported here one at a ti
   no such link → the click is not intercepted. Modified clicks and the file-name /
   download links are core's. Test images are attached to issue #1 in the dev database.
 
+## From the Klar theme — 2026-12-03 (same five items on `main`)
+
+The user compared with Klar (`stbt-de/redmine-klar-theme`, MIT) and asked for five things.
+Not taken, on purpose: wrapped subjects in the list, Klar's "Select" mode, assignee
+initials, a footer credit.
+
+- **Print** (section 22, inputs in section 1): `@media print` resets the inputs to Modern
+  light on `html:root:root` (outranks `html[data-scheme]`, inline Gogh `--s-*` are then
+  unused), hides what the theme re-displays over core's print rule, lifts core's
+  `body { min-inline-size: 900px }`, lets subjects wrap. A portrait A4 page is under
+  900px wide, so **the phone layout prints** — intended; landscape prints the table.
+  Checked with `page.emulateMediaType('print')` at 718px and 1047px, light / dark /
+  Dracula. Not checked: a real print dialog, Firefox, Safari, page breaks on long issues.
+- **Tabular figures**: `font-variant-numeric: tabular-nums` on `table.list`.
+- **Nothing said twice in a phone row** (`initIssueRowSame`): cells of the grouped column,
+  or of a filter with operator `=` and one value, get `data-rm-same`; hidden at ≤899px
+  only. Read once at page load from `#query_form` — that is the applied query.
+- **Long press** (`initLongPress`): any `tr.hascontextmenu`. Uses the browser's own
+  `contextmenu` event when a touch is down (Android), else a 500ms timer (iOS); both
+  click the row's `.js-contextmenu` at the finger, so menu and selection are core's.
+  **Only tried in Chrome's touch emulation** (timer path with puppeteer touch, the
+  `contextmenu` path with a synthetic event). On a real phone watch for: the browser's
+  link menu or text selection appearing as well, and the first tap after the menu opens.
+- **Dialog closes an open row menu** (`initDialogs`, jQuery `dialogopen` → `contextMenuHide`).
+
 ## Open
 
 1. **Stable release** — `v2.0.0` once items 2–5 are done; until then tag betas from

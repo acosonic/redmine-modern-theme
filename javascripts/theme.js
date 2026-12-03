@@ -964,6 +964,110 @@
     });
   }
 
+  /* ── ISSUE LIST ON A PHONE: NOTHING SAID TWICE ───────────── */
+  /* What the query fixes for every row — the grouping, or a filter on exactly one value
+     such as "Assignee: << me >>" — is not repeated in each two-line row. The cells are
+     only marked here (data-rm-same); the phone rules in application.css hide them, the
+     desktop table keeps every column. Idea from the Klar theme (MIT, stbt.de). */
+  var SAME_FILTERS = { status_id: 'status', assigned_to_id: 'assigned_to', project_id: 'project',
+    tracker_id: 'tracker', priority_id: 'priority', author_id: 'author', category_id: 'category',
+    fixed_version_id: 'fixed_version' };
+  function sameColumns(form) {
+    var cols = [];
+    var group = qs('#group_by', form);
+    if (group && /^[a-z0-9_]+$/.test(group.value)) cols.push(group.value);
+    // Redmine 7: div.filter, Redmine 6: tr.filter — the ids are the same
+    qsa('#filters-table .filter', form).forEach(function (row) {
+      var col = SAME_FILTERS[row.id.replace(/^tr_/, '')];
+      var on = qs('.field input[type="checkbox"]', row);
+      var op = qs('.operator select', row);
+      var values = qs('.values select', row);
+      if (col && on && on.checked && op && op.value === '=' && values && values.selectedOptions.length === 1 &&
+          cols.indexOf(col) < 0) cols.push(col);
+    });
+    return cols;
+  }
+  function initIssueRowSame() {
+    var body = document.body;
+    if (!body.classList.contains('controller-issues') || !body.classList.contains('action-index')) return;
+    var form = qs('#query_form');
+    var table = qs('#content table.list.issues');
+    if (!form || !table) return;
+    var mark = function () {
+      sameColumns(form).forEach(function (col) {
+        qsa('tr.issue > td.' + col, table).forEach(function (td) {
+          if (td.closest('table') === table) td.setAttribute('data-rm-same', '');
+        });
+      });
+    };
+    // Core builds the filter rows in its own jQuery ready handler; run after it
+    if (window.jQuery) window.jQuery(mark); else mark();
+  }
+
+  /* ── TOUCH: A LONG PRESS ON A ROW OPENS ITS MENU ─────────── */
+  /* Core opens the row menu on a right click or on the row's "…" link. On a touch
+     screen a long press does the same: where the browser reports it as `contextmenu`
+     (Android) that event is used, elsewhere (iOS) a 500ms timer. Either way the row's
+     own "…" link is clicked at the finger, so the menu and the selection are core's.
+     Long press from the Klar theme (MIT, stbt.de). */
+  function initLongPress() {
+    var PRESS_MS = 500, MOVE_PX = 10, SWALLOW_MS = 700;
+    var timer = null, origin = null, row = null, touching = false, opened = false, openedAt = 0;
+    var cancel = function () { clearTimeout(timer); timer = null; };
+    var open = function (x, y) {
+      cancel();
+      var trigger = row && qs('.js-contextmenu', row);
+      if (!trigger || opened) return;
+      opened = true;
+      openedAt = Date.now();
+      trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y }));
+    };
+    document.addEventListener('touchstart', function (e) {
+      cancel();
+      opened = false;
+      touching = true;
+      row = e.touches.length === 1 && e.target.closest ? e.target.closest('tr.hascontextmenu') : null;
+      if (!row || e.target.closest('input, select, textarea, .js-contextmenu')) { row = null; return; }
+      origin = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      timer = setTimeout(function () { open(origin.x, origin.y); }, PRESS_MS);
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      var t = e.touches[0];
+      if (timer && origin && Math.hypot(t.clientX - origin.x, t.clientY - origin.y) > MOVE_PX) cancel();
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      cancel();
+      // Lifting the finger must not click what is now under it (a menu entry, the row's link)
+      if (opened && e.cancelable) e.preventDefault();
+      setTimeout(function () { touching = false; }, 0);
+    });
+    document.addEventListener('touchcancel', function () { cancel(); touching = false; });
+    // The browser's own long-press report: use it instead of its link / selection menu
+    document.addEventListener('contextmenu', function (e) {
+      if (!touching || !row) return;
+      e.preventDefault();
+      e.stopPropagation();
+      open(e.clientX, e.clientY);
+    }, true);
+    // If the browser still clicks after the long press, drop that click
+    document.addEventListener('click', function (e) {
+      if (e.isTrusted && opened && Date.now() - openedAt < SWALLOW_MS) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
+
+  /* ── DIALOGS: AN OPEN ROW MENU CLOSES ────────────────────── */
+  // "Add watchers" from the list's row menu left that menu open over the dialog (as in Klar)
+  function initDialogs() {
+    var $ = window.jQuery;
+    if (!$) return;
+    $(document).on('dialogopen', function () {
+      if (typeof window.contextMenuHide === 'function') window.contextMenuHide();
+    });
+  }
+
   // My account: every scheme as a preview card, next to Redmine's own Preferences
   function initSchemeSettings() {
     if (!document.body.classList.contains('controller-my') ||
@@ -1281,6 +1385,9 @@
     initSplitPreview();
     initLightbox();
     initIssueRowLabels();
+    initIssueRowSame();
+    initLongPress();
+    initDialogs();
     initSidebarFit();
     initSelectionCaret();
     initListHeaders();

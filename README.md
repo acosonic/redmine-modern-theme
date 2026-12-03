@@ -60,7 +60,11 @@ had the general treatment. Reports and screenshots are welcome in the
   arrow keys for the next image, with **Details** and **Download** links.
 - On a phone the issue list is two-line rows — subject first, then number, tracker,
   priority, status and the other columns of the query — with no sideways scrolling;
-  the header stays as a strip of sort links.
+  the header stays as a strip of sort links. What the query fixes for every row (the
+  grouping, or a filter on one value such as "Assignee: me") is not repeated in each row.
+- On a touch screen a long press on a list row opens its menu.
+- Print: light colours whatever mode or scheme is on screen, no menus or buttons, whole
+  subjects. Portrait prints the issue list as rows, landscape as the table.
 - Sticky top bar, header and project tab bar on desktop; sticky sidebar that falls back to
   scrolling with the page when it is taller than the window.
 - Priority arrows and a colour dot per tracker in issue lists and on the issue page.
@@ -181,6 +185,9 @@ Made by **Aleksandar Pavic**, author of the
 - Palettes: [Gogh](https://github.com/Gogh-Co/Gogh) (MIT)
 - Font: [Inter](https://rsms.me/inter/) (OFL)
 - Ideas (no code): priority arrows and tracker dots from Opale, gradient bars from gitmike
+- From [Klar](https://github.com/stbt-de/redmine-klar-theme) (MIT, © 2026 Tim Binder): the
+  long press on a list row, leaving out what the query fixes for every row, closing the
+  row menu when a dialog opens — adapted, not copied
 
 ## Licence
 
