@@ -7,7 +7,9 @@ silently undone, and what is still open.**
 
 ## State at handoff
 
-**Update 2026-12-03.** `main` is clean and pushed. Release **`v1.1.0`** (tag on
+**Update 2026-12-03.** `main` is clean and pushed. Latest release **`v1.2.0`** (tag on
+`a87ba6c`: the five Klar items, see "From the Klar theme"; `redmine-7` got the same as
+`v2.0.0-beta.3`). Before it, release **`v1.1.0`** (tag on
 `74e5dee`, marked Latest) carries the UX brief below plus everything since `v1.0.0`; the
 two later commits only add README screenshots. **Deployed to `redmine.inctime.com`
 on 2026-12-03 at `3c9c8da`** (with the Klar items; rollback `99782c1`, before the UX brief `91e3010`): pull, restart,
