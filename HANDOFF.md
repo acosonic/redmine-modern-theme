@@ -8,8 +8,9 @@ The Redmine 6 history (production hosts, plugin audits, earlier decisions) is in
 ## State
 
 Branch `redmine-7`, pushed to GitHub on 2026-11-12. Latest pre-release:
-`v2.0.0-beta.3` (2026-12-03, tag on `2707a04`: the five Klar items below; `main` got the
-same as `v1.2.0`). Before it: `v2.0.0-beta.2` (2026-12-02, the UX brief below; tag on `967a963`; the later
+`v2.0.0-beta.4` (2026-12-03, tag on `ecf90ec`: the issue subject as the page heading;
+`main` got the same as `v1.3.0`). Before it: `v2.0.0-beta.3` (tag on `2707a04`, the five
+Klar items below; `v1.2.0` on `main`), `v2.0.0-beta.2` (2026-12-02, the UX brief below; tag on `967a963`; the later
 commits only add README screenshots). `main` keeps `v1.x` for Redmine 6; the same
 UX brief was ported there by hand and released as `v1.1.0` on 2026-12-03 — the branches
 are never merged, a fix wanted on both is written twice.
@@ -167,7 +168,7 @@ initials, a footer credit.
   card's `div.subject h3` is only clipped (and `aria-hidden`), not removed — core's
   sticky issue header observes `div.subject`; checked that it still appears on scroll
   and hides at the top. `document.title` is core's and unchanged. The README's issue
-  screenshots predate this.
+  screenshots were retaken (issue #3).
 - **Subprojects inside the parent's card** on the project board: was already so in this
   theme; nothing changed.
 
