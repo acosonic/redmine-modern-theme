@@ -4403,3 +4403,30 @@ html[data-density="compact"] #history div.journal .wiki p { margin-top: .35em !i
 .rm-density-preview i { display: block !important; height: 4px !important; border-radius: 2px !important; background: var(--c-border-2) !important; }
 .rm-density-preview i:first-child { background: var(--c-primary) !important; }
 
+/* Collapsed Filters: one line saying what is filtered; it reopens them (theme.js) */
+button.rm-filter-summary {
+  display: block !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 2px 6px !important;
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--c-text-muted) !important;
+  font: inherit !important;
+  font-size: var(--text-sm) !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  cursor: pointer !important;
+}
+button.rm-filter-summary:hover { background: var(--c-primary-light) !important; color: var(--c-text) !important; }
+button.rm-filter-summary[hidden] { display: none !important; }
+#filters > legend:focus-visible { outline: 2px solid var(--c-focus-ring) !important; outline-offset: 2px !important; border-radius: var(--r-sm) !important; }
+/* Remembered as collapsed: hidden until the script has collapsed core's fieldset */
+html[data-rm-filters="collapsed"] .controller-issues.action-index #query_form fieldset#filters > div { display: none; }
+
