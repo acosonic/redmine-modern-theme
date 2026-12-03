@@ -40,6 +40,16 @@ that must not be published (tools, notes) goes in `src/`.
 
 ## Local test setup (verified working)
 
+**Second machine (2026-12-02):** Redmine 6.1.6 at `~/posao/redmine6`, SQLite, Ruby 3.4.12
+(`rvm use ruby-3.4.12@redmine6`), port **3001**, `admin` / `admin1234`; `puma` comes from
+`Gemfile.local`. `themes/modern-redmine-theme` there is a **git worktree** of this repo's
+`main` (the main checkout, on `redmine-7`, is `~/posao/redmine7/themes/redmine-modern-theme`).
+Test data: `src/seed.rb` from the `redmine-7` branch; issue #1 has four image attachments.
+The puppeteer tools (`src/shot.mjs`, `src/contrast.mjs`) live on `redmine-7` — run them
+from that checkout with `BASE=http://127.0.0.1:3001`.
+
+The original setup, on the first machine:
+
 Local Redmine 6 lives at **`~/rubydev/redmine6`**, and `themes/modern-redmine-theme`
 there is a **symlink to this repo** — so edits here are live, no copying.
 

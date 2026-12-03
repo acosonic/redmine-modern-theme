@@ -190,7 +190,43 @@ To reproduce the wide-list case the last change addressed:
   &c[]=priority&c[]=status&c[]=assigned_to&c[]=updated_on
 ```
 
+## UX brief (`TASKS.MD`) — done 2026-12-02
+
+Written on the `redmine-7` branch first, then ported here; the markup of every feature
+is the same in Redmine 6.1 and 7.0, so the script is the same and the CSS is the same
+rules in this file's tokens and `!important` style (section 40 at the end of
+`application.css`). Storage keys: `rm-density`, `rm-filters-collapsed`, `rm-preview-split`.
+
+- **Density** (`initDensitySettings`, `html[data-density="compact"]`): list rows 42 → 34px
+  at ≥900px, journal vertical padding 16 → 10px. Phone rows are not tightened.
+- **Filter summary** (`initFilterSummary`): core already collapses `fieldset#filters`;
+  the theme adds the summary button, keyboard access on the legend and the remembered
+  state. Core's toggle is jQuery `.toggle()` — remove the pre-paint `data-rm-filters`
+  attribute before calling it. Rows are built late: MutationObserver on `#filters-table`.
+- **Side by side preview** (`initSplitPreview`): presses core's Preview tab 800ms after
+  typing stops, one request at a time, none for empty text. The first refresh at page
+  load is deferred (`setTimeout 0`) because core binds its handler after `init()`.
+  More requests than core makes alone — the brief's "no extra requests" was read as
+  "only core's mechanism".
+- **Phone issue rows** (≤899px, issue list page only): see the exception under
+  "Decisions" below. Labels come from `data-rm-label` (`initIssueRowLabels`). Every
+  selector uses `>` — a description column can contain tables.
+- **Dialogs**: `.ui-dialog.modal` is a flex column capped at `100dvh - 24px`, content
+  scrolls; close button 40px at ≤899px.
+- **Attachments** (`initLightbox`): native `<dialog class="rm-lightbox">`; the image is
+  the row's own download link; modified clicks are left to the browser.
+
+Checked on Redmine 6.1.6 in Chrome only (desktop, 480px-high window, 390px phone
+emulation; light, dark, Solarized Light, Nord). **Not checked on production and not with
+the plugins** (Agile, Checklists, DMSF, Vault, View Customize) — in particular the
+dialog flex layout and the phone rows against plugin-added list columns.
+`src/contrast.mjs` reports existing link colours under 4.5:1 here (e.g. list links 3.51
+in Modern light); none of the new elements fail.
+
 ## Decisions that must not be silently reverted
+
+- **Exception to the nowrap subject (2026-12-02, user's decision):** on the issue list
+  page at ≤899px each issue is a two-line block and the subject wraps. Desktop unchanged.
 
 - **`/issues` scrolling horizontally by ~192px at 1440px is intentional**, not a bug.
   It is the accepted cost of `table.list td.subject { white-space: nowrap }`, which
