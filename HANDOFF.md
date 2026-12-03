@@ -13,8 +13,7 @@ two later commits only add README screenshots. **Not deployed by this session** 
 production gets it on its next pull of `main`, and the UX brief has not been seen there
 or with the plugins (see the UX brief section). Redmine 7 lives on the `redmine-7`
 branch (`v2.0.0-beta.2`); the branches are never merged, a fix wanted on both is
-written twice. A stash is left over, `README hero draft (superseded by 7e8276a?)` —
-the user's call whether to drop it.
+written twice.
 
 The seven screenshots added for `v1.1.0` (`light-issues-compact`,
 `light-density-setting`, `light-editor-split`, `light-dialog`, `dark-lightbox`,
