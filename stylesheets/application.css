@@ -2120,7 +2120,8 @@ div.issue.details .attribute.priority .value::before {
 .tracker-23, #content:has(> div.issue.tracker-23) { --rm-trk: var(--c-trk-5); }
 .tracker-24, #content:has(> div.issue.tracker-24) { --rm-trk: var(--c-trk-6); }
 table.list tr.issue td.tracker::before,
-#content:has(> div.issue.details) > h2::before {
+#content:has(> div.issue.details) > p.rm-issue-key::before,
+#content:has(> div.issue.details) > h2:not([data-rm-issue-title])::before {
   content: "";
   display: inline-block;
   width: 8px;
@@ -2130,7 +2131,7 @@ table.list tr.issue td.tracker::before,
   vertical-align: 1px;
   background: var(--rm-trk, var(--c-text-subtle));
 }
-#content:has(> div.issue.details) > h2::before { width: 10px; height: 10px; margin-right: 8px; vertical-align: 2px; }
+#content:has(> div.issue.details) > h2:not([data-rm-issue-title])::before { width: 10px; height: 10px; margin-right: 8px; vertical-align: 2px; }
 
 /* ── CALENDAR & GANTT ────────────────────────────────────────
    Adapted from redmine-shadcn-theme (MIT, © 2026 Techolve), whose designs follow ReUI's
@@ -4623,3 +4624,33 @@ table.list { font-variant-numeric: tabular-nums !important; }
   table.list td.subject { max-width: none !important; white-space: normal !important; overflow: visible !important; }
   .autoscroll { overflow: visible !important; }
 }
+
+/* ── 42. ISSUE PAGE: the subject is the page heading and "Bug #23" with its badges a
+   line under it (theme.js initIssueTitle; idea from the Klar theme). The card's own
+   subject stays in the page for core's sticky header. ─────────── */
+#content > h2[data-rm-issue-title] { display: block !important; line-height: 1.25 !important; margin-bottom: 6px !important; overflow-wrap: anywhere !important; }
+p.rm-issue-key {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px 8px !important;
+  margin: 0 0 16px !important;
+  color: var(--c-text-muted) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 600 !important;
+}
+#content:has(> div.issue.details) > p.rm-issue-key::before { margin: 0 !important; }
+p.rm-issue-key .badge { margin: 0 !important; position: static !important; }
+div.issue.details[data-rm-subject-promoted] div.subject { min-height: 1px !important; }
+div.issue.details[data-rm-subject-promoted] div.subject h3 {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+/* Parent issues above the hidden subject: a quiet line each, not heading-sized */
+div.issue.details[data-rm-subject-promoted] div.subject p,
+div.issue.details[data-rm-subject-promoted] div.subject p a { font-size: var(--text-sm) !important; font-weight: 400 !important; line-height: 1.5 !important; margin: 0 !important; }

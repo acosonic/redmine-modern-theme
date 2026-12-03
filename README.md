@@ -75,6 +75,7 @@ rm -rf /path/to/redmine/themes/modern-redmine-theme
 - Collapsed issue filters say what is filtered — `Status: open · Assignee: << me >>` — and the line reopens them; open or collapsed is remembered
 - **Side by side** in every text editor: the text next to Redmine's own rendered preview, refreshed after a pause in typing; stacked on a phone
 - On a phone the issue list is two-line rows (subject first, then number, tracker, priority, status and the query's other columns) with no sideways scrolling; what the query fixes for every row (the grouping, or a filter on one value such as "Assignee: me") is not repeated in each row
+- On an issue page the subject is the heading; tracker, number and the open / closed badge sit on a line under it
 - On a touch screen a long press on a list row opens its menu
 - Print: light colours whatever mode or scheme is on screen, no menus or buttons, whole subjects — portrait prints the issue list as rows, landscape as the table
 - Attachment thumbnails open enlarged in place — Escape or the close button to leave, arrow keys for the next image

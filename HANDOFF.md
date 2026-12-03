@@ -268,6 +268,15 @@ footer credit.
   `.js-contextmenu`. **Only tried in Chrome's touch emulation.** On a real phone watch
   for the browser's link menu or text selection appearing as well.
 - **Dialog closes an open row menu** (`initDialogs`).
+- **Issue subject as the page heading** (`initIssueTitle`, added later the same day, user's
+  decision): `#content > h2` gets the subject, `p.rm-issue-key` under it gets "Bug #23"
+  and the badges core puts after the heading; the tracker dot moved to that line. The
+  card's `div.subject h3` is only clipped (and `aria-hidden`), not removed — core's
+  sticky issue header observes `div.subject`; checked that it still appears on scroll
+  and hides at the top. `document.title` is core's and unchanged. The README's issue
+  screenshots predate this.
+- **Subprojects inside the parent's card** on the project board: was already so in this
+  theme; nothing changed.
 
 ## Decisions that must not be silently reverted
 
