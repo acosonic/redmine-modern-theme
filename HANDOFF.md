@@ -12,7 +12,8 @@ silently undone, and what is still open.**
 `v2.0.0-beta.3`). Before it, release **`v1.1.0`** (tag on
 `74e5dee`, marked Latest) carries the UX brief below plus everything since `v1.0.0`; the
 two later commits only add README screenshots. **Deployed to `redmine.inctime.com`
-on 2026-12-03 at `3c9c8da`** (with the Klar items; rollback `99782c1`, before the UX brief `91e3010`): pull, restart,
+on 2026-12-03 at `3c85c00`** (with the Klar items and the issue heading; rollback `3c9c8da`,
+before the Klar items `99782c1`, before the UX brief `91e3010`): pull, restart,
 login 200 after ~8 s, the served `application-*.css` and `theme-*.js` contain the new
 rules and functions. Nobody has looked at it logged in yet (2FA) — the UX brief is
 still unseen there with the plugins (see the UX brief section). Redmine 7 lives on the `redmine-7`
