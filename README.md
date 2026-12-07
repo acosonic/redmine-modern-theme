@@ -6,6 +6,8 @@ A clean, modern UI theme for Redmine 6 with dark mode, 27 colour schemes (plus a
 > `git clone -b redmine-7 https://github.com/acosonic/redmine-modern-theme`
 > This branch (`main`, v1.x) is for **Redmine 6**.
 
+**[Try it in your browser →](https://acosonic.github.io/redmine-modern-theme/6/)** — a static, click-through preview with made-up data (nothing is saved; filters and forms are switched off).
+
 Made by **Aleksandar Pavic**, author of the [Redmine Cookbook](https://www.packtpub.com/en-us/product/redmine-cookbook-9781785285264) (Packt Publishing).
 
 <p align="center">
