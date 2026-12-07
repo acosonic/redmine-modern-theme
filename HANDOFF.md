@@ -312,6 +312,23 @@ page at 1440px, clipped below about 1250px. This was already so in `3c85c00` (wh
 production runs). `.splitcontent { clear: both }`; project overview, My page, issue and
 new-issue pages measured unchanged.
 
+## Fonts — 2026-12-07 (same on `redmine-7`)
+
+My account → Fonts: the interface font and a separate headings font, from the fonts
+installed on the computer only (nothing downloaded). Design notes are in the `redmine-7`
+branch's `HANDOFF.md`; here: `--font-sans: var(--rm-font-pick,) 'Inter', …` and
+`--font-heading: var(--rm-heading-pick,) var(--fonts-main)`.
+
+- **Headings on this branch have always been core's Noto Sans, not Inter** (core's
+  `h1…h6 { font-family: var(--fonts-main) }` was never overridden). That stays the default
+  — the Headings select says "Default (Noto Sans)" — so with no pick nothing moves
+  (measured before/after on issue list, issue, My account, 1440px and phone).
+- `.ui-dialog-title` follows the headings font only when one is picked
+  (`html[style*="--rm-heading-pick"]`), for the same reason.
+
+Verified in Chrome 142 on local Redmine 6.1.6, same list as on `redmine-7`. Not checked:
+Windows, macOS, Firefox, Safari, production plugins.
+
 ## Static preview (GitHub Pages) — 2026-12-03
 
 <https://acosonic.github.io/redmine-modern-theme/6/> is this branch on a local Redmine 6.1.6,

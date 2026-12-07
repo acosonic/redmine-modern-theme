@@ -73,6 +73,7 @@ rm -rf /path/to/redmine/themes/modern-redmine-theme
 - Toast notifications, collapsible issue sections
 - Works on phones — below 899px: hamburger menu, sidebar as an overlay, stacked forms, larger tap targets, no sideways page scrolling (see [Mobile](#mobile))
 - Properly styled jQuery UI modals (watchers, etc.) with full-page overlay; a dialog never outgrows the window — the title stays and the content scrolls
+- Fonts: pick the **interface** font and a separate **headings** font on **My account**, from the fonts installed on your computer (nothing is downloaded); a font that is missing on another machine simply falls back to the default
 - Density: **Comfortable** (default) or **Compact** on **My account** — Compact tightens rows in lists and the issue history on desktop; text size stays the same
 - Collapsed issue filters say what is filtered — `Status: open · Assignee: << me >>` — and the line reopens them; open or collapsed is remembered
 - **Side by side** in every text editor: the text next to Redmine's own rendered preview, refreshed after a pause in typing; stacked on a phone
@@ -123,6 +124,10 @@ Screenshots are 390×844 (a current iPhone). Desktop screenshots below are 1440�
 | Compact rows, collapsed filters summarised | Density on My account |
 |-------|------|
 | ![Compact issue list with the filter summary line](screenshots/light-issues-compact.png) | ![Density setting on My account](screenshots/light-density-setting.png) |
+
+| Fonts on My account (here Georgia with Ubuntu headings) |
+|---|
+| ![Fonts setting on My account](screenshots/light-fonts-setting.png) |
 
 | Side by side: text and rendered preview | Attachment enlarged in place (dark) |
 |-------|------|
