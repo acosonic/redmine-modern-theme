@@ -7,9 +7,10 @@ silently undone, and what is still open.**
 
 ## State at handoff
 
-**Update 2026-12-03.** `main` is clean and pushed. Latest release **`v1.3.0`** (tag on
-`7132ac8`: the issue subject as the page heading; `redmine-7` got the same as
-`v2.0.0-beta.4`). Before it **`v1.2.0`** (tag on `a87ba6c`: the five Klar items, see "From
+**Update 2026-12-07.** `main` is clean and pushed. Latest release **`v1.4.0`** (tag on
+`64e2f32`: the Gogh browser, the My account `.splitcontent` fix, the static preview link;
+`redmine-7` got the same as `v2.0.0-beta.5`). Before it **`v1.3.0`** (tag on
+`7132ac8`: the issue subject as the page heading; `v2.0.0-beta.4`), **`v1.2.0`** (tag on `a87ba6c`: the five Klar items, see "From
 the Klar theme"; `v2.0.0-beta.3`) and **`v1.1.0`** (tag on
 `74e5dee`, marked Latest) carries the UX brief below plus everything since `v1.0.0`; the
 two later commits only add README screenshots. **Deployed to `redmine.inctime.com`
