@@ -34,6 +34,18 @@
   // Issue filters remembered as collapsed (see initFilterSummary): the CSS hides them
   // until the script collapses core's fieldset properly, so the page does not jump
   if (get('rm-filters-collapsed') === '1') root.setAttribute('data-rm-filters', 'collapsed');
+  // Fonts (see initFontSettings): a picked name goes in front of the theme's own stack,
+  // so a font that is not on this computer changes nothing.
+  // The name is user input: no quotes, backslashes or anything that ends a declaration.
+  var fontValue = window.rmFontValue = function (name) {
+    var clean = String(name || '').replace(/["'\\;{}<>\u0000-\u001f]/g, '').trim().slice(0, 64);
+    if (!clean) return '';
+    return (/^(system-ui|ui-sans-serif|ui-serif|ui-rounded|serif|sans-serif)$/.test(clean) ? clean : '"' + clean + '"') + ',';
+  };
+  [['rm-font-ui', '--rm-font-pick'], ['rm-font-heading', '--rm-heading-pick']].forEach(function (f) {
+    var value = fontValue(get(f[0]));
+    if (value) root.style.setProperty(f[1], value);
+  });
 }());
 
 /* ── REST runs after DOM is ready ──────────────────────────── */
@@ -844,6 +856,139 @@
     prefsBox.parentNode.insertBefore(box, prefsBox.nextSibling);
   }
 
+  /* ── FONTS: INTERFACE AND HEADINGS ───────────────────────── */
+  /* My account → Fonts. Only fonts installed on the computer: nothing is downloaded.
+     The pick is stored as a name (rm-font-ui, rm-font-heading) and set on <html> as
+     --rm-font-pick / --rm-heading-pick, which application.css puts in front of its own
+     font stack. The early script does the same before the first paint. */
+  var FONT_KINDS = {
+    ui:      { key: 'rm-font-ui',      prop: '--rm-font-pick',    label: 'Interface', none: 'Default (Inter)' },
+    heading: { key: 'rm-font-heading', prop: '--rm-heading-pick', label: 'Headings',  none: 'Same as interface' }
+  };
+  // Offered only when found on this computer (fontInstalled); anything else via "Other…"
+  var FONT_CANDIDATES = ['Arial', 'Atkinson Hyperlegible', 'Calibri', 'Cambria', 'Cantarell', 'Candara',
+    'DejaVu Sans', 'DejaVu Serif', 'Fira Sans', 'Georgia', 'Helvetica Neue', 'IBM Plex Sans', 'Lato',
+    'Liberation Sans', 'Liberation Serif', 'Noto Sans', 'Noto Serif', 'Open Sans', 'Palatino Linotype',
+    'Roboto', 'SF Pro Text', 'Segoe UI', 'Source Sans 3', 'Tahoma', 'Times New Roman', 'Trebuchet MS',
+    'Ubuntu', 'Verdana'];
+  var FONT_OTHER = '__other';
+
+  // Is this family on the computer? Its text must measure differently from at least one
+  // generic fallback. (document.fonts.check() answers true for names it has never seen.)
+  var fontCanvas = null;
+  function fontInstalled(name) {
+    var clean = window.rmFontValue(name).replace(/,$/, '');
+    if (!clean) return false;
+    if (clean.charAt(0) !== '"') return true; // a generic keyword
+    try {
+      fontCanvas = fontCanvas || document.createElement('canvas').getContext('2d');
+      var text = 'mmmmmmmmlliWW0Oo@#Ћж';
+      return ['monospace', 'serif', 'sans-serif'].some(function (base) {
+        fontCanvas.font = '72px ' + base;
+        var plain = fontCanvas.measureText(text).width;
+        fontCanvas.font = '72px ' + clean + ', ' + base;
+        return fontCanvas.measureText(text).width !== plain;
+      });
+    } catch (e) { return true; } // cannot measure: do not claim it is missing
+  }
+
+  function applyFont(kind, name) {
+    var k = FONT_KINDS[kind], value = window.rmFontValue(name);
+    if (value) {
+      document.documentElement.style.setProperty(k.prop, value);
+      store.set(k.key, value.replace(/^"|",?$|,$/g, ''));
+    } else {
+      document.documentElement.style.removeProperty(k.prop);
+      store.del(k.key);
+    }
+  }
+
+  function initFontSettings() {
+    if (!document.body.classList.contains('controller-my') ||
+        !document.body.classList.contains('action-account')) return;
+    if (qs('#rm-fonts')) return; // idempotent
+    var after = qs('#rm-density') || (qs('#pref_comments_sorting') && qs('#pref_comments_sorting').closest('fieldset'));
+    if (!after) return;
+
+    var box = document.createElement('fieldset');
+    box.className = 'box';
+    box.id = 'rm-fonts';
+    var legend = document.createElement('legend');
+    legend.textContent = 'Fonts';
+    box.appendChild(legend);
+
+    var installed = FONT_CANDIDATES.filter(fontInstalled);
+    Object.keys(FONT_KINDS).forEach(function (kind) {
+      var k = FONT_KINDS[kind], current = store.get(k.key) || '';
+      var row = document.createElement('div');
+      row.className = 'rm-font-row';
+      var label = document.createElement('label');
+      label.textContent = k.label;
+      label.htmlFor = 'rm-font-' + kind;
+      var select = document.createElement('select');
+      select.id = 'rm-font-' + kind;
+      var known = [['', k.none], ['system-ui', 'System font']].concat(installed.map(function (n) { return [n, n]; }));
+      known.concat([[FONT_OTHER, 'Other…']]).forEach(function (o) {
+        var opt = document.createElement('option');
+        opt.value = o[0];
+        opt.textContent = o[1];
+        select.appendChild(opt);
+      });
+      var other = document.createElement('input');
+      other.type = 'text';
+      other.maxLength = 64;
+      other.placeholder = 'Name of an installed font';
+      other.setAttribute('aria-label', k.label + ' font name');
+      other.autocomplete = 'off';
+      other.spellcheck = false;
+      var missing = document.createElement('p');
+      missing.className = 'rm-scheme-hint rm-font-missing';
+      missing.setAttribute('aria-live', 'polite');
+
+      var isKnown = known.some(function (o) { return o[0] === current; });
+      select.value = isKnown ? current : FONT_OTHER;
+      other.value = isKnown ? '' : current;
+      var sync = function () {
+        var custom = select.value === FONT_OTHER;
+        var name = custom ? other.value.trim() : select.value;
+        other.hidden = !custom;
+        applyFont(kind, name);
+        missing.textContent = custom && name && !fontInstalled(name) ?
+          '“' + name + '” was not found on this computer — the default is used.' : '';
+      };
+      select.addEventListener('change', function () {
+        sync();
+        if (select.value === FONT_OTHER) other.focus();
+      });
+      var timer = null;
+      other.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(sync, 300);
+      });
+      other.hidden = isKnown;
+      if (!isKnown && !fontInstalled(current)) {
+        missing.textContent = '“' + current + '” was not found on this computer — the default is used.';
+      }
+      [label, select, other].forEach(function (n) { row.appendChild(n); });
+      box.appendChild(row);
+      box.appendChild(missing);
+    });
+
+    var sample = document.createElement('p');
+    sample.className = 'rm-font-sample';
+    sample.setAttribute('aria-hidden', 'true');
+    var head = document.createElement('b');
+    head.textContent = 'Document the deployment runbook';
+    sample.appendChild(head);
+    sample.appendChild(document.createTextNode('The quick brown fox jumps over the lazy dog — čćžšđ ČĆŽŠĐ — Ћирилица — 0123456789'));
+    box.appendChild(sample);
+    var hint = document.createElement('p');
+    hint.className = 'rm-scheme-hint';
+    hint.textContent = 'Uses fonts installed on this computer; nothing is downloaded. Saved in this browser only.';
+    box.appendChild(hint);
+    after.parentNode.insertBefore(box, after.nextSibling);
+  }
+
   /* ── ISSUE FILTERS: SUMMARY WHEN COLLAPSED ───────────────── */
   /* Core's Filters fieldset already collapses (toggleFieldset on its legend). Collapsed,
      it says nothing about what is filtered; this adds a one-line summary that reopens
@@ -1635,6 +1780,7 @@
     initSchemeSettings();
     initSidebarSettings();
     initDensitySettings();
+    initFontSettings();
     initFilterSummary();
     initSplitPreview();
     initLightbox();
