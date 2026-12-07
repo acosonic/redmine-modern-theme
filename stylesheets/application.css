@@ -1426,8 +1426,8 @@ div.tabs-buttons button { background: var(--rm-surface); border: 1px solid var(-
 /* Recent schemes in the account menu */
 #account .dropdown-content .rm-scheme-label { padding: 10px 16px 4px; }
 #account .dropdown-content .rm-scheme-recent { padding: 4px 16px 10px; }
-#account .dropdown-content a.rm-scheme-more { display: block; padding: 8px 16px; border-block-start: 1px solid var(--rm-border); color: var(--rm-link); font-size: .8125rem; }
-#account .dropdown-content a.rm-scheme-more:hover { background: var(--rm-accent-soft); text-decoration: none; }
+#account .dropdown-content .rm-scheme-more { display: block; box-sizing: border-box; inline-size: 100%; block-size: auto; padding: 8px 16px; border: 0; border-block-start: 1px solid var(--rm-border); border-radius: 0; background: none; box-shadow: none; color: var(--rm-link); font: inherit; font-size: .8125rem; text-align: start; cursor: pointer; }
+#account .dropdown-content .rm-scheme-more:hover { background: var(--rm-accent-soft); text-decoration: none; }
 
 .rm-scheme-label {
   padding: .25rem .75rem;
@@ -1512,6 +1512,74 @@ div.tabs-buttons button { background: var(--rm-surface); border: 1px solid var(-
 }
 .rm-scheme-card:hover { border-color: var(--rm-accent);
 }
+/* What the palette does to red / yellow / green / blue, under the preview */
+.rm-gogh-dots { display: flex; gap: 3px; margin-block: 3px 2px; }
+.rm-gogh-dots b { flex: 1; block-size: 4px; border-radius: 2px; }
+#rm-schemes .rm-gogh-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+#rm-schemes .rm-gogh-row .rm-gogh-search { flex: 1 1 220px; }
+
+/* Gogh browser: a panel at the side, so the page it recolours stays in view. From
+   1280px the page moves over instead of being covered; on a phone it is a bottom sheet. */
+#rm-gogh-browser {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  inline-size: min(380px, 100vw);
+  border-inline-start: 1px solid var(--rm-border);
+  background: var(--rm-surface);
+  color: var(--rm-fg);
+  box-shadow: var(--rm-shadow-lg);
+  outline: 0;
+}
+#rm-gogh-browser[hidden] { display: none; }
+.rm-gogh-head { display: flex; align-items: center; gap: 8px; padding: 12px 10px 8px 16px; }
+.rm-gogh-head h2 { flex: 1; margin: 0; padding: 0; border: 0; font-size: 1rem; font-weight: 600; color: var(--rm-fg); }
+#rm-gogh-browser button.rm-gogh-close {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  inline-size: 32px; block-size: 32px; padding: 0;
+  border: 1px solid transparent; border-radius: var(--rm-r); background: none; box-shadow: none; color: var(--rm-fg); cursor: pointer;
+}
+#rm-gogh-browser button.rm-gogh-close:hover { background: color-mix(in srgb, var(--rm-fg) 10%, transparent); }
+.rm-gogh-close::before { content: ''; inline-size: 12px; block-size: 12px; background: currentColor; mask: var(--rm-i-close) center / contain no-repeat; }
+.rm-gogh-tools { display: flex; gap: 8px; padding: 0 16px 8px; }
+.rm-gogh-tools .rm-gogh-search { flex: 1; min-inline-size: 0; block-size: 32px; }
+.rm-gogh-kind { display: inline-flex; flex: none; border: 1px solid var(--rm-border-2); border-radius: var(--rm-r); overflow: hidden; }
+#rm-gogh-browser .rm-gogh-kind button {
+  block-size: 30px; padding: 0 10px; border: 0; border-radius: 0; background: var(--rm-surface); box-shadow: none;
+  color: var(--rm-fg); font: 500 .8125rem/1 var(--rm-font); cursor: pointer;
+}
+#rm-gogh-browser .rm-gogh-kind button + button { border-inline-start: 1px solid var(--rm-border-2); }
+#rm-gogh-browser .rm-gogh-kind button[aria-pressed="true"] { background: var(--rm-accent); color: var(--rm-on-accent); }
+#rm-gogh-browser .rm-gogh-kind button:focus-visible { outline: 2px solid var(--rm-ring); outline-offset: -2px; }
+#rm-gogh-browser .rm-gogh-status { margin: 0; padding: 0 16px 8px; font-size: .75rem; color: var(--rm-muted); }
+.rm-gogh-body { flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; }
+#rm-gogh-browser .rm-scheme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: .5rem; }
+#rm-gogh-browser .rm-scheme-card { overflow: hidden; overflow-wrap: anywhere; }
+.rm-gogh-more { block-size: 1px; }
+.rm-gogh-foot { display: flex; padding: 10px 16px; border-block-start: 1px solid var(--rm-border); }
+.rm-gogh-foot .rm-gogh-undo { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media screen and (min-width: 1280px) {
+  html.rm-gogh-open body { margin-inline-end: 380px; }
+}
+@media (min-width: 600px) {
+  html.rm-gogh-open #rm-mode-toggle { inset-inline-end: 400px; }  /* beside the panel, not under it */
+}
+@media (max-width: 599px) {
+  #rm-gogh-browser {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: 58dvh;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--rm-border);
+    border-radius: var(--rm-r-md) var(--rm-r-md) 0 0;
+  }
+  html.rm-gogh-open body { padding-block-end: 58dvh; }
+}
+@media print { html.rm-gogh-open body { padding-block-end: 0; } }
 .rm-scheme-card[aria-checked="true"] { border-color: var(--rm-accent); box-shadow: 0 0 0 2px var(--rm-ring); font-weight: 600;
 }
 .rm-scheme-preview {
@@ -1993,6 +2061,7 @@ input.autocomplete:not(.ajax-loading, .drdn-content input) {
 @media print {
   #top-menu, #header, #main-menu, #sidebar, #footer, #content > .contextual, .contextual,
   .other-formats, #sidebar-switch-panel, #rm-mode-toggle, #rm-toast-container, dialog.rm-lightbox,
+  #rm-gogh-browser,
   .rm-split-tab, .next-prev-links, #query_form p.buttons, .copy-pre-content-link, .reaction,
   table.list :is(th, td):is(.checkbox, .buttons) { display: none; }
   body, #main, #content { background: var(--rm-surface); }

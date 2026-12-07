@@ -246,6 +246,7 @@
     qsa('.rm-gogh-results [data-gogh-name]').forEach(function (b) {
       b.setAttribute('aria-checked', scheme.gogh && scheme.gogh.name === b.getAttribute('data-gogh-name') ? 'true' : 'false');
     });
+    if (goghBrowser) goghBrowser.sync();
   }
 
   /* Gogh palette → --s-* values. Mirrors src/gen-schemes.py (same surfaces as CSS
@@ -404,6 +405,15 @@
       more.textContent = 'All colour schemes…';
       panel.appendChild(more);
     }
+    var browse = document.createElement('button');
+    browse.type = 'button';
+    browse.className = 'rm-scheme-more';
+    browse.textContent = 'Browse Gogh schemes…';
+    browse.addEventListener('click', function () {
+      panel.classList.add('hidden');   // core's dropdown only closes on a click outside it
+      goghBrowserOpen(qs('#account .dropdown-trigger'));
+    });
+    panel.appendChild(browse);
   }
 
   function schemePreview(swatch) {
@@ -457,6 +467,33 @@
     }
   }
 
+  // One palette as a card. The colours are the ones buildGoghScheme would apply, not the
+  // raw palette, so the card and the result of clicking it agree.
+  function goghCard(r, cur) {
+    var built = buildGoghScheme(r, 5);
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'rm-scheme-card';
+    card.title = r[0] + (r[1] ? ' (dark)' : ' (light)') +
+      (built.strong ? ' — low contrast, colours changed noticeably' : '');
+    card.setAttribute('role', 'radio');
+    card.setAttribute('data-gogh-name', r[0]);
+    card.setAttribute('aria-checked', currentSchemeId() === GOGH_ID && cur && cur.name === r[0] ? 'true' : 'false');
+    card.appendChild(schemePreview(built.swatch));
+    var dots = document.createElement('span');
+    dots.className = 'rm-gogh-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    ['--s-red', '--s-yellow', '--s-green', '--s-blue'].forEach(function (k) {
+      var d = document.createElement('b');
+      d.style.background = built.vars[k];
+      dots.appendChild(d);
+    });
+    card.appendChild(dots);
+    card.appendChild(document.createTextNode(r[0]));
+    card.addEventListener('click', function () { applyGoghScheme(r, 5); });
+    return card;
+  }
+
   function goghSearch() {
     var wrap = document.createElement('div');
     wrap.className = 'rm-gogh';
@@ -477,7 +514,16 @@
     results.className = 'rm-scheme-grid rm-gogh-results';
     results.setAttribute('role', 'radiogroup');
     results.setAttribute('aria-label', 'Matching Gogh schemes');
-    [head, current, input, status, results].forEach(function (n) { wrap.appendChild(n); });
+    var row = document.createElement('div');
+    row.className = 'rm-gogh-row';
+    var browse = document.createElement('button');
+    browse.type = 'button';
+    browse.className = 'rm-gogh-browse';
+    browse.textContent = 'Browse all…';
+    browse.addEventListener('click', function () { goghBrowserOpen(browse); });
+    row.appendChild(input);
+    row.appendChild(browse);
+    [head, current, row, status, results].forEach(function (n) { wrap.appendChild(n); });
     renderGoghCurrent(current);
 
     var timer = null;
@@ -493,20 +539,7 @@
           results.innerHTML = '';
           var hits = rows.filter(function (r) { return r[0].toLowerCase().indexOf(q) !== -1; });
           var cur = goghScheme();
-          hits.slice(0, 24).forEach(function (r) {
-            var built = buildGoghScheme(r, 5);
-            var card = document.createElement('button');
-            card.type = 'button';
-            card.className = 'rm-scheme-card';
-            card.title = r[0] + (r[1] ? ' (dark)' : ' (light)');
-            card.setAttribute('role', 'radio');
-            card.setAttribute('data-gogh-name', r[0]);
-            card.setAttribute('aria-checked', currentSchemeId() === GOGH_ID && cur && cur.name === r[0] ? 'true' : 'false');
-            card.appendChild(schemePreview(built.swatch));
-            card.appendChild(document.createTextNode(r[0]));
-            card.addEventListener('click', function () { applyGoghScheme(r, 5); });
-            results.appendChild(card);
-          });
+          hits.slice(0, 24).forEach(function (r) { results.appendChild(goghCard(r, cur)); });
           status.textContent = hits.length === 0 ? 'No scheme matches “' + input.value.trim() + '”.' :
             hits.length > 24 ? 'Showing 24 of ' + hits.length + ' matches — type more to narrow it down.' :
             hits.length + (hits.length === 1 ? ' match.' : ' matches.');
@@ -516,6 +549,196 @@
       }, 150);
     });
     return wrap;
+  }
+
+  /* ── GOGH BROWSER: EVERY PALETTE, SCROLL AND CLICK ───────── */
+  /* A panel at the side, not a modal: the page stays in view, so each click shows what
+     the palette does to it. Opened from the account menu (any page) and from My account.
+     The grid is one radio group: Tab reaches it once, the arrow keys move and apply.
+     Cards are added GOGH_CHUNK at a time as the list is scrolled. */
+  var GOGH_CHUNK = 120;
+  var goghBrowser = null;
+
+  function goghBrowserBuild() {
+    var mk = function (tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      if (tag === 'button') e.type = 'button';
+      return e;
+    };
+    var el = mk('div');
+    el.id = 'rm-gogh-browser';
+    el.hidden = true;
+    el.tabIndex = -1;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-labelledby', 'rm-gogh-browser-title');
+
+    var head = mk('div', 'rm-gogh-head');
+    var title = mk('h2', '', 'Gogh colour schemes');
+    title.id = 'rm-gogh-browser-title';
+    var close = mk('button', 'rm-gogh-close');
+    close.setAttribute('aria-label', 'Close');
+    close.title = 'Close';
+    head.appendChild(title);
+    head.appendChild(close);
+
+    var tools = mk('div', 'rm-gogh-tools');
+    var input = mk('input', 'rm-gogh-search');
+    input.type = 'search';
+    input.placeholder = 'Filter by name…';
+    input.setAttribute('aria-label', 'Filter Gogh colour schemes by name');
+    var kinds = mk('div', 'rm-gogh-kind');
+    kinds.setAttribute('role', 'group');
+    kinds.setAttribute('aria-label', 'Show');
+    var kindButtons = [['dark', 'Dark'], ['light', 'Light'], ['all', 'All']].map(function (k) {
+      var b = mk('button', '', k[1]);
+      b.setAttribute('data-kind', k[0]);
+      kinds.appendChild(b);
+      return b;
+    });
+    tools.appendChild(input);
+    tools.appendChild(kinds);
+
+    var status = mk('p', 'rm-gogh-status');
+    status.setAttribute('aria-live', 'polite');
+    var body = mk('div', 'rm-gogh-body');
+    var grid = mk('div', 'rm-scheme-grid rm-gogh-results');
+    grid.setAttribute('role', 'radiogroup');
+    grid.setAttribute('aria-label', 'Gogh colour schemes');
+    var sentinel = mk('div', 'rm-gogh-more');
+    body.appendChild(grid);
+    body.appendChild(sentinel);
+
+    var foot = mk('div', 'rm-gogh-foot');
+    var undo = mk('button', 'rm-gogh-undo');
+    foot.appendChild(undo);
+    [head, tools, status, body, foot].forEach(function (n) { el.appendChild(n); });
+    document.body.appendChild(el);
+
+    var b = { el: el, input: input, rows: null, list: [], shown: 0, kind: 'dark', before: null, opener: null };
+
+    var cards = function () { return qsa('.rm-scheme-card', grid); };
+    // Exactly one card is in the tab order: the chosen one, or the first.
+    var rove = function (card) {
+      cards().forEach(function (c) { c.tabIndex = c === card ? 0 : -1; });
+    };
+    var more = function () {
+      var cur = goghScheme();
+      b.list.slice(b.shown, b.shown + GOGH_CHUNK).forEach(function (r) {
+        var card = goghCard(r, cur);
+        card.tabIndex = -1;
+        grid.appendChild(card);
+      });
+      b.shown = Math.min(b.list.length, b.shown + GOGH_CHUNK);
+      if (!qs('.rm-scheme-card[tabindex="0"]', grid)) {
+        rove(qs('.rm-scheme-card[aria-checked="true"]', grid) || cards()[0]);
+      }
+    };
+    b.refresh = function () {
+      if (!b.rows) return;
+      var q = input.value.trim().toLowerCase();
+      b.list = b.rows.filter(function (r) {
+        return (b.kind === 'all' || !!r[1] === (b.kind === 'dark')) && (!q || r[0].toLowerCase().indexOf(q) !== -1);
+      });
+      grid.innerHTML = '';
+      b.shown = 0;
+      body.scrollTop = 0;
+      more();
+      var what = b.kind === 'all' ? '' : b.kind + ' ';
+      status.textContent = !b.list.length ? 'No ' + what + 'scheme matches “' + input.value.trim() + '”.' :
+        b.list.length + ' ' + what + (b.list.length === 1 ? 'scheme' : 'schemes') + (q ? ' match.' : '. Click one to try it.');
+      kindButtons.forEach(function (k) {
+        k.setAttribute('aria-pressed', k.getAttribute('data-kind') === b.kind ? 'true' : 'false');
+      });
+    };
+    // Called after every applyScheme: the way back is offered once something changed
+    b.sync = function () {
+      if (!b.before) return;
+      var cur = findScheme(currentSchemeId()) || SCHEMES[0];
+      var same = cur.id === b.before.id && isDark() === b.before.dark &&
+        (cur.id !== GOGH_ID || store.get('rm-scheme-gogh') === b.before.gogh);
+      undo.disabled = same;
+      undo.textContent = 'Back to ' + b.before.name;
+    };
+
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && b.shown < b.list.length) more();
+      }, { root: body, rootMargin: '400px' }).observe(sentinel);
+    } else {
+      GOGH_CHUNK = 5000; // no observer: everything at once
+    }
+
+    var timer = null;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(b.refresh, 150);
+    });
+    kinds.addEventListener('click', function (e) {
+      var k = e.target.closest('button[data-kind]');
+      if (!k) return;
+      b.kind = k.getAttribute('data-kind');
+      b.refresh();
+    });
+    grid.addEventListener('focusin', function (e) {
+      var card = e.target.closest('.rm-scheme-card');
+      if (card) rove(card);
+    });
+    grid.addEventListener('keydown', function (e) {
+      var step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 'row', ArrowUp: '-row' }[e.key];
+      var list = cards(), at = list.indexOf(document.activeElement);
+      if (!step || at === -1) return;
+      e.preventDefault();
+      var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length || 1;
+      if (document.documentElement.dir === 'rtl' && typeof step === 'number') step = -step;
+      var to = at + (step === 'row' ? cols : step === '-row' ? -cols : step);
+      if (to >= list.length && b.shown < b.list.length) { more(); list = cards(); }
+      if (to < 0 || to >= list.length) return;
+      list[to].focus();
+      list[to].click();
+    });
+    undo.addEventListener('click', function () {
+      var was = b.before;
+      if (was.gogh) { try { store.set('rm-scheme-gogh', was.gogh); } catch (e) {} }
+      setMode(was.dark);
+      applyScheme(was.id);
+    });
+    close.addEventListener('click', goghBrowserClose);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.stopPropagation(); goghBrowserClose(); }
+    });
+    return b;
+  }
+
+  function goghBrowserOpen(opener) {
+    if (!schemesSupported()) return;
+    var b = goghBrowser || (goghBrowser = goghBrowserBuild());
+    var cur = findScheme(currentSchemeId()) || SCHEMES[0];
+    b.opener = opener || null;
+    b.before = { id: cur.id, name: cur.name, dark: isDark(), gogh: cur.id === GOGH_ID ? store.get('rm-scheme-gogh') : null };
+    b.kind = isDark() ? 'dark' : 'light';
+    b.el.hidden = false;
+    document.documentElement.classList.add('rm-gogh-open');
+    b.sync();
+    b.el.focus();
+    if (b.rows) { b.refresh(); return; }
+    var status = qs('.rm-gogh-status', b.el);
+    status.textContent = 'Loading…';
+    loadGoghPalettes().then(function (rows) {
+      b.rows = rows;
+      b.refresh();
+    }, function () {
+      status.textContent = 'Could not load the Gogh palettes.';
+    });
+  }
+
+  function goghBrowserClose() {
+    var b = goghBrowser;
+    if (!b || b.el.hidden) return;
+    b.el.hidden = true;
+    document.documentElement.classList.remove('rm-gogh-open');
+    if (b.opener && document.contains(b.opener)) b.opener.focus();
   }
 
   // My account: sidebar on the left (default) or right — desktop only, per browser
