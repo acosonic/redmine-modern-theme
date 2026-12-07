@@ -7,9 +7,10 @@ silently undone, and what is still open.**
 
 ## State at handoff
 
-**Update 2026-12-07.** `main` is clean and pushed. Latest release **`v1.4.0`** (tag on
-`64e2f32`: the Gogh browser, the My account `.splitcontent` fix, the static preview link;
-`redmine-7` got the same as `v2.0.0-beta.5`). Before it **`v1.3.0`** (tag on
+**Update 2026-12-07.** `main` is clean and pushed. Latest release **`v1.5.0`** (tag on
+`d9f9203`: the Fonts setting; `redmine-7` got the same as `v2.0.0-beta.6`). Before it
+**`v1.4.0`** (tag on `64e2f32`: the Gogh browser, the My account `.splitcontent` fix, the
+static preview link; `v2.0.0-beta.5`), **`v1.3.0`** (tag on
 `7132ac8`: the issue subject as the page heading; `v2.0.0-beta.4`), **`v1.2.0`** (tag on `a87ba6c`: the five Klar items, see "From
 the Klar theme"; `v2.0.0-beta.3`) and **`v1.1.0`** (tag on
 `74e5dee`, marked Latest) carries the UX brief below plus everything since `v1.0.0`; the
@@ -22,7 +23,7 @@ login 200 after ~8 s, the served `application-*.css` and `theme-*.js` contain th
 rules and functions. Nobody has looked at it logged in yet (2FA) — the UX brief is
 still unseen there with the plugins (see the UX brief section), and so are the Gogh
 browser, the My account fix and the Fonts setting. Redmine 7 lives on the `redmine-7`
-branch (`v2.0.0-beta.5`); the branches are never merged, a fix wanted on both is
+branch (`v2.0.0-beta.6`); the branches are never merged, a fix wanted on both is
 written twice. A static, click-through copy of this branch is public at
 <https://acosonic.github.io/redmine-modern-theme/6/> (branch `gh-pages`, generated; see
 "Static preview"), last regenerated 2026-12-07 from `4766637`'s theme code.
