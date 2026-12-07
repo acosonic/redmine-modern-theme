@@ -6,6 +6,9 @@ A clean, modern UI theme for **Redmine 7** with dark mode, 27 colour schemes (pl
 > This is the `redmine-7` branch, written from scratch for Redmine 7.
 > For Redmine 6 use the [`main`](https://github.com/acosonic/redmine-modern-theme/tree/main) branch.
 
+**[Try it in your browser →](https://acosonic.github.io/redmine-modern-theme/7/)** — a static, click-through
+preview with made-up data (nothing is saved; filters and forms are switched off).
+
 | Light | Dark |
 |---|---|
 | ![Issue list, light](screenshots/light-issues.png) | ![Issue list, dark](screenshots/dark-issues.png) |
