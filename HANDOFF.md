@@ -26,7 +26,7 @@ browser, the My account fix and the Fonts setting. Redmine 7 lives on the `redmi
 branch (`v2.0.0-beta.6`); the branches are never merged, a fix wanted on both is
 written twice. A static, click-through copy of this branch is public at
 <https://acosonic.github.io/redmine-modern-theme/6/> (branch `gh-pages`, generated; see
-"Static preview"), last regenerated 2026-12-07 from `4766637`'s theme code.
+"Static preview"), last regenerated 2026-12-07 from `de0ab00`'s theme code (it has the Fonts box).
 
 On the second machine `main` is a worktree of the `redmine-7` clone, in
 `/home/aco/posao/redmine6/themes/modern-redmine-theme`; `gh-pages` is a third worktree in
@@ -451,9 +451,13 @@ The link is in the README.
    does — to be deleted there once the theme is pulled.
 9. **The static preview does not update itself** — regenerate and push `gh-pages` after a
    visible change (tool and commands on the `redmine-7` branch).
-10. **Ask the user to look at production logged in**: My account at full width, "Browse
-    Gogh schemes…" in the account menu, and the Agile / Checklists / DMSF pages with the
+10. **Ask the user to look at production logged in**: My account at full width, the Fonts
+    box there (the list depends on the fonts on *their* computer), "Browse Gogh schemes…"
+    in the account menu, and the Agile / Checklists / DMSF pages with the
     2026-12 changes. Nothing since the UX brief has been seen there behind the login.
+11. **README** was brought up to date on 2026-12-07 (Gogh browser, fonts, a site-wide font
+    override under "Customise colours"). The Redmine 7 note at the top no longer names a
+    beta number — it points at the releases page, so it does not go stale.
 
 ## Testing without the plugins installed locally
 

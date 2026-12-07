@@ -2,7 +2,7 @@
 
 A clean, modern UI theme for Redmine 6 with dark mode, 27 colour schemes (plus any of ~1,250 Gogh palettes), collapsible sidebar, and design tokens.
 
-> **Redmine 7?** Use the [`redmine-7`](https://github.com/acosonic/redmine-modern-theme/tree/redmine-7) branch — a rewrite for Redmine 7, currently in beta ([v2.0.0-beta.1](https://github.com/acosonic/redmine-modern-theme/releases/tag/v2.0.0-beta.1)):
+> **Redmine 7?** Use the [`redmine-7`](https://github.com/acosonic/redmine-modern-theme/tree/redmine-7) branch — a rewrite for Redmine 7, currently in beta (see the `v2.0.0-beta.N` [releases](https://github.com/acosonic/redmine-modern-theme/releases)):
 > `git clone -b redmine-7 https://github.com/acosonic/redmine-modern-theme`
 > This branch (`main`, v1.x) is for **Redmine 6**.
 
@@ -61,6 +61,7 @@ rm -rf /path/to/redmine/themes/modern-redmine-theme
 
 - Dark / light mode toggle (persisted per browser, no flash on load) — remembers your colour scheme for each mode, so it switches between your dark and your light scheme
 - 27 colour schemes from [Gogh](https://github.com/Gogh-Co/Gogh) — Dracula, Nord, Gruvbox, Catppuccin, Rosé Pine, Tokyo Night, Solarized Light, GitHub and more, each contrast-checked to WCAG AA. Pick one on **My account**; the four you used last sit in the account menu. Or search **all ~1,250 Gogh palettes** by name and pick an accent; any palette is adjusted in the browser until it passes WCAG AA, and you are told when that changed it noticeably. Saved per browser, needs a browser with CSS `color-mix()`
+- **Browse Gogh schemes…** in the account menu opens every palette in a panel at the side: the page stays in view and changes with each click (a bottom sheet on a phone). Dark / Light / All, filter by name, arrow keys, and a way back to what you had
 - Collapsible sidebar on the left or the right — pick the side on **My account** (desktop; on mobile it opens from the left). Both settings are persisted per browser
 - Gradient top bar and project tab bar on desktop, following the palette
 - Priority arrows (⇈ ↑ = ↓ ⇊) in issue lists and on the issue page, and a colour dot per tracker (the colour is stable per tracker id, it carries no meaning)
@@ -73,7 +74,7 @@ rm -rf /path/to/redmine/themes/modern-redmine-theme
 - Toast notifications, collapsible issue sections
 - Works on phones — below 899px: hamburger menu, sidebar as an overlay, stacked forms, larger tap targets, no sideways page scrolling (see [Mobile](#mobile))
 - Properly styled jQuery UI modals (watchers, etc.) with full-page overlay; a dialog never outgrows the window — the title stays and the content scrolls
-- Fonts: pick the **interface** font and a separate **headings** font on **My account**, from the fonts installed on your computer (nothing is downloaded); a font that is missing on another machine simply falls back to the default
+- Fonts: pick the **interface** font and a separate **headings** font on **My account**, from the fonts installed on your computer — nothing is downloaded. A font that is missing on another machine falls back to the default. Saved per browser
 - Density: **Comfortable** (default) or **Compact** on **My account** — Compact tightens rows in lists and the issue history on desktop; text size stays the same
 - Collapsed issue filters say what is filtered — `Status: open · Assignee: << me >>` — and the line reopens them; open or collapsed is remembered
 - **Side by side** in every text editor: the text next to Redmine's own rendered preview, refreshed after a pause in typing; stacked on a phone
@@ -209,6 +210,13 @@ Open `stylesheets/application.css` and edit the tokens near the top of `:root`:
 
 Dark-mode overrides live in the `html.dark-mode { … }` block directly below.
 
+Colour schemes, fonts, density and the sidebar side are each user's own choice, kept in their browser. To change the font **for everyone**, edit the two font tokens in the same block; the font has to be installed on the users' computers or loaded by your own stylesheet:
+
+```css
+--font-sans:    'IBM Plex Sans', system-ui, sans-serif;  /* interface (default: Inter) */
+--font-heading: Georgia, serif;                         /* headings (default: Redmine's Noto Sans) */
+```
+
 ### Compatibility
 
 Tested on Redmine 6.x with Propshaft asset pipeline.
@@ -233,7 +241,7 @@ The CSS starts with `@import url('../../application.css')` which pulls in Redmin
 | [jQuery UI](https://jqueryui.com/) | Dialog/modal system (bundled with Redmine) |
 | [Redmine 6 Theme API](https://www.redmine.org/projects/redmine/wiki/Theme_Development) | `heads_for_theme`, `stylesheet_link_tag` override |
 | [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) | Design token system |
-| [Puppeteer](https://pptr.dev/) | Screenshot automation for README images — `src/screenshots.mjs`, run against a local Redmine with seed data |
+| [Puppeteer](https://pptr.dev/) | Screenshot automation for README images, and the static [preview](https://acosonic.github.io/redmine-modern-theme/6/) — the newer tools are in `src/` on the `redmine-7` branch (`shot.mjs`, `snapshot.mjs`), run against a local Redmine with seed data |
 | [Tailwind CSS](https://tailwindcss.com/) | Design token methodology and spacing/colour scale inspiration |
 | [redmine-shadcn-theme](https://github.com/techolve/redmine-shadcn-theme) | Gantt and calendar design and the Gantt row/width script, adapted from it (MIT, © 2026 Techolve), which follows [ReUI](https://reui.io/)'s Gantt and Event Calendar |
 | [Klar](https://github.com/stbt-de/redmine-klar-theme) | Long press on a list row, leaving out what the query fixes for every row, closing the row menu when a dialog opens — adapted from it (MIT, © 2026 Tim Binder) |
