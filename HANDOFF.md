@@ -426,15 +426,15 @@ The link is in the README.
    Gantt on production: relation lines after collapsing/expanding a branch were only
    verified locally (three test relations) — check on a real project if anyone reports
    misplaced arrows.
+8. **`redmine.nsinfo.co.rs`** (JKP Informatika) runs this theme too, but we have no
+   access. It needs a pull to get the My account fix (`4766637`) — tell the user. It is updated by the user / another AI instance with `git pull` + restart.
+   It has a temporary View Customize rule #1 (`/keys`, CSS) doing what `392503f` now
+   does — to be deleted there once the theme is pulled.
 9. **The static preview does not update itself** — regenerate and push `gh-pages` after a
    visible change (tool and commands on the `redmine-7` branch).
 10. **Ask the user to look at production logged in**: My account at full width, "Browse
     Gogh schemes…" in the account menu, and the Agile / Checklists / DMSF pages with the
     2026-12 changes. Nothing since the UX brief has been seen there behind the login.
-8. **`redmine.nsinfo.co.rs`** (JKP Informatika) runs this theme too, but we have no
-   access. It needs a pull to get the My account fix (`4766637`) — tell the user. It is updated by the user / another AI instance with `git pull` + restart.
-   It has a temporary View Customize rule #1 (`/keys`, CSS) doing what `392503f` now
-   does — to be deleted there once the theme is pulled.
 
 ## Testing without the plugins installed locally
 
