@@ -1,6 +1,6 @@
 # Handoff — Modern Redmine Theme, branch `redmine-7`
 
-Written 2026-11-12. Read `CLAUDE.md` first (architecture, traps, local setup, tools).
+Written 2026-11-12, last updated 2026-12-07. Read `CLAUDE.md` first (architecture, traps, local setup, tools).
 This file holds the state, what was verified and how, decisions, and what is open.
 The Redmine 6 history (production hosts, plugin audits, earlier decisions) is in
 `HANDOFF.md` on `main` — still the reference for the 6.x theme and for the servers.
@@ -15,14 +15,20 @@ Klar items below; `v1.2.0` on `main`), `v2.0.0-beta.2` (2026-12-02, the UX brief
 commits only add README screenshots). `main` keeps `v1.x` for Redmine 6; the same
 UX brief was ported there by hand and released as `v1.1.0` on 2026-12-03 — the branches
 are never merged, a fix wanted on both is written twice.
-**Not deployed anywhere.** Started from
+**Not deployed on any Redmine.** Started from
 `main` at `346823f`; the first commit removes the Redmine 6 stylesheet and script.
-No production server runs Redmine 7 yet.
+No production server runs Redmine 7 yet. The only public copy of this branch at work is
+the static preview, <https://acosonic.github.io/redmine-modern-theme/7/> (see "Static
+preview"), last regenerated 2026-12-07 from `c0ecffd`'s theme code.
 
-Size: `application.css` ~1,670 lines (145 of them font faces), `schemes.css` ~200,
-`theme.js` ~860 (most of it the Gogh search and scheme picker, carried over unchanged).
-The Redmine 6 theme was 4,352 + 1,238 lines with 2,195 `!important`; this one has 13,
-all in `@layer force` plus one for an inline style.
+State on 2026-12-07: working tree clean, `redmine-7` level with `origin`. Three branches
+on GitHub: `main` (Redmine 6), `redmine-7`, `gh-pages` (generated). On this machine
+`gh-pages` is checked out as a worktree in `/home/aco/posao/redmine7/tmp/theme-pages` and
+`main` in `/home/aco/posao/redmine6/themes/modern-redmine-theme`.
+
+Size (2026-12-07): `application.css` ~2,080 lines (145 of them font faces), `schemes.css`
+~200, `theme.js` ~1,660. The Redmine 6 theme has ~4,750 + ~2,050 lines with ~2,160
+`!important`; this one has about a dozen declarations, all in `@layer force` (section 21).
 
 ## What is done
 
@@ -40,6 +46,9 @@ all in `@layer force` plus one for an inline style.
 | Context menu, jQuery UI dialog, tooltips, @mention list | done |
 | Gantt palette, calendar (core's layout, theme colours) | done |
 | Phones: core's header + flyout in theme colours | done, first pass |
+| UX brief, the five Klar items, issue subject as heading | done (sections below) |
+| Gogh browser: every palette in a side panel | done 2026-12-07 (section below) |
+| Static preview on GitHub Pages, both branches | live; regenerate by hand after a visible change |
 
 ## Verified (2026-11-12, Chrome 142, local Redmine 7.0.3)
 
@@ -262,9 +271,11 @@ saving anything; other projects have their overview only. Not checked: Firefox a
    reproduces the copied blocks (output format changed only in indentation).
 5. **Selected state of scheme cards / side options** and the Gogh search UI were ported
    mechanically (old `--c-*` tokens renamed); looked at once in dark mode, not polished.
+   `.rm-scheme-card` still has no base rule of its own on this branch — it is drawn by the
+   generic button rule; the Gogh browser only adds `overflow` to it.
 6. **i18n** — every string the theme adds is English ("Colour scheme", "Sidebar
    position", …), as on 6.x.
-7. **README screenshots** — twenty-seven, regenerated with `node src/shot.mjs screenshots …`
+7. **README screenshots** — twenty-eight, regenerated with `node src/shot.mjs screenshots …`
    (the 6.x README had 43). Regenerate the affected ones after a visible change. The
    seven added on 2026-12-02 (`light-issues-compact`, `light-density-setting`,
    `light-editor-split`, `light-dialog`, `dark-lightbox`, `mobile-light-issues`,
@@ -275,9 +286,21 @@ saving anything; other projects have their overview only. Not checked: Firefox a
    attachments (`gantt-chart.png` is the one in the lightbox shot) plus `deploy.log`.
    Release notes embed images by raw URL pinned to a commit SHA — after replacing a
    screenshot, update the SHA in the release body (`gh release edit … --notes-file`).
+   The two Gogh browser shots (`dark-gogh-browser`, `mobile-gogh-browser`, 2026-12-07)
+   need a `PROBE` that opens the panel (click `#account .dropdown-trigger`, then the last
+   `button.rm-scheme-more`; on a phone click `.rm-gogh-browse` on `/my/account`), types
+   in the filter and clicks a card by its `data-gogh-name`.
 8. Core throws nothing new, but watch the console on issue pages after core upgrades:
-   `theme.js` reads core ids (`#account .dropdown-content`, `#pref_comments_sorting`,
-   `#issue_tree`, `#relations`, `#sidebar-wrapper`).
+   `theme.js` reads core ids (`#account .dropdown-content`, `#account .dropdown-trigger`,
+   `#pref_comments_sorting`, `#issue_tree`, `#relations`, `#sidebar-wrapper`).
+9. **The static preview does not update itself.** After a visible change on either branch,
+   regenerate and push `gh-pages` (commands in "Static preview"). It also needs both local
+   Redmines running with the seed data — a different database gives a different site.
+10. **Gogh browser, not done:** on a phone it opens only from My account (the account menu
+    is in core's flyout there, without the theme's entries); no "favourites"; the list is
+    alphabetical only. None of this was asked for.
+11. **Never looked at outside Chrome 142:** the Gogh browser, the static preview, print,
+    and the long press on a real phone. The user has not reported on any of them yet.
 
 ## Mistakes made while writing this, and the rule from each
 
@@ -292,3 +315,11 @@ saving anything; other projects have their overview only. Not checked: Firefox a
   restyles belongs inside `@media (min-width: 900px)` here.
 - **`MODE=dark` alone did not switch the page** once `theme.js` existed — the stored
   choice wins. → drive modes with `LS='{"rm-dark":"1"}'`.
+- **(2026-12-03/07) A fix to the static preview broke something else and stayed live for
+  four days.** The palette search could not find its data file; the fix rewrote every
+  `url()` in a custom property and 404ed the editor toolbar icons on three pages. After
+  the fix only the search was checked on the live site. → after *any* change to
+  `snapshot.mjs`, run `preview-check.mjs` over every page before pushing `gh-pages`.
+- **(2026-12-07) Probes written for one page reported a wrong palette name and "false".**
+  Gogh names are not what one expects ("TokyoNight", not "Tokyo Night"). → have the probe
+  return whether it found its target, and read that before trusting the screenshot.
