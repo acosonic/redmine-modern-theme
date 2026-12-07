@@ -204,6 +204,35 @@ Verified in Chrome 142 on local Redmine 7.0.3: account menu and My account, ligh
 opener), `bodyOverflow` 0, contrast probe clean with the panel open. Not checked: Firefox,
 Safari, a real phone, a screen reader, RTL (the arrow keys are mirrored in code only).
 
+## Fonts — 2026-12-07 (same on `main`)
+
+My account → Fonts: the interface font and a separate headings font, **from the fonts
+installed on the computer only** (the user's choice: nothing downloaded, no bundled
+families, no Google Fonts). Code font and text size were offered and not wanted.
+
+- CSS: `--rm-font: var(--rm-font-pick,) 'Inter', …` and
+  `--rm-font-heading: var(--rm-heading-pick,) var(--rm-font)`; `h1…h6, .ui-dialog-title`
+  use the second. The pick is *in front of* the stack, so a font missing on another
+  computer changes nothing. With no pick the computed fonts and sizes are identical to
+  before (measured on issue list, issue, My account at 1440px and on a phone).
+- JS: `initFontSettings`, `applyFont`, `fontInstalled` in `theme.js`; the early script sets
+  the two properties before the first paint. `window.rmFontValue` cleans the name (no
+  quotes, backslashes, `; { } < >`, 64 chars) — it is user input that ends up in CSS.
+- `fontInstalled` measures text on a canvas against three generic fallbacks;
+  `document.fonts.check()` says yes to names it has never seen. The select offers only
+  the entries of `FONT_CANDIDATES` found that way; "Other…" takes any name and says so
+  when it is not found.
+- Per browser (`localStorage`), like schemes. There is no site-wide default for all
+  users; whoever wants one edits the `--rm-font` line.
+
+Verified in Chrome 142 on local Redmine 7.0.3 (Linux fonts): picks apply and persist,
+set before `DOMContentLoaded`, a hostile name does not break the page, and with Verdana
++ DejaVu Serif there is no overflow on a phone or at 1280px on issue list / show / edit /
+new, My account, project settings, Gantt, calendar. Not checked: Windows and macOS (other
+fonts are installed there), Firefox, Safari — Safari and Firefox with fingerprinting
+protection may hide installed fonts from the canvas test, in which case the list is
+short and "Other…" still works.
+
 ## Static preview (GitHub Pages) — 2026-12-03
 
 <https://acosonic.github.io/redmine-modern-theme/> — landing page, `7/` (this branch) and

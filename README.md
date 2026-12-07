@@ -50,6 +50,7 @@ had the general treatment. Reports and screenshots are welcome in the
   account menu. Or search **all ~1,250 Gogh palettes** by name and pick an accent.
 - Sidebar on the left (default) or the right — choose on **My account**; collapse it with
   Redmine's own button.
+- Fonts: pick the **interface** font and a separate **headings** font on **My account**, from the fonts installed on your computer (nothing is downloaded); a font that is missing on another machine simply falls back to the default
 - Density: **Comfortable** (default) or **Compact** on **My account** — Compact tightens
   rows in lists and the issue history on desktop; text size stays the same. Saved per browser.
 - Collapsed issue filters say what is filtered — `Status: open · Assignee: << me >>` —
@@ -153,6 +154,10 @@ All taken on Redmine 7.0.3 with the theme's test data.
 | Compact density, collapsed filters with a summary | Density on My account |
 |---|---|
 | ![Compact issue list with filter summary](screenshots/light-issues-compact.png) | ![Density setting](screenshots/light-density-setting.png) |
+
+| Fonts on My account (here Georgia with Ubuntu headings) |
+|---|
+| ![Fonts setting](screenshots/light-fonts-setting.png) |
 
 | Editor: text and preview side by side | Attachment enlarged in place |
 |---|---|
