@@ -1,6 +1,6 @@
 # Handoff — Modern Redmine Theme
 
-Written 2026-09-03, last updated 2026-11-12. Read `CLAUDE.md` first — it holds the durable project context
+Written 2026-09-03, last updated 2026-12-07. Read `CLAUDE.md` first — it holds the durable project context
 (local server, Propshaft gotchas, code conventions). **This file holds what that one
 does not: how to actually verify a visual change, decisions that must not be
 silently undone, and what is still open.**
@@ -19,9 +19,16 @@ rollback `3c85c00`, which has the Klar items and the issue heading; before those
 before the Klar items `99782c1`, before the UX brief `91e3010`): pull, restart,
 login 200 after ~8 s, the served `application-*.css` and `theme-*.js` contain the new
 rules and functions. Nobody has looked at it logged in yet (2FA) — the UX brief is
-still unseen there with the plugins (see the UX brief section). Redmine 7 lives on the `redmine-7`
-branch (`v2.0.0-beta.2`); the branches are never merged, a fix wanted on both is
-written twice.
+still unseen there with the plugins (see the UX brief section), and so are the Gogh
+browser and the My account fix. Redmine 7 lives on the `redmine-7`
+branch (`v2.0.0-beta.5`); the branches are never merged, a fix wanted on both is
+written twice. A static, click-through copy of this branch is public at
+<https://acosonic.github.io/redmine-modern-theme/6/> (branch `gh-pages`, generated; see
+"Static preview"), last regenerated 2026-12-07 from `4766637`'s theme code.
+
+On the second machine `main` is a worktree of the `redmine-7` clone, in
+`/home/aco/posao/redmine6/themes/modern-redmine-theme`; `gh-pages` is a third worktree in
+`/home/aco/posao/redmine7/tmp/theme-pages`.
 
 The seven screenshots added for `v1.1.0` (`light-issues-compact`,
 `light-density-setting`, `light-editor-split`, `light-dialog`, `dark-lightbox`,
@@ -347,6 +354,12 @@ The link is in the README.
 - Redmine core throws two JS errors on issue pages, unrelated to the theme:
   `Failed to resolve module specifier "application"` and an invalid selector in
   `setupCopyButtonsToPreElements` (`.wiki pre:not(.pre-wrapper pre)`). Ignore them.
+- (2026-12-07) `src/contrast.mjs` from the `redmine-7` branch, run against this branch in
+  Modern light, lists `/issues` text below 4.5:1: "New issue" 3.27, pagination 3.5, links
+  in the table 3.51. The published preview made before the Gogh browser reports the same,
+  so it is not from that change. **Not investigated** — the probe was written for the
+  other branch and may be reading a row background wrongly; the browser measurements in
+  "Open items" 5 said links pass. Check by hand before acting on it.
 - `max-width` on a `td` is a hint, not a rule — CSS table layout may exceed it.
   Observed: `td.subject` renders 393px wide on My page despite `max-width: 320px`.
   Do not treat that as a bug.
@@ -413,8 +426,13 @@ The link is in the README.
    Gantt on production: relation lines after collapsing/expanding a branch were only
    verified locally (three test relations) — check on a real project if anyone reports
    misplaced arrows.
+9. **The static preview does not update itself** — regenerate and push `gh-pages` after a
+   visible change (tool and commands on the `redmine-7` branch).
+10. **Ask the user to look at production logged in**: My account at full width, "Browse
+    Gogh schemes…" in the account menu, and the Agile / Checklists / DMSF pages with the
+    2026-12 changes. Nothing since the UX brief has been seen there behind the login.
 8. **`redmine.nsinfo.co.rs`** (JKP Informatika) runs this theme too, but we have no
-   access. It is updated by the user / another AI instance with `git pull` + restart.
+   access. It needs a pull to get the My account fix (`4766637`) — tell the user. It is updated by the user / another AI instance with `git pull` + restart.
    It has a temporary View Customize rule #1 (`/keys`, CSS) doing what `392503f` now
    does — to be deleted there once the theme is pulled.
 
@@ -454,6 +472,9 @@ UI tooltips on screen and makes screenshots lie.
   `sudo systemctl restart redmine` (login returns 200 again after ~8–15 s), then check
   the login page links a new `application-*.css` and that file contains the new rule.
   Rollback: `git checkout <previous sha>` + restart.
+- **Klar** (`stbt-de/redmine-klar-theme` v1.2.4, MIT) is installed next to this theme in
+  `themes/klar` since 2026-12-03, at the user's request, to try it. It is not the default;
+  users can pick it per account. Do not remove it without asking.
 - Plugin `redmine_user_specific_theme`: users pick a theme per account. Since
   2026-10-29 the global default (`Setting.ui_theme`) is `redmine-modern-theme`
   (was `""`). Revert: `bin/rails runner 'Setting.ui_theme = ""'`.
@@ -483,6 +504,11 @@ UI tooltips on screen and makes screenshots lie.
   `div`s now; the rule matched nothing and the first "after" screenshot looked unchanged.
   → Read the live DOM (or the view) before writing a selector, then confirm the
   computed value changed.
+- **(2026-12-07) My account had been half-width for an unknown time and nobody noticed**,
+  because every check looked at the pages a change touched. It was found only when the
+  Gogh browser narrowed the page and the layout fell apart. → when a page looks wrong
+  next to a new feature, measure it without the feature before blaming the feature — and
+  open My account, My page and a settings page at 1440px once per release.
 - **(2026-11-12) The tall-sidebar test (`fit.mjs`) fails intermittently, with and
   without changes.** A focused probe (same injection, 24 page loads, left/right, light/
   dark) saw `.rm-sidebar-tall` applied every time within ~50 ms, so the flakiness is in
