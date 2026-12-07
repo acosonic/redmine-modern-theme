@@ -1,36 +1,51 @@
 /* ============================================================
-   MODERN REDMINE THEME — theme.js
-   Auto-loaded by Redmine's heads_for_theme in <head>.
+   MODERN REDMINE THEME — theme.js (Redmine 7)
+   Loaded by Redmine's heads_for_theme as a plain script in <head>,
+   after jQuery and core's scripts, before the page is parsed.
 
-   IMPORTANT: The early dark-mode block runs SYNCHRONOUSLY so the
-   html.dark-mode class is set before the body renders — no flash.
+   Redmine 7 brings its own account menu, mobile flyout menu, sidebar
+   collapse and Gantt, so this file only adds what core has not got:
+   light/dark mode, colour schemes, sidebar side, collapsible issue
+   sections, toasts and a few small touches.
    ============================================================ */
 
-/* ── EARLY DARK MODE (synchronous — must stay at top level) ── */
+/* ── BEFORE FIRST PAINT (synchronous — must stay first) ────── */
 (function () {
-  var stored = localStorage.getItem('rm-dark');
+  var root = document.documentElement;
+  var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var stored = get('rm-dark');
   var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if (stored === '1' || (stored === null && prefersDark)) {
-    document.documentElement.classList.add('dark-mode');
-  }
-  // Colour scheme (see initSchemePicker). rm-dark is kept in step with the
-  // scheme's variant when one is picked, so the class above already matches.
-  var scheme = localStorage.getItem('rm-scheme');
-  if (scheme) document.documentElement.setAttribute('data-scheme', scheme);
+  root.classList.add(stored === '1' || (stored === null && prefersDark) ? 'dark-mode' : 'light-mode');
+  // Colour scheme (see initSchemePicker). rm-dark is kept in step with the scheme's
+  // variant when one is picked, so the class above already matches.
+  var scheme = get('rm-scheme');
+  if (scheme) root.setAttribute('data-scheme', scheme);
   // A scheme picked from the full Gogh list carries its own computed --s-* values
   if (scheme === 'gogh') {
     try {
-      var vars = JSON.parse(localStorage.getItem('rm-scheme-gogh')).vars;
-      for (var k in vars) document.documentElement.style.setProperty(k, vars[k]);
-    } catch (e) {}
+      var vars = JSON.parse(get('rm-scheme-gogh')).vars;
+      for (var k in vars) root.style.setProperty(k, vars[k]);
+    } catch (e) { root.removeAttribute('data-scheme'); }
   }
   // Sidebar side (see initSidebarSettings) — desktop only, the CSS ignores it on mobile
-  if (localStorage.getItem('rm-sidebar-side') === 'right') document.documentElement.setAttribute('data-sidebar', 'right');
+  if (get('rm-sidebar-side') === 'right') root.setAttribute('data-sidebar', 'right');
   // Density (see initDensitySettings): rows are tighter before the first paint
-  if (localStorage.getItem('rm-density') === 'compact') document.documentElement.setAttribute('data-density', 'compact');
+  if (get('rm-density') === 'compact') root.setAttribute('data-density', 'compact');
   // Issue filters remembered as collapsed (see initFilterSummary): the CSS hides them
   // until the script collapses core's fieldset properly, so the page does not jump
-  if (localStorage.getItem('rm-filters-collapsed') === '1') document.documentElement.setAttribute('data-rm-filters', 'collapsed');
+  if (get('rm-filters-collapsed') === '1') root.setAttribute('data-rm-filters', 'collapsed');
+  // Fonts (see initFontSettings): a picked name goes in front of the theme's own stack,
+  // so a font that is not on this computer changes nothing.
+  // The name is user input: no quotes, backslashes or anything that ends a declaration.
+  var fontValue = window.rmFontValue = function (name) {
+    var clean = String(name || '').replace(/["'\\;{}<>\u0000-\u001f]/g, '').trim().slice(0, 64);
+    if (!clean) return '';
+    return (/^(system-ui|ui-sans-serif|ui-serif|ui-rounded|serif|sans-serif)$/.test(clean) ? clean : '"' + clean + '"') + ',';
+  };
+  [['rm-font-ui', '--rm-font-pick'], ['rm-font-heading', '--rm-heading-pick']].forEach(function (f) {
+    var value = fontValue(get(f[0]));
+    if (value) root.style.setProperty(f[1], value);
+  });
 }());
 
 /* ── REST runs after DOM is ready ──────────────────────────── */
@@ -39,142 +54,77 @@
 
   var qs  = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var qsa = function (sel, ctx) { return Array.from((ctx || document).querySelectorAll(sel)); };
-  var root = document.documentElement;
-  // localStorage that cannot throw (private mode, blocked storage)
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } }
   };
 
-  /* ── LAYOUT: measure fixed headers and push #main down ───── */
-  function adjustLayout() {
-    var topMenu = qs('#top-menu');
-    var header  = qs('#header');
-    var main    = qs('#main');
-    if (!main) return;
-
-    var topH    = topMenu ? topMenu.getBoundingClientRect().height : 44;
-    var headerH = header  ? header.getBoundingClientRect().height  : 90;
-    var total   = Math.ceil(topH + headerH);
-
+  /* ── LIGHT / DARK MODE ───────────────────────────────────── */
+  function isDark() { return document.documentElement.classList.contains('dark-mode'); }
+  function setMode(dark) {
     var root = document.documentElement;
-    root.style.setProperty('--topbar-h',  topH    + 'px');
-    root.style.setProperty('--header-h',  headerH + 'px');
-    root.style.setProperty('--total-top', total   + 'px');
-    main.style.marginTop = total + 'px';
-
-    // keep sidebar toggle below the fixed header
-    var toggleBtn = qs('#rm-sidebar-toggle');
-    if (toggleBtn) toggleBtn.style.top = (total + 16) + 'px';
+    root.classList.toggle('dark-mode', dark);
+    root.classList.toggle('light-mode', !dark);
+    store.set('rm-dark', dark ? '1' : '0');
+    var btn = qs('#rm-mode-toggle');
+    if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    syncCharts();
   }
 
-  // Run once on DOMContentLoaded, again after fonts/images settle, and whenever the
-  // header changes height (a narrow window wraps the project tabs onto two rows)
-  var headerObserver = null;  // kept referenced: an unreferenced observer can be collected
-  function scheduleLayoutAdjust() {
-    var header = qs('#header');
-    if (header && window.ResizeObserver && !headerObserver) {
-      headerObserver = new ResizeObserver(function () { adjustLayout(); });
-      headerObserver.observe(header);
-    }
-    adjustLayout();
-    requestAnimationFrame(function () {
-      adjustLayout();
-      setTimeout(adjustLayout, 300); // catch late-loading elements
+  /* ── CHART.JS (plugins) ──────────────────────────────────── */
+  /* A plugin that draws with Chart.js gets grey-on-white defaults. Chart.js reads
+     its defaults when it draws, so setting them from the theme's tokens before the
+     first chart, and again when the mode or scheme changes, is enough. */
+  function syncCharts() {
+    var C = window.Chart;
+    if (!C || !C.defaults) return;
+    // Tokens are light-dark() / color-mix() expressions; a canvas needs the resolved
+    // colour, so let an element compute it.
+    var probe = document.createElement('i');
+    probe.style.cssText = 'position:absolute;visibility:hidden;color:var(--rm-muted);border:0 solid var(--rm-border);font-family:var(--rm-font)';
+    document.body.appendChild(probe);
+    var cs = getComputedStyle(probe);
+    C.defaults.color = cs.color;
+    C.defaults.borderColor = cs.borderTopColor;
+    C.defaults.font.family = cs.fontFamily;
+    probe.remove();
+    Object.keys(C.instances || {}).forEach(function (k) {
+      try { C.instances[k].update('none'); } catch (e) { /* chart being torn down */ }
     });
   }
-
-  /* ── SIDEBAR TOGGLE ─────────────────────────────────────── */
-  // The collapse button points the way the sidebar will move: towards its own edge to
-  // hide it, away from it to bring it back. Mobile always uses the left-hand overlay.
-  function sidebarOnRight() {
-    return document.documentElement.getAttribute('data-sidebar') === 'right' && window.innerWidth > 899;
-  }
-  function sidebarArrow(collapsed) {
-    return (collapsed !== sidebarOnRight()) ? '›' : '‹';
-  }
-  // The arrow for the current state: on mobile the overlay is open or not (the desktop
-  // collapsed setting does not apply there), on desktop the sidebar is collapsed or not.
-  function sidebarToggleArrow() {
-    if (window.innerWidth <= 899) return document.body.classList.contains('sidebar-open') ? '‹' : '›';
-    return sidebarArrow(document.body.classList.contains('sidebar-collapsed'));
-  }
-
-  function initSidebar() {
-    var main    = qs('#main');
-    var sidebar = qs('#sidebar');
-    if (!main || !sidebar || !main.classList.contains('collapsiblesidebar')) return;
-
-    // Inject button at the top of sidebar-wrapper
-    var btn = document.createElement('button');
-    btn.id = 'rm-sidebar-toggle';
-    btn.setAttribute('aria-label', 'Toggle sidebar');
-    btn.title = 'Toggle sidebar';
-    btn.className = 'no-tooltip';  // Redmine's jQuery UI tooltip opened on tap and stayed over the page on phones
-    btn.textContent = '‹';
-    document.body.appendChild(btn); // must be outside sidebar so overflow:hidden can't clip it
-
-    var collapsed = localStorage.getItem('rm-sidebar') === '0';
-    if (collapsed) {
-      main.classList.add('sidebar-collapsed');
-      document.body.classList.add('sidebar-collapsed');
-    }
-    btn.textContent = sidebarToggleArrow();
-    window.addEventListener('resize', function () { btn.textContent = sidebarToggleArrow(); });
-
-    btn.addEventListener('click', function () {
-      if (window.innerWidth <= 899) {
-        // Mobile: overlay mode — toggle body.sidebar-open
-        document.body.classList.toggle('sidebar-open');
-        btn.textContent = sidebarToggleArrow();
-      } else {
-        // Desktop: collapse mode
-        var isCollapsed = main.classList.toggle('sidebar-collapsed');
-        document.body.classList.toggle('sidebar-collapsed', isCollapsed);
-        btn.textContent = sidebarToggleArrow();
-        localStorage.setItem('rm-sidebar', isCollapsed ? '0' : '1');
-      }
-    });
-
-    // Close sidebar on outside tap (mobile)
-    document.addEventListener('click', function (e) {
-      if (window.innerWidth <= 899 && document.body.classList.contains('sidebar-open')) {
-        var sidebar = qs('#sidebar');
-        if (sidebar && !sidebar.contains(e.target) && e.target !== btn) {
-          document.body.classList.remove('sidebar-open');
-          btn.textContent = sidebarToggleArrow();
-        }
-      }
-    });
-  }
-
-  /* ── DARK MODE ───────────────────────────────────────────── */
   function initDarkMode() {
-    var isDark = localStorage.getItem('rm-dark') === '1';
+    if (qs('#rm-mode-toggle')) return;
     var btn = document.createElement('button');
-    btn.id = 'rm-darkmode-toggle';
-    btn.setAttribute('aria-label', 'Toggle dark mode');
+    btn.type = 'button';
+    btn.id = 'rm-mode-toggle';
+    btn.className = 'rm-plain';
     btn.title = 'Toggle dark mode';
-    btn.textContent = isDark ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', 'Dark mode');
+    btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
     document.body.appendChild(btn);
-
     btn.addEventListener('click', function () {
-      var root = document.documentElement;
-      // Remember what this mode had (also migrates a scheme picked before per-mode slots)
-      rememberModeScheme(root.classList.contains('dark-mode'), findScheme(currentSchemeId()));
-      var nowDark = root.classList.toggle('dark-mode');
-      btn.textContent = nowDark ? '☀️' : '🌙';
-      localStorage.setItem('rm-dark', nowDark ? '1' : '0');
-      // A scheme fixes its own variant, so switch to the one last used in the new mode
+      // Remember what this mode had, then switch to the scheme last used in the other one
+      rememberModeScheme(isDark(), findScheme(currentSchemeId()));
+      var nowDark = !isDark();
+      setMode(nowDark);
       var scheme = modeScheme(nowDark);
       applyScheme(scheme.id);
-      rmToast((nowDark ? 'Dark mode' : 'Light mode') + ' — ' + scheme.name, 'info', 2000);
+      window.rmToast((nowDark ? 'Dark mode' : 'Light mode') + ' — ' + scheme.name, 'info', 2000);
     });
+    // Follow the OS while the user has not chosen
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (store.get('rm-dark') === null && !currentSchemeId()) {
+          setMode(e.matches);
+          store.del('rm-dark');
+        }
+      });
+    }
   }
 
   /* ── COLOUR SCHEMES ──────────────────────────────────────── */
-  // Palettes live in application.css (section 2b); swatch = [background, text, accent].
+  // Palettes live in schemes.css; swatch = [background, text, accent].
   // dark: null keeps whatever light/dark state the user already has.
   // The account menu shows the RECENT_MAX most recently used schemes; the full
   // picker is on My account. Everything is per browser (localStorage), like dark mode.
@@ -223,7 +173,7 @@
 
   function goghScheme() {
     var g = null;
-    try { g = JSON.parse(localStorage.getItem('rm-scheme-gogh')); } catch (e) {}
+    try { g = JSON.parse(store.get('rm-scheme-gogh')); } catch (e) {}
     return g && g.vars ? { id: GOGH_ID, name: g.name, dark: g.dark, swatch: g.swatch, gogh: g } : null;
   }
 
@@ -242,7 +192,7 @@
 
   function recentSchemeIds() {
     var ids = null;
-    try { ids = JSON.parse(localStorage.getItem('rm-scheme-recent')); } catch (e) {}
+    try { ids = JSON.parse(store.get('rm-scheme-recent')); } catch (e) {}
     if (!Array.isArray(ids)) ids = RECENT_DEFAULT;
     // Current first, then history, then defaults to fill up — known ids only
     var out = [];
@@ -254,7 +204,7 @@
 
   function rememberScheme(id) {
     var ids = [id].concat(recentSchemeIds().filter(function (x) { return x !== id; }));
-    try { localStorage.setItem('rm-scheme-recent', JSON.stringify(ids.slice(0, RECENT_MAX))); } catch (e) {}
+    try { store.set('rm-scheme-recent', JSON.stringify(ids.slice(0, RECENT_MAX))); } catch (e) {}
   }
 
   function modeKey(dark) { return dark ? 'dark' : 'light'; }
@@ -263,18 +213,18 @@
   function rememberModeScheme(dark, scheme) {
     if (!scheme) return;
     try {
-      localStorage.setItem('rm-scheme-' + modeKey(dark), scheme.id);
-      if (scheme.gogh) localStorage.setItem('rm-scheme-gogh-' + modeKey(dark), JSON.stringify(scheme.gogh));
+      store.set('rm-scheme-' + modeKey(dark), scheme.id);
+      if (scheme.gogh) store.set('rm-scheme-gogh-' + modeKey(dark), JSON.stringify(scheme.gogh));
     } catch (e) {}
   }
 
   // Scheme last used in the given mode; Modern when none, or when it no longer fits that mode
   function modeScheme(dark) {
-    var id = localStorage.getItem('rm-scheme-' + modeKey(dark)) || '';
+    var id = store.get('rm-scheme-' + modeKey(dark)) || '';
     if (id === GOGH_ID) {
-      var g = localStorage.getItem('rm-scheme-gogh-' + modeKey(dark));
+      var g = store.get('rm-scheme-gogh-' + modeKey(dark));
       if (!g) return SCHEMES[0];
-      try { localStorage.setItem('rm-scheme-gogh', g); } catch (e) {}
+      try { store.set('rm-scheme-gogh', g); } catch (e) {}
     }
     var scheme = findScheme(id);
     return scheme && (scheme.dark === null || scheme.dark === dark) ? scheme : SCHEMES[0];
@@ -289,19 +239,17 @@
     }
     if (scheme.id) {
       root.setAttribute('data-scheme', scheme.id);
-      localStorage.setItem('rm-scheme', scheme.id);
+      store.set('rm-scheme', scheme.id);
     } else {
       root.removeAttribute('data-scheme');
-      localStorage.removeItem('rm-scheme');
+      store.del('rm-scheme');
     }
     if (scheme.dark !== null) {
-      root.classList.toggle('dark-mode', scheme.dark);
-      localStorage.setItem('rm-dark', scheme.dark ? '1' : '0');
-      var toggle = qs('#rm-darkmode-toggle');
-      if (toggle) toggle.textContent = scheme.dark ? '☀️' : '🌙';
+      setMode(scheme.dark);
     }
-    rememberModeScheme(root.classList.contains('dark-mode'), scheme);
+    rememberModeScheme(isDark(), scheme);
     rememberScheme(scheme.id);
+    syncCharts();
     qsa('.rm-scheme-recent').forEach(renderRecentSchemes);
     qsa('[data-scheme-id]').forEach(function (b) {
       b.setAttribute('aria-checked', b.getAttribute('data-scheme-id') === scheme.id ? 'true' : 'false');
@@ -396,7 +344,7 @@
 
   function applyGoghScheme(row, accentSlot) {
     var g = buildGoghScheme(row, accentSlot);
-    try { localStorage.setItem('rm-scheme-gogh', JSON.stringify(g)); } catch (e) {}
+    try { store.set('rm-scheme-gogh', JSON.stringify(g)); } catch (e) {}
     applyScheme(GOGH_ID);
   }
 
@@ -443,13 +391,13 @@
 
   // Account menu: recent schemes + link to the full picker on My account
   function initSchemePicker() {
-    var panel = qs('.rm-account-panel');
+    var panel = qs('#account .dropdown-content');   // core's Stimulus dropdown
     if (!panel || qs('.rm-scheme-recent', panel)) return; // idempotent
     if (!schemesSupported()) return;
     var myAccount = qs('a.my-account', panel);
 
     var sep = document.createElement('div');
-    sep.className = 'rm-account-panel-sep';
+    sep.className = 'dropdown-divider';
     var label = document.createElement('div');
     label.className = 'rm-scheme-label';
     label.textContent = 'Colour scheme';
@@ -469,12 +417,14 @@
       more.textContent = 'All colour schemes…';
       panel.appendChild(more);
     }
-    // The panel is mounted on <body>, so the menu's own outside-click handler closes it
     var browse = document.createElement('button');
     browse.type = 'button';
     browse.className = 'rm-scheme-more';
     browse.textContent = 'Browse Gogh schemes…';
-    browse.addEventListener('click', function () { goghBrowserOpen(qs('.rm-account-trigger')); });
+    browse.addEventListener('click', function () {
+      panel.classList.add('hidden');   // core's dropdown only closes on a click outside it
+      goghBrowserOpen(qs('#account .dropdown-trigger'));
+    });
     panel.appendChild(browse);
   }
 
@@ -621,14 +571,6 @@
   var GOGH_CHUNK = 120;
   var goghBrowser = null;
 
-  function goghIsDark() { return document.documentElement.classList.contains('dark-mode'); }
-  function goghSetMode(dark) {
-    document.documentElement.classList.toggle('dark-mode', dark);
-    store.set('rm-dark', dark ? '1' : '0');
-    var toggle = qs('#rm-darkmode-toggle');
-    if (toggle) toggle.textContent = dark ? '☀️' : '🌙';
-  }
-
   function goghBrowserBuild() {
     var mk = function (tag, cls, text) {
       var e = document.createElement(tag);
@@ -726,7 +668,7 @@
     b.sync = function () {
       if (!b.before) return;
       var cur = findScheme(currentSchemeId()) || SCHEMES[0];
-      var same = cur.id === b.before.id && goghIsDark() === b.before.dark &&
+      var same = cur.id === b.before.id && isDark() === b.before.dark &&
         (cur.id !== GOGH_ID || store.get('rm-scheme-gogh') === b.before.gogh);
       undo.disabled = same;
       undo.textContent = 'Back to ' + b.before.name;
@@ -771,7 +713,7 @@
     undo.addEventListener('click', function () {
       var was = b.before;
       if (was.gogh) { try { store.set('rm-scheme-gogh', was.gogh); } catch (e) {} }
-      goghSetMode(was.dark);
+      setMode(was.dark);
       applyScheme(was.id);
     });
     close.addEventListener('click', goghBrowserClose);
@@ -786,8 +728,8 @@
     var b = goghBrowser || (goghBrowser = goghBrowserBuild());
     var cur = findScheme(currentSchemeId()) || SCHEMES[0];
     b.opener = opener || null;
-    b.before = { id: cur.id, name: cur.name, dark: goghIsDark(), gogh: cur.id === GOGH_ID ? store.get('rm-scheme-gogh') : null };
-    b.kind = goghIsDark() ? 'dark' : 'light';
+    b.before = { id: cur.id, name: cur.name, dark: isDark(), gogh: cur.id === GOGH_ID ? store.get('rm-scheme-gogh') : null };
+    b.kind = isDark() ? 'dark' : 'light';
     b.el.hidden = false;
     document.documentElement.classList.add('rm-gogh-open');
     b.sync();
@@ -843,12 +785,10 @@
       b.addEventListener('click', function () {
         if (o[0] === 'right') document.documentElement.setAttribute('data-sidebar', 'right');
         else document.documentElement.removeAttribute('data-sidebar');
-        try { localStorage.setItem('rm-sidebar-side', o[0]); } catch (e) {}
+        try { store.set('rm-sidebar-side', o[0]); } catch (e) {}
         qsa('.rm-side-option').forEach(function (x) {
           x.setAttribute('aria-checked', x.getAttribute('data-side') === o[0] ? 'true' : 'false');
         });
-        var toggle = qs('#rm-sidebar-toggle');
-        if (toggle) toggle.textContent = sidebarToggleArrow();
       });
       row.appendChild(b);
     });
@@ -914,6 +854,139 @@
     hint.textContent = 'Compact tightens rows in lists and the issue history; text size stays the same. Saved in this browser only.';
     box.appendChild(hint);
     prefsBox.parentNode.insertBefore(box, prefsBox.nextSibling);
+  }
+
+  /* ── FONTS: INTERFACE AND HEADINGS ───────────────────────── */
+  /* My account → Fonts. Only fonts installed on the computer: nothing is downloaded.
+     The pick is stored as a name (rm-font-ui, rm-font-heading) and set on <html> as
+     --rm-font-pick / --rm-heading-pick, which application.css puts in front of its own
+     font stack. The early script does the same before the first paint. */
+  var FONT_KINDS = {
+    ui:      { key: 'rm-font-ui',      prop: '--rm-font-pick',    label: 'Interface', none: 'Default (Inter)' },
+    heading: { key: 'rm-font-heading', prop: '--rm-heading-pick', label: 'Headings',  none: 'Same as interface' }
+  };
+  // Offered only when found on this computer (fontInstalled); anything else via "Other…"
+  var FONT_CANDIDATES = ['Arial', 'Atkinson Hyperlegible', 'Calibri', 'Cambria', 'Cantarell', 'Candara',
+    'DejaVu Sans', 'DejaVu Serif', 'Fira Sans', 'Georgia', 'Helvetica Neue', 'IBM Plex Sans', 'Lato',
+    'Liberation Sans', 'Liberation Serif', 'Noto Sans', 'Noto Serif', 'Open Sans', 'Palatino Linotype',
+    'Roboto', 'SF Pro Text', 'Segoe UI', 'Source Sans 3', 'Tahoma', 'Times New Roman', 'Trebuchet MS',
+    'Ubuntu', 'Verdana'];
+  var FONT_OTHER = '__other';
+
+  // Is this family on the computer? Its text must measure differently from at least one
+  // generic fallback. (document.fonts.check() answers true for names it has never seen.)
+  var fontCanvas = null;
+  function fontInstalled(name) {
+    var clean = window.rmFontValue(name).replace(/,$/, '');
+    if (!clean) return false;
+    if (clean.charAt(0) !== '"') return true; // a generic keyword
+    try {
+      fontCanvas = fontCanvas || document.createElement('canvas').getContext('2d');
+      var text = 'mmmmmmmmlliWW0Oo@#Ћж';
+      return ['monospace', 'serif', 'sans-serif'].some(function (base) {
+        fontCanvas.font = '72px ' + base;
+        var plain = fontCanvas.measureText(text).width;
+        fontCanvas.font = '72px ' + clean + ', ' + base;
+        return fontCanvas.measureText(text).width !== plain;
+      });
+    } catch (e) { return true; } // cannot measure: do not claim it is missing
+  }
+
+  function applyFont(kind, name) {
+    var k = FONT_KINDS[kind], value = window.rmFontValue(name);
+    if (value) {
+      document.documentElement.style.setProperty(k.prop, value);
+      store.set(k.key, value.replace(/^"|",?$|,$/g, ''));
+    } else {
+      document.documentElement.style.removeProperty(k.prop);
+      store.del(k.key);
+    }
+  }
+
+  function initFontSettings() {
+    if (!document.body.classList.contains('controller-my') ||
+        !document.body.classList.contains('action-account')) return;
+    if (qs('#rm-fonts')) return; // idempotent
+    var after = qs('#rm-density') || (qs('#pref_comments_sorting') && qs('#pref_comments_sorting').closest('fieldset'));
+    if (!after) return;
+
+    var box = document.createElement('fieldset');
+    box.className = 'box';
+    box.id = 'rm-fonts';
+    var legend = document.createElement('legend');
+    legend.textContent = 'Fonts';
+    box.appendChild(legend);
+
+    var installed = FONT_CANDIDATES.filter(fontInstalled);
+    Object.keys(FONT_KINDS).forEach(function (kind) {
+      var k = FONT_KINDS[kind], current = store.get(k.key) || '';
+      var row = document.createElement('div');
+      row.className = 'rm-font-row';
+      var label = document.createElement('label');
+      label.textContent = k.label;
+      label.htmlFor = 'rm-font-' + kind;
+      var select = document.createElement('select');
+      select.id = 'rm-font-' + kind;
+      var known = [['', k.none], ['system-ui', 'System font']].concat(installed.map(function (n) { return [n, n]; }));
+      known.concat([[FONT_OTHER, 'Other…']]).forEach(function (o) {
+        var opt = document.createElement('option');
+        opt.value = o[0];
+        opt.textContent = o[1];
+        select.appendChild(opt);
+      });
+      var other = document.createElement('input');
+      other.type = 'text';
+      other.maxLength = 64;
+      other.placeholder = 'Name of an installed font';
+      other.setAttribute('aria-label', k.label + ' font name');
+      other.autocomplete = 'off';
+      other.spellcheck = false;
+      var missing = document.createElement('p');
+      missing.className = 'rm-scheme-hint rm-font-missing';
+      missing.setAttribute('aria-live', 'polite');
+
+      var isKnown = known.some(function (o) { return o[0] === current; });
+      select.value = isKnown ? current : FONT_OTHER;
+      other.value = isKnown ? '' : current;
+      var sync = function () {
+        var custom = select.value === FONT_OTHER;
+        var name = custom ? other.value.trim() : select.value;
+        other.hidden = !custom;
+        applyFont(kind, name);
+        missing.textContent = custom && name && !fontInstalled(name) ?
+          '“' + name + '” was not found on this computer — the default is used.' : '';
+      };
+      select.addEventListener('change', function () {
+        sync();
+        if (select.value === FONT_OTHER) other.focus();
+      });
+      var timer = null;
+      other.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(sync, 300);
+      });
+      other.hidden = isKnown;
+      if (!isKnown && !fontInstalled(current)) {
+        missing.textContent = '“' + current + '” was not found on this computer — the default is used.';
+      }
+      [label, select, other].forEach(function (n) { row.appendChild(n); });
+      box.appendChild(row);
+      box.appendChild(missing);
+    });
+
+    var sample = document.createElement('p');
+    sample.className = 'rm-font-sample';
+    sample.setAttribute('aria-hidden', 'true');
+    var head = document.createElement('b');
+    head.textContent = 'Document the deployment runbook';
+    sample.appendChild(head);
+    sample.appendChild(document.createTextNode('The quick brown fox jumps over the lazy dog — čćžšđ ČĆŽŠĐ — Ћирилица — 0123456789'));
+    box.appendChild(sample);
+    var hint = document.createElement('p');
+    hint.className = 'rm-scheme-hint';
+    hint.textContent = 'Uses fonts installed on this computer; nothing is downloaded. Saved in this browser only.';
+    box.appendChild(hint);
+    after.parentNode.insertBefore(box, after.nextSibling);
   }
 
   /* ── ISSUE FILTERS: SUMMARY WHEN COLLAPSED ───────────────── */
@@ -1259,37 +1332,6 @@
     });
   }
 
-  /* ── ISSUE PAGE: THE SUBJECT IS THE HEADING ──────────────── */
-  /* Core heads the page with "Bug #23" and shows the subject inside the card. Here the
-     subject becomes the heading; "Bug #23" and the badges move to a small line under it
-     (.rm-issue-key). The card's own subject stays in the page — core's sticky header
-     watches it — and is hidden in application.css. Idea from the Klar theme (MIT, stbt.de). */
-  function initIssueTitle() {
-    var body = document.body;
-    if (!body.classList.contains('controller-issues') || !body.classList.contains('action-show')) return;
-    var title = qs('#content > h2');
-    var card = qs('#content > div.issue.details');
-    var subject = card && qs('div.subject h3', card);
-    if (!title || !subject || !subject.textContent.trim() || title.hasAttribute('data-rm-issue-title')) return;
-    var key = document.createElement('p');
-    key.className = 'rm-issue-key';
-    var label = document.createElement('span');
-    label.textContent = title.textContent.trim();
-    key.appendChild(label);
-    // The badges core puts right after the heading: open / closed, private
-    var next = title.nextElementSibling;
-    while (next && next.classList.contains('badge')) {
-      var after = next.nextElementSibling;
-      key.appendChild(next);
-      next = after;
-    }
-    title.textContent = subject.textContent.trim();
-    title.setAttribute('data-rm-issue-title', '');
-    title.insertAdjacentElement('afterend', key);
-    subject.setAttribute('aria-hidden', 'true');
-    card.setAttribute('data-rm-subject-promoted', '');
-  }
-
   /* ── ISSUE LIST ON A PHONE: NOTHING SAID TWICE ───────────── */
   /* What the query fixes for every row — the grouping, or a filter on exactly one value
      such as "Assignee: << me >>" — is not repeated in each two-line row. The cells are
@@ -1394,23 +1436,35 @@
     });
   }
 
-  /* ── PRINT: PAPER IS WHITE ───────────────────────────────── */
-  // Dark mode and colour schemes are for the screen. They are taken off while the page
-  // prints and put back afterwards; the layout for paper is in application.css (40).
-  function initPrint() {
-    var saved = null;
-    window.addEventListener('beforeprint', function () {
-      if (saved) return;
-      saved = { dark: root.classList.contains('dark-mode'), scheme: root.getAttribute('data-scheme') };
-      root.classList.remove('dark-mode');
-      root.removeAttribute('data-scheme');
-    });
-    window.addEventListener('afterprint', function () {
-      if (!saved) return;
-      if (saved.dark) root.classList.add('dark-mode');
-      if (saved.scheme) root.setAttribute('data-scheme', saved.scheme);
-      saved = null;
-    });
+  /* ── ISSUE PAGE: THE SUBJECT IS THE HEADING ──────────────── */
+  /* Core heads the page with "Bug #23" and shows the subject inside the card. Here the
+     subject becomes the heading; "Bug #23" and the badges move to a small line under it
+     (.rm-issue-key). The card's own subject stays in the page — core's sticky header
+     watches it — and is hidden in application.css. Idea from the Klar theme (MIT, stbt.de). */
+  function initIssueTitle() {
+    var body = document.body;
+    if (!body.classList.contains('controller-issues') || !body.classList.contains('action-show')) return;
+    var title = qs('#content > h2');
+    var card = qs('#content > div.issue.details');
+    var subject = card && qs('div.subject h3', card);
+    if (!title || !subject || !subject.textContent.trim() || title.hasAttribute('data-rm-issue-title')) return;
+    var key = document.createElement('p');
+    key.className = 'rm-issue-key';
+    var label = document.createElement('span');
+    label.textContent = title.textContent.trim();
+    key.appendChild(label);
+    // The badges core puts right after the heading: open / closed, private
+    var next = title.nextElementSibling;
+    while (next && next.classList.contains('badge')) {
+      var after = next.nextElementSibling;
+      key.appendChild(next);
+      next = after;
+    }
+    title.textContent = subject.textContent.trim();
+    title.setAttribute('data-rm-issue-title', '');
+    title.insertAdjacentElement('afterend', key);
+    subject.setAttribute('aria-hidden', 'true');
+    card.setAttribute('data-rm-subject-promoted', '');
   }
 
   // My account: every scheme as a preview card, next to Redmine's own Preferences
@@ -1463,6 +1517,7 @@
     if (location.hash === '#rm-schemes') box.scrollIntoView();
   }
 
+
   /* ── TOASTS ──────────────────────────────────────────────── */
   var toastEl = null;
 
@@ -1512,7 +1567,7 @@
     var heading = qs('h3, h4, p strong, .subtitle', section);
     var title   = label || (heading ? heading.textContent.trim() : sectionId);
     var key     = 'rm-open-' + sectionId;
-    var isOpen  = localStorage.getItem(key) !== '0';
+    var isOpen  = store.get(key) !== '0';
 
     // Build header as button for keyboard + screen reader support
     var header = document.createElement('button');
@@ -1544,7 +1599,7 @@
       var nowCollapsed = header.classList.toggle('is-collapsed');
       body.classList.toggle('is-collapsed', nowCollapsed);
       header.setAttribute('aria-expanded', nowCollapsed ? 'false' : 'true');
-      localStorage.setItem(key, nowCollapsed ? '0' : '1');
+      store.set(key, nowCollapsed ? '0' : '1');
     });
 
     // AJAX robustness: Redmine may re-render the section via XHR and append
@@ -1566,41 +1621,17 @@
     makeCollapsible('watchers',   'Watchers');
   }
 
-  /* ── HIGHLIGHT ACTIVE NAV ────────────────────────────────── */
-  function highlightNav() {
-    var path = window.location.pathname;
-    qsa('#top-menu ul li a').forEach(function (a) {
-      var href = a.getAttribute('href') || '';
-      if (href && href !== '/' && path.indexOf(href) === 0) {
-        a.classList.add('active');
-        var li = a.closest('li');
-        if (li) li.classList.add('selected');
-      }
-    });
-  }
-
-  /* ── RECONSOLIDATE SIDEBAR ──────────────────────────────
-     Redmine's responsive.js detects "mobile" and moves #sidebar > *
-     into .js-sidebar (flyout). Our theme shows #sidebar as a slide-in
-     overlay instead of the flyout, so we need to move content back.
-     Observe .js-sidebar so we handle late detaches (DOMContentLoaded
-     ordering, window resize) without timing guesses. */
-  function reconsolidateSidebar() {
-    var src = qs('.js-sidebar');
-    var dst = qs('#sidebar');
-    if (!src || !dst) return;
-    while (src.firstChild) dst.appendChild(src.firstChild);
-  }
   /* ── SIDEBAR FIT: sticky only while it fits ───────────────────
-     The sidebar is sticky and viewport-tall so it stays in view on long lists. When
-     its content is taller than the viewport (many tags, Grafana iframes…) that gave it
-     a second, independent scrollbar (#13) — then it scrolls with the page instead.
-     A ResizeObserver catches content that grows later (iframes loading, AJAX). */
+     The sidebar is sticky so it stays in view on long lists. When its content is
+     taller than the viewport that would give it a second, independent scrollbar —
+     then it scrolls with the page instead. A ResizeObserver catches content that
+     grows later (iframes loading, AJAX). */
   function fitSidebar() {
-    var main = qs('#main'), wrap = qs('#sidebar-wrapper');
-    if (!main || !wrap) return;
-    var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--total-top')) || 0;
-    var tall = window.innerWidth > 899 && wrap.getBoundingClientRect().height > window.innerHeight - top;
+    var main = qs('#main'), wrap = qs('#sidebar-wrapper'), header = qs('#header');
+    if (!main || !wrap || !header) return;
+    main.classList.remove('rm-sidebar-tall');
+    var top = header.getBoundingClientRect().height + (qs('#top-menu') ? qs('#top-menu').getBoundingClientRect().height : 0);
+    var tall = window.innerWidth > 899 && wrap.scrollHeight > window.innerHeight - top - 52;
     main.classList.toggle('rm-sidebar-tall', tall);
   }
   var sidebarFitObserver = null;  // kept referenced: an unreferenced observer can be collected
@@ -1612,103 +1643,6 @@
     if (window.ResizeObserver) {
       sidebarFitObserver = new ResizeObserver(function () { fitSidebar(); });
       sidebarFitObserver.observe(wrap);
-    }
-  }
-
-  function watchSidebar() {
-    var src = qs('.js-sidebar');
-    if (!src) return;
-    new MutationObserver(reconsolidateSidebar).observe(src, { childList: true });
-    reconsolidateSidebar();
-  }
-
-  /* ── GANTT: taller rows, timeline fitted to the card ───────────
-     Adapted from redmine-shadcn-theme (MIT, © 2026 Techolve). Redmine places every
-     gantt element with an inline top/left in 20px rows and px-per-day widths. Rows are
-     re-spaced to GANTT_ROW px (collapse/expand reads top_increment from
-     data-collapse-expand, so that is rewritten too), and when the timeline is narrower
-     than the card it is stretched to fill it; relations and progress lines are redrawn
-     with core's drawGanttHandler(). Idempotent; a no-op without a gantt. */
-  var GANTT_ROW = 28, GANTT_CORE_ROW = 20, GANTT_PAD = (GANTT_ROW - 16) / 2;
-  function ganttPos(el, prop) { return parseFloat(el.style.getPropertyValue(prop)); }
-  function expandGanttRows() {
-    var table = qs('table.gantt-table');
-    if (!table || table.getAttribute('data-rm-rows')) return;
-    var rows = table.querySelectorAll('[data-collapse-expand]');
-    var subjects = table.querySelectorAll('.gantt_subjects form > div');
-    var start = Infinity, i;
-    for (i = 0; i < subjects.length; i++) {
-      var v = ganttPos(subjects[i], 'top');
-      if (!isNaN(v) && v < start) start = v;
-    }
-    if (start === Infinity) return;
-    var scale = GANTT_ROW / GANTT_CORE_ROW;
-    for (i = 0; i < rows.length; i++) {
-      var el = rows[i], top = ganttPos(el, 'top');
-      if (!isNaN(top) && top >= start) el.style.top = (start + (top - start) * scale) + 'px';
-      var json = el.getAttribute('data-collapse-expand');
-      if (json && json.indexOf('top_increment') !== -1) {
-        el.setAttribute('data-collapse-expand', json.replace(/"top_increment":\s*\d+/, '"top_increment":' + GANTT_ROW));
-        if (window.jQuery) window.jQuery.removeData(el);   // jQuery caches data-* on first read
-      }
-    }
-    var delta = subjects.length * (GANTT_ROW - GANTT_CORE_ROW);
-    var tall = table.querySelectorAll('[style*="height"]');
-    for (i = 0; i < tall.length; i++) {
-      var h = parseFloat(tall[i].style.height);
-      if (h > 100) tall[i].style.height = (h + delta) + 'px';
-    }
-    table.style.setProperty('--gantt-row-start', start + 'px');
-    table.style.setProperty('--gantt-row-height', GANTT_ROW + 'px');
-    table.style.setProperty('--gantt-row-padding', GANTT_PAD + 'px');
-    table.setAttribute('data-rm-rows', '1');
-  }
-  function fitGanttWidth() {
-    var area = qs('#gantt_area'), draw = qs('#gantt_draw_area');
-    if (!area || !draw) return;
-    var items = area.querySelectorAll('[style*="left"], [style*="width"]'), i, el;
-    for (i = 0; i < items.length; i++) {
-      el = items[i];
-      if (el.hasAttribute('data-rm-left')) continue;
-      el.setAttribute('data-rm-left', ganttPos(el, 'left'));
-      el.setAttribute('data-rm-width', el.style.width);
-    }
-    var contentWidth = parseFloat(draw.getAttribute('data-rm-width'));
-    if (!contentWidth) return;
-    var scale = Math.max(1, (area.clientWidth - 1) / contentWidth);
-    for (i = 0; i < items.length; i++) {
-      el = items[i];
-      var left = parseFloat(el.getAttribute('data-rm-left')), width = parseFloat(el.getAttribute('data-rm-width'));
-      if (!isNaN(left)) el.style.left = (left * scale) + 'px';
-      if (!isNaN(width)) el.style.width = (width * scale) + 'px';
-    }
-  }
-  function redrawGantt() {
-    var draw = qs('#gantt_draw_area');
-    if (!draw || typeof window.drawGanttHandler !== 'function') return;
-    if (window.draw_gantt) window.draw_gantt.setSize(draw.offsetWidth, draw.offsetHeight);
-    window.drawGanttHandler();
-  }
-  var ganttFittedWidth = null, ganttObserver = null;
-  function refitGantt() {
-    var area = qs('#gantt_area');
-    if (!area || area.clientWidth === ganttFittedWidth) return;
-    ganttFittedWidth = area.clientWidth;
-    fitGanttWidth();
-    redrawGantt();
-  }
-  function initGantt() {
-    var area = qs('#gantt_area');
-    if (!area) return;
-    expandGanttRows();
-    refitGantt();
-    // core's gantt.js draws relations on load; the sidebar toggle and window resizes
-    // change the area's width, so refit then (debounced)
-    window.addEventListener('load', function () { refitGantt(); redrawGantt(); });
-    if (window.ResizeObserver) {
-      var timer = null;
-      ganttObserver = new ResizeObserver(function () { clearTimeout(timer); timer = setTimeout(refitGantt, 100); });
-      ganttObserver.observe(area);
     }
   }
 
@@ -1826,7 +1760,7 @@
     var curr = qs('.current-project', h1);
     if (!curr) return;
     if (qs('.rm-project-badge', h1)) return; // idempotent
-    var words = (curr.textContent.match(/[A-Za-z0-9]+/g) || [curr.textContent]);
+    var words = (curr.textContent.match(/[\p{L}\p{N}]+/gu) || [curr.textContent]);
     var initials = words.slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase();
     var badge = document.createElement('span');
     badge.className = 'rm-project-badge';
@@ -1835,194 +1769,18 @@
     h1.insertBefore(badge, h1.firstChild);
   }
 
-  /* ── ACCOUNT DROPDOWN ────────────────────────────────────
-     Wrap the bare #account <ul> into a proper button + panel: avatar
-     with user initials + name + caret, panel opens on click / hover. */
-  function initAccountDropdown() {
-    var account = qs('#account');
-    if (!account) return;
-    if (qs('.rm-account-trigger', account)) return; // idempotent
-    // Logged-out state: show plain login link, nothing else
-    if (qs('a.login', account)) return;
-
-    var ul = qs('ul', account);
-    if (!ul) return;
-
-    var loggedas = qs('#loggedas');
-    var userLink = loggedas && qs('a', loggedas);
-    var username = userLink ? userLink.textContent.trim() : 'Account';
-    var profileHref = userLink ? userLink.getAttribute('href') : '#';
-
-    // Initials: first letters of up to 2 words (e.g. "Aleksandar Pavić" → "AP").
-    // Fall back to first char or first two of a single-word login.
-    var words = (username.match(/[\p{L}\p{N}]+/gu) || [username]);
-    var initials;
-    if (words.length >= 2) {
-      initials = (words[0][0] + words[1][0]).toUpperCase();
-    } else {
-      initials = words[0].slice(0, 2).toUpperCase();
-    }
-
-    var wrapper = document.createElement('div');
-    wrapper.className = 'rm-account-dropdown';
-
-    var trigger = document.createElement('button');
-    trigger.className = 'rm-account-trigger';
-    trigger.type = 'button';
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-haspopup', 'menu');
-
-    var badge = document.createElement('span');
-    badge.className = 'rm-account-avatar';
-    badge.setAttribute('aria-hidden', 'true');
-    badge.textContent = initials;
-    var nameSpan = document.createElement('span');
-    nameSpan.className = 'rm-account-name';
-    nameSpan.textContent = username;
-    var caret = document.createElement('span');
-    caret.className = 'rm-account-caret';
-    caret.setAttribute('aria-hidden', 'true');
-    caret.innerHTML = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3" stroke-linecap="round"/></svg>';
-    trigger.appendChild(badge);
-    trigger.appendChild(nameSpan);
-    trigger.appendChild(caret);
-
-    var panel = document.createElement('div');
-    panel.className = 'rm-account-panel';
-    panel.setAttribute('role', 'menu');
-
-    // Header with full name + profile link
-    var head = document.createElement('a');
-    head.className = 'rm-account-panel-head';
-    head.href = profileHref;
-    head.setAttribute('role', 'menuitem');
-    head.innerHTML = '<span class="rm-account-avatar rm-account-avatar-lg" aria-hidden="true">' + initials + '</span>' +
-                    '<span><span class="rm-account-panel-name">' + username + '</span>' +
-                    '<span class="rm-account-panel-view">View profile</span></span>';
-    panel.appendChild(head);
-    // Divider
-    var sep = document.createElement('div');
-    sep.className = 'rm-account-panel-sep';
-    panel.appendChild(sep);
-    // Clone the original ul so Redmine's links (My account / Sign out /
-    // administration shortcut) are preserved. Hide original.
-    panel.appendChild(ul.cloneNode(true));
-    ul.setAttribute('data-rm-original', 'true');
-    ul.style.display = 'none';
-
-    wrapper.appendChild(trigger);
-    account.insertBefore(wrapper, account.firstChild);
-    // Mount the panel on <body> so it escapes #top-menu's cascade (white
-    // text from #top-menu ul li a) and its overflow:hidden clip.
-    document.body.appendChild(panel);
-    if (loggedas) loggedas.style.display = 'none';
-
-    function open() {
-      // Track trigger position so the fixed panel aligns under it.
-      var r = trigger.getBoundingClientRect();
-      panel.style.top = (r.bottom + 6) + 'px';
-      panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
-      panel.classList.add('is-open');
-      trigger.setAttribute('aria-expanded', 'true');
-    }
-    function close() {
-      panel.classList.remove('is-open');
-      trigger.setAttribute('aria-expanded', 'false');
-    }
-    trigger.addEventListener('click', function (e) {
-      e.stopPropagation();
-      panel.classList.contains('is-open') ? close() : open();
-    });
-    document.addEventListener('click', function (e) {
-      if (!wrapper.contains(e.target)) close();
-    });
-    trigger.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { close(); trigger.focus(); }
-    });
-  }
-
-  /* ── SEARCH WIDGET: magnifier icon inline ───────────────── */
-  function initSearchWidget() {
-    var form = qs('#quick-search form');
-    var input = qs('#quick-search #q');
-    if (!form || !input) return;
-    if (qs('.rm-search-icon', form)) return; // idempotent
-    input.setAttribute('placeholder', input.getAttribute('placeholder') || 'Search');
-    // Hide the "Search:" label's visible text but keep the element for a11y.
-    // Redmine renders <label for="q">Search:</label> as a stray text node
-    // that otherwise collides with the magnifier.
-    var label = qs('label', form);
-    if (label) label.classList.add('rm-visually-hidden');
-    // Also strip any loose text nodes inside the form ("Search:" lives
-    // sometimes as raw text outside the label).
-    Array.from(form.childNodes).forEach(function (n) {
-      if (n.nodeType === 3 && n.textContent.trim()) n.textContent = '';
-    });
-    var icon = document.createElement('span');
-    icon.className = 'rm-search-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="4.5"/><path d="M10 10l3 3" stroke-linecap="round"/></svg>';
-    input.parentNode.insertBefore(icon, input);
-  }
-
-  /* ── HAMBURGER MENU (mobile) ─────────────────────────────── */
-  function initHamburger() {
-    var topMenu = qs('#top-menu');
-    if (!topMenu) return;
-
-    var btn = document.createElement('button');
-    btn.id = 'rm-hamburger';
-    btn.setAttribute('aria-label', 'Toggle menu');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<span></span><span></span><span></span>';
-    topMenu.insertBefore(btn, topMenu.firstChild);
-
-    function close() {
-      document.body.classList.remove('nav-open');
-      btn.setAttribute('aria-expanded', 'false');
-    }
-
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = document.body.classList.toggle('nav-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-
-    // close on outside tap
-    document.addEventListener('click', function (e) {
-      if (document.body.classList.contains('nav-open') && !topMenu.contains(e.target)) {
-        close();
-      }
-    });
-
-    // close when a nav link is tapped
-    topMenu.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', close);
-    });
-
-    // close on resize to desktop
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 899) close();
-    });
-  }
-
   /* ── INIT ─────────────────────────────────────────────────── */
   function init() {
-    scheduleLayoutAdjust();
-    initSidebar();
     initDarkMode();
     initCollapsible();
-    highlightNav();
-    initHamburger();
     initProjectBadge();
-    initSearchWidget();
-    initAccountDropdown();
     // A stored scheme that was since removed would leave the page without colours
     if (currentSchemeId() && !findScheme(currentSchemeId())) applyScheme('');
     initSchemePicker();
     initSchemeSettings();
     initSidebarSettings();
     initDensitySettings();
+    initFontSettings();
     initFilterSummary();
     initSplitPreview();
     initLightbox();
@@ -2031,13 +1789,10 @@
     initIssueRowSame();
     initLongPress();
     initDialogs();
-    initPrint();
-    watchSidebar();
     initSidebarFit();
-    initGantt();
     initSelectionCaret();
     initListHeaders();
-    window.addEventListener('resize', adjustLayout);
+    syncCharts();
   }
 
   if (document.readyState === 'loading') {

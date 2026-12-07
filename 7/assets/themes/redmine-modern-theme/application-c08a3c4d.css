@@ -216,7 +216,10 @@ html.dark-mode  { color-scheme: dark; }
   --rm-topbar-fg:    #FFFFFFE0;
   --rm-topbar-hover: #FFFFFF21;
 
-  --rm-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* --rm-font-pick / --rm-heading-pick: a font chosen on My account (theme.js sets them on
+     <html> as `"Name",`). In front of the stack, so a missing font changes nothing. */
+  --rm-font: var(--rm-font-pick,) 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rm-font-heading: var(--rm-heading-pick,) var(--rm-font);
   --rm-mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Consolas, Menlo, 'Liberation Mono', monospace;
 
   --rm-r-sm: .25rem;  --rm-r: .5rem;  --rm-r-md: .75rem;  --rm-r-lg: 1rem;
@@ -748,6 +751,7 @@ nav.top-menu {
 
 /* ── 7. TYPOGRAPHY, HEADINGS ───────────────────────────────── */
 #content h1, h2, h3, h4, h5, h6 { color: var(--rm-fg); }
+h1, h2, h3, h4, h5, h6, .ui-dialog-title { font-family: var(--rm-font-heading); }
 h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.015em; margin-block-end: 16px; }
 h3 { font-size: 1rem; font-weight: 600; }
 h4 { font-weight: 600; border-color: var(--rm-border); }
@@ -1455,6 +1459,19 @@ div.tabs-buttons button { background: var(--rm-surface); border: 1px solid var(-
 #rm-layout .rm-side-options, #rm-density .rm-side-options { display: flex; gap: .5rem;
 }
 #rm-density .rm-scheme-hint { margin: .5rem 0 0; font-size: .75rem; color: var(--rm-muted); }
+/* Fonts (My account) */
+#rm-fonts .rm-font-row { display: grid; grid-template-columns: 7rem minmax(0, 16rem) minmax(0, 16rem); gap: .5rem; align-items: center; margin-block-end: .5rem; }
+#rm-fonts .rm-font-row label { font-weight: 500; }
+#rm-fonts .rm-font-row :is(select, input) { inline-size: 100%; min-inline-size: 0; margin: 0; }
+#rm-fonts .rm-scheme-hint { margin: .5rem 0 0; font-size: .75rem; color: var(--rm-muted); }
+#rm-fonts .rm-font-missing { margin: -.25rem 0 .5rem 7.5rem; }
+#rm-fonts .rm-font-missing:empty { display: none; }
+#rm-fonts .rm-font-sample { margin: .75rem 0 0; padding: .75rem 1rem; border: 1px solid var(--rm-border); border-radius: var(--rm-r); background: var(--rm-bg); }
+#rm-fonts .rm-font-sample b { display: block; margin-block-end: .25rem; font: 700 1.125rem/1.3 var(--rm-font-heading); letter-spacing: -.01em; }
+@media (max-width: 599px) {
+  #rm-fonts .rm-font-row { grid-template-columns: minmax(0, 1fr); }
+  #rm-fonts .rm-font-missing { margin-inline-start: 0; }
+}
 .rm-density-preview { display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 46px; padding: 5px 7px; border-radius: var(--rm-r-sm); background: var(--rm-bg); }
 .rm-density-preview.rm-density-compact { gap: 3px; }
 .rm-density-preview i { display: block; height: 4px; border-radius: 2px; background: var(--rm-border-2); }

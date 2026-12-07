@@ -12,7 +12,7 @@
 <link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
 <link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
 <link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
-<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-6b3e0b98.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-c08a3c4d.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
 <script type="importmap" data-turbo-track="reload">{
@@ -83,7 +83,7 @@
 $(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
 //]]>
 </script>
-<script src="./assets/themes/redmine-modern-theme/theme-a7fe43ca.js"></script>
+<script src="./assets/themes/redmine-modern-theme/theme-7c712b0d.js"></script>
 <script>
 //<![CDATA[
 rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
@@ -109,7 +109,7 @@ var wikiImageMimeTypes = ["image/avif","image/gif","image/jpeg","image/png","ima
 <div class="flyout-menu js-flyout-menu">
 
         <div class="flyout-menu__search">
-            <form action="/search" accept-charset="UTF-8" name="form-fe76b6da" method="get">
+            <form action="/search" accept-charset="UTF-8" name="form-cd1611f0" method="get">
             
             <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
             <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
@@ -159,7 +159,7 @@ var wikiImageMimeTypes = ["image/avif","image/gif","image/jpeg","image/png","ima
     <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
 
     <div id="quick-search">
-        <form action="/search" accept-charset="UTF-8" name="form-560d4222" method="get">
+        <form action="/search" accept-charset="UTF-8" name="form-4ecf8213" method="get">
         <input type="hidden" name="scope" autocomplete="off" />
         
         <label for='q'>
@@ -232,7 +232,7 @@ $('#sidebar-switch-panel').css('visibility', 'visible');
   </div>
 </div>
 
-  <div id="tab-content-general" class="tab-content"><form action="/settings/edit" accept-charset="UTF-8" name="form-fb475797" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-general" class="tab-content"><form action="/settings/edit" accept-charset="UTF-8" name="form-5adf4144" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <div class="box tabular settings">
 <p><label for="settings_app_title">Application title</label><input type="text" name="settings[app_title]" id="settings_app_title" value="Redmine" size="30" /></p>
@@ -305,7 +305,7 @@ var wikiToolbar = new jsToolBar(document.getElementById('settings_welcome_text')
 
 //]]>
 </script></div>
-  <div id="tab-content-display" style="display:none" class="tab-content"><form action="/settings/edit?tab=display" accept-charset="UTF-8" name="form-b70995ea" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-display" style="display:none" class="tab-content"><form action="/settings/edit?tab=display" accept-charset="UTF-8" name="form-34d2bcc8" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <div class="box tabular settings">
 <p><label for="settings_ui_theme">Theme</label><select name="settings[ui_theme]" id="settings_ui_theme"><option value="">Default</option>
@@ -385,8 +385,8 @@ var wikiToolbar = new jsToolBar(document.getElementById('settings_welcome_text')
 <option value="%B %d, %Y">December 07, 2026 (B dd, yyyy)</option></select></p>
 
 <p><label for="settings_time_format">Time format</label><select name="settings[time_format]" id="settings_time_format"><option selected="selected" value="">Based on user&#39;s language</option>
-<option value="%H:%M">10:13</option>
-<option value="%I:%M %p">10:13 AM</option></select></p>
+<option value="%H:%M">12:26</option>
+<option value="%I:%M %p">12:26 PM</option></select></p>
 
 <p><label for="settings_timespan_format">Time span format</label><select name="settings[timespan_format]" id="settings_timespan_format"><option value="decimal">0.75</option>
 <option selected="selected" value="minutes">0:45 h</option></select></p>
@@ -450,7 +450,7 @@ var wikiToolbar = new jsToolBar(document.getElementById('settings_welcome_text')
 
 //]]>
 </script></div>
-  <div id="tab-content-authentication" style="display:none" class="tab-content"><form action="/settings/edit?tab=authentication" accept-charset="UTF-8" name="form-aa55cf54" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-authentication" style="display:none" class="tab-content"><form action="/settings/edit?tab=authentication" accept-charset="UTF-8" name="form-edc5cbe6" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <div class="box tabular settings">
 <p><label for="settings_login_required">Authentication required</label><select name="settings[login_required]" id="settings_login_required"><option value="1">Yes</option>
@@ -528,7 +528,7 @@ var wikiToolbar = new jsToolBar(document.getElementById('settings_welcome_text')
 
 <input type="submit" name="commit" value="Save" data-disable-with="Save" />
 </form></div>
-  <div id="tab-content-integrations" style="display:none" class="tab-content"><form action="/settings/edit?tab=integrations" accept-charset="UTF-8" name="form-2434ac21" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-integrations" style="display:none" class="tab-content"><form action="/settings/edit?tab=integrations" accept-charset="UTF-8" name="form-09927419" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <div class="box tabular settings">
 <p><label for="settings_rest_api_enabled">Enable REST web service</label><input type="hidden" name="settings[rest_api_enabled]" value="0" autocomplete="off" /><input type="checkbox" name="settings[rest_api_enabled]" id="settings_rest_api_enabled" value="1" checked="checked" /></p>
@@ -540,7 +540,7 @@ var wikiToolbar = new jsToolBar(document.getElementById('settings_welcome_text')
 
 <input type="submit" name="commit" value="Save" data-disable-with="Save" />
 </form></div>
-  <div id="tab-content-projects" style="display:none" class="tab-content"><form action="/settings/edit?tab=projects" accept-charset="UTF-8" name="form-ddcb1188" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-projects" style="display:none" class="tab-content"><form action="/settings/edit?tab=projects" accept-charset="UTF-8" name="form-dafe0ca6" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <div class="box tabular settings">
 <p><label for="settings_default_projects_public">New projects are public by default</label><input type="hidden" name="settings[default_projects_public]" value="0" autocomplete="off" /><input type="checkbox" name="settings[default_projects_public]" id="settings_default_projects_public" value="1" checked="checked" /></p>
@@ -621,7 +621,7 @@ $(document).ready(function(){
 
 <input type="submit" name="commit" value="Save" data-disable-with="Save" />
 </form></div>
-  <div id="tab-content-users" style="display:none" class="tab-content"><form action="/settings/edit?tab=users" accept-charset="UTF-8" name="form-392ea555" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-users" style="display:none" class="tab-content"><form action="/settings/edit?tab=users" accept-charset="UTF-8" name="form-1c9817a6" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
   <div class="box tabular settings">
     <p><label for="settings_max_additional_emails">Maximum number of additional email addresses</label><input type="text" name="settings[max_additional_emails]" id="settings_max_additional_emails" value="5" size="6" /></p>
@@ -808,7 +808,7 @@ $(document).ready(function(){
 
   <input type="submit" name="commit" value="Save" data-disable-with="Save" />
 </form></div>
-  <div id="tab-content-issues" style="display:none" class="tab-content"><form action="/settings/edit?tab=issues" accept-charset="UTF-8" name="form-fcd024dd" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-issues" style="display:none" class="tab-content"><form action="/settings/edit?tab=issues" accept-charset="UTF-8" name="form-b169409b" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <div class="box tabular settings">
 <p><label for="settings_cross_project_issue_relations">Allow cross-project issue relations</label><input type="hidden" name="settings[cross_project_issue_relations]" value="0" autocomplete="off" /><input type="checkbox" name="settings[cross_project_issue_relations]" id="settings_cross_project_issue_relations" value="1" /></p>
@@ -1040,7 +1040,7 @@ $(document).ready(function(){
 
 <input type="submit" name="commit" value="Save" data-disable-with="Save" />
 </form></div>
-  <div id="tab-content-timelog" style="display:none" class="tab-content"><form action="/settings/edit?tab=timelog" accept-charset="UTF-8" name="form-8ed74179" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-timelog" style="display:none" class="tab-content"><form action="/settings/edit?tab=timelog" accept-charset="UTF-8" name="form-5ff8f124" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <div class="box tabular settings">
 <p><label>Required fields for time logs</label><input type="hidden" name="settings[timelog_required_fields][]" id="settings_timelog_required_fields_" value="" autocomplete="off" /><label class="block"><input type="checkbox" name="settings[timelog_required_fields][]" value="issue_id" />Issue</label><label class="block"><input type="checkbox" name="settings[timelog_required_fields][]" value="comments" />Comment</label></p>
@@ -1115,7 +1115,7 @@ $(document).ready(function(){
 
 <input type="submit" name="commit" value="Save" data-disable-with="Save" />
 </form></div>
-  <div id="tab-content-attachments" style="display:none" class="tab-content"><form action="/settings/edit?tab=attachments" accept-charset="UTF-8" name="form-a615518a" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-attachments" style="display:none" class="tab-content"><form action="/settings/edit?tab=attachments" accept-charset="UTF-8" name="form-97658cd9" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <div class="box tabular settings">
 <p><label for="settings_attachment_max_size">Maximum attachment size</label><input type="text" name="settings[attachment_max_size]" id="settings_attachment_max_size" value="5120" size="6" /> KB</p>
@@ -1145,7 +1145,7 @@ $(document).ready(function(){
 <br />Configure your SMTP server in config/configuration.yml and restart the application to enable them.</p>
 </div>
 </div>
-  <div id="tab-content-mail_handler" style="display:none" class="tab-content"><form action="/settings/edit?tab=mail_handler" accept-charset="UTF-8" name="form-9fd0e062" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-mail_handler" style="display:none" class="tab-content"><form action="/settings/edit?tab=mail_handler" accept-charset="UTF-8" name="form-9eb326c6" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <div class="box tabular settings">
   <p>
@@ -1182,7 +1182,7 @@ $(document).ready(function(){
 <input type="submit" name="commit" value="Save" data-disable-with="Save" />
 
 </form></div>
-  <div id="tab-content-repositories" style="display:none" class="tab-content"><form action="/settings/edit?tab=repositories" accept-charset="UTF-8" name="form-50ed0c0f" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+  <div id="tab-content-repositories" style="display:none" class="tab-content"><form action="/settings/edit?tab=repositories" accept-charset="UTF-8" name="form-b8c14431" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
 
 <fieldset class="box settings enabled_scm">
 <legend>Enabled SCM</legend>

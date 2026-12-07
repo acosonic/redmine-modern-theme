@@ -11,7 +11,7 @@
 <link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
 <link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
 <link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
-<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-6b3e0b98.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-c08a3c4d.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
 <script type="importmap" data-turbo-track="reload">{
@@ -82,7 +82,7 @@
 $(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
 //]]>
 </script>
-<script src="./assets/themes/redmine-modern-theme/theme-a7fe43ca.js"></script>
+<script src="./assets/themes/redmine-modern-theme/theme-7c712b0d.js"></script>
 <script>
 //<![CDATA[
 rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
@@ -114,7 +114,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
 <div class="flyout-menu js-flyout-menu">
 
         <div class="flyout-menu__search">
-            <form action="/projects/dwh/search" accept-charset="UTF-8" name="form-486d9fda" method="get">
+            <form action="/projects/dwh/search" accept-charset="UTF-8" name="form-2c45626e" method="get">
             <input type="hidden" name="issues" value="1" autocomplete="off" />
             <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
             <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
@@ -166,7 +166,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
     <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
 
     <div id="quick-search">
-        <form action="/projects/dwh/search" accept-charset="UTF-8" name="form-2e085853" method="get">
+        <form action="/projects/dwh/search" accept-charset="UTF-8" name="form-33341bb1" method="get">
         <input type="hidden" name="scope" autocomplete="off" />
         <input type="hidden" name="issues" value="1" autocomplete="off" />
         <label for='q'>
@@ -359,7 +359,7 @@ This will also delete 1 subtask(s)." class="icon icon-del " rel="nofollow" data-
   <span class="issues-stat"><span class="badge badge-issues-count"><a href="/issues?parent_id=~86&amp;set_filter=true&amp;status_id=%2A">1</a></span> (<span class="open">0 open</span> &#8212; <span class="closed"><a href="/issues?parent_id=~86&amp;set_filter=true&amp;status_id=c">1 closed</a></span>)</span>
 </p>
 
-<form data-cm-url="/issues/context_menu" action="/issues/86" accept-charset="UTF-8" name="form-11229381" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+<form data-cm-url="/issues/context_menu" action="/issues/86" accept-charset="UTF-8" name="form-ac6dc67f" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
   <div class="subtasks-wrapper">
     <table class="list issues odd-even"><tr class="issue issue-89 hascontextmenu issue tracker-2 status-6 priority-3 priority-high3 closed child behind-schedule created-by-me assigned-to-me" id="issue-89"><td class="checkbox"><input type="checkbox" name="ids[]" value="89" /></td><td class="subject"><a class="issue tracker-2 status-6 priority-3 priority-high3 closed child behind-schedule created-by-me assigned-to-me" href="./issues-89.html">Feature #89</a>: Translate onboarding screens to Serbian</td><td class="status">Rejected</td><td class="assigned_to"><a class="user active" href="./users-3.html">Redmine Admin</a></td><td class="start_date">11/13/2026</td><td class="due_date">11/30/2026</td><td class="done_ratio"><table class="progress progress-80"><tr><td style="width: 80%;" class="closed" title="80%"></td><td style="width: 20%;" class="todo"></td></tr></table><p class="percent"></p></td><td class="buttons"><a data-confirm="Are you sure?" title="Remove subtask" class="icon-only icon-link-break" rel="nofollow" data-method="put" href="/issues/89?back_url=%2Fissues%2F86&amp;issue%5Bparent_issue_id%5D=&amp;no_flash=1"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--link-break"></use></svg><span class="icon-label">Remove subtask</span></a><a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a></td></tr></table>
   </div>
@@ -377,7 +377,7 @@ This will also delete 1 subtask(s)." class="icon icon-del " rel="nofollow" data-
 </p>
 
 
-<form class="new_relation" id="new-relation-form" style="display: none;" action="/issues/86/relations" accept-charset="UTF-8" data-remote="true" name="new-relation-form-3fcd1b66" method="post">
+<form class="new_relation" id="new-relation-form" style="display: none;" action="/issues/86/relations" accept-charset="UTF-8" data-remote="true" name="new-relation-form-923ecb02" method="post">
 <p><select onchange="setPredecessorFieldsVisibility();" name="relation[relation_type]" id="relation_relation_type"><option selected="selected" value="relates">Related to</option>
 <option value="duplicates">Is duplicate of</option>
 <option value="duplicated">Has duplicate</option>
@@ -514,7 +514,7 @@ This will also delete 1 subtask(s)." class="icon icon-del " rel="nofollow" data-
 <div style="clear: both;"></div>
   <div id="update" style="display:none;">
     <h3>Edit</h3>
-    <form class="edit_issue" id="issue-form" enctype="multipart/form-data" action="/issues/86" accept-charset="UTF-8" name="issue-form-b0dbefc1" method="post"><input type="hidden" name="_method" value="patch" autocomplete="off" /><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
+    <form class="edit_issue" id="issue-form" enctype="multipart/form-data" action="/issues/86" accept-charset="UTF-8" name="issue-form-92c996a1" method="post"><input type="hidden" name="_method" value="patch" autocomplete="off" /><input type="hidden" name="authenticity_token" value="" autocomplete="off" />
     
     
     
