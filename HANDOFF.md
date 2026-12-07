@@ -8,8 +8,9 @@ The Redmine 6 history (production hosts, plugin audits, earlier decisions) is in
 ## State
 
 Branch `redmine-7`, pushed to GitHub on 2026-11-12. Latest pre-release:
-`v2.0.0-beta.4` (2026-12-03, tag on `ecf90ec`: the issue subject as the page heading;
-`main` got the same as `v1.3.0`). Before it: `v2.0.0-beta.3` (tag on `2707a04`, the five
+`v2.0.0-beta.5` (2026-12-07, tag on `98a9100`: the Gogh browser and the static preview;
+`main` got the same as `v1.4.0`). Before it: `v2.0.0-beta.4` (2026-12-03, tag on `ecf90ec`:
+the issue subject as the page heading; `v1.3.0` on `main`), `v2.0.0-beta.3` (tag on `2707a04`, the five
 Klar items below; `v1.2.0` on `main`), `v2.0.0-beta.2` (2026-12-02, the UX brief below; tag on `967a963`; the later
 commits only add README screenshots). `main` keeps `v1.x` for Redmine 6; the same
 UX brief was ported there by hand and released as `v1.1.0` on 2026-12-03 — the branches
