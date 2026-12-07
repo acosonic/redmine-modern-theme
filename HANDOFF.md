@@ -14,13 +14,14 @@ silently undone, and what is still open.**
 the Klar theme"; `v2.0.0-beta.3`) and **`v1.1.0`** (tag on
 `74e5dee`, marked Latest) carries the UX brief below plus everything since `v1.0.0`; the
 two later commits only add README screenshots. **Deployed to `redmine.inctime.com`
-on 2026-12-07 at `6a058a7`** (adds the Gogh browser and the My account `.splitcontent` fix;
-rollback `3c85c00`, which has the Klar items and the issue heading; before those `3c9c8da`,
+on 2026-12-07 at `ab8ccd9`** (adds the Fonts setting; rollback `6a058a7`, which has the Gogh
+browser and the My account `.splitcontent` fix; before those `3c85c00`, which has the Klar
+items and the issue heading; before those `3c9c8da`,
 before the Klar items `99782c1`, before the UX brief `91e3010`): pull, restart,
 login 200 after ~8 s, the served `application-*.css` and `theme-*.js` contain the new
 rules and functions. Nobody has looked at it logged in yet (2FA) — the UX brief is
 still unseen there with the plugins (see the UX brief section), and so are the Gogh
-browser and the My account fix. Redmine 7 lives on the `redmine-7`
+browser, the My account fix and the Fonts setting. Redmine 7 lives on the `redmine-7`
 branch (`v2.0.0-beta.5`); the branches are never merged, a fix wanted on both is
 written twice. A static, click-through copy of this branch is public at
 <https://acosonic.github.io/redmine-modern-theme/6/> (branch `gh-pages`, generated; see
