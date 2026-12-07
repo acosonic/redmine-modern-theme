@@ -144,6 +144,10 @@ All taken on Redmine 7.0.3 with the theme's test data.
 |---|---|
 | ![Gantt, dark](screenshots/dark-gantt.png) | ![Scheme picker](screenshots/dark-scheme-picker.png) |
 
+| Browsing every Gogh palette | On a phone |
+|---|---|
+| ![Gogh browser: a side panel, the page changes with each click](screenshots/dark-gogh-browser.png) | <img src="screenshots/mobile-gogh-browser.png" width="220" alt="Gogh browser as a bottom sheet on a phone"> |
+
 **Working with issues and text**
 
 | Compact density, collapsed filters with a summary | Density on My account |
