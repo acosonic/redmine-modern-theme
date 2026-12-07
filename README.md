@@ -87,12 +87,12 @@ rm -rf /path/to/redmine/themes/modern-redmine-theme
 
 ### Colour schemes
 
-Pick a scheme on **My account** — 27 curated ones, or search all ~1,250 Gogh palettes. The four you used last sit in the account menu.
+Pick a scheme on **My account** — 27 curated ones, or search all ~1,250 Gogh palettes. The four you used last sit in the account menu. **Browse Gogh schemes…** in the account menu opens every palette in a side panel: the page stays in view and changes with each click.
 
 | My account | Account menu |
 |-------|------|
 | ![Colour scheme picker on My account](screenshots/light-scheme-picker.png) | ![Recent schemes in the account menu](screenshots/light-account-menu.png) |
-| ![Searching every Gogh palette, with accent choice](screenshots/dark-gogh-search.png) | |
+| ![Searching every Gogh palette, with accent choice](screenshots/dark-gogh-search.png) | ![Browsing every Gogh palette in a side panel](screenshots/dark-gogh-browser.png) |
 
 | | | |
 |---|---|---|
