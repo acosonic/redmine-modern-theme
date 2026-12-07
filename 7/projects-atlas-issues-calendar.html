@@ -11,7 +11,7 @@
 <link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
 <link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
 <link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
-<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-921e7f8d.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-6b3e0b98.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
 <script type="importmap" data-turbo-track="reload">{
@@ -82,7 +82,7 @@
 $(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
 //]]>
 </script>
-<script src="./assets/themes/redmine-modern-theme/theme-eee87335.js"></script>
+<script src="./assets/themes/redmine-modern-theme/theme-a7fe43ca.js"></script>
 <script>
 //<![CDATA[
 rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
@@ -108,7 +108,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
 <div class="flyout-menu js-flyout-menu">
 
         <div class="flyout-menu__search">
-            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-42f310b4" method="get">
+            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-e38d8a10" method="get">
             
             <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
             <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
@@ -160,7 +160,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
     <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
 
     <div id="quick-search">
-        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-d639d4a4" method="get">
+        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-22a8fe65" method="get">
         <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
         
         <label for='q'>
@@ -227,7 +227,7 @@ $('#sidebar-switch-panel').css('visibility', 'visible');
         <h2>Calendar</h2>
 
 
-<form id="query_form" action="/projects/atlas/issues/calendar" accept-charset="UTF-8" name="query_form-2c225d1a" method="get">
+<form id="query_form" action="/projects/atlas/issues/calendar" accept-charset="UTF-8" name="query_form-1e006c6e" method="get">
 <input type="hidden" name="set_filter" id="set_filter" value="1" autocomplete="off" />
 <input type="hidden" name="calendar" id="calendar" value="1" autocomplete="off" />
 
@@ -358,7 +358,7 @@ $(document).ready(function(){
 </div>
 </form>
 
-<form data-cm-url="/issues/context_menu" action="/projects/atlas/issues/calendar" accept-charset="UTF-8" name="form-8c35e92e" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/projects/atlas/issues/calendar" autocomplete="off" />
+<form data-cm-url="/issues/context_menu" action="/projects/atlas/issues/calendar" accept-charset="UTF-8" name="form-9be4e581" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/projects/atlas/issues/calendar" autocomplete="off" />
 <ul class="cal">
   <li scope="col" title="Week" class="calhead week-number"></li>
     <li scope="col" class="calhead">Sunday</li>
@@ -411,26 +411,26 @@ $(document).ready(function(){
         <span class="abbr-day">(Wed)</span>
       </p>
     </li>
-    <li class="this-month today calbody">
+    <li class="this-month calbody">
       <p class="day-num">
         <span class="day-value">3</span>
         <span class="abbr-day">(Thu)</span>
       </p>
-          <div class="issue tracker-3 status-3 priority-4 priority-high2 behind-schedule created-by-me tooltip hascontextmenu ending">
+          <div class="issue tracker-3 status-3 priority-4 priority-high2 overdue behind-schedule created-by-me tooltip hascontextmenu ending">
             Atlas Billing -
             
             <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-end"></use></svg>
             
-            <a class="issue tracker-3 status-3 priority-4 priority-high2 behind-schedule created-by-me" href="./issues-34.html">Support #34</a>: Refactor payment provider a...
-            <span class="tip"><a class="issue tracker-3 status-3 priority-4 priority-high2 behind-schedule created-by-me" href="./issues-34.html">Support #34</a>: Refactor payment provider adapters<br /><br /><strong>Project</strong>: <a href="./projects-atlas-billing.html">Atlas Billing</a><br /><strong>Status</strong>: Resolved<br /><strong>Start date</strong>: 11/11/2026<br /><strong>Due date</strong>: 12/03/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-2 s13 avatar" title="Assignee">LF</span> Lucía Fernández<br /><strong>Priority</strong>: Urgent</span>
+            <a class="issue tracker-3 status-3 priority-4 priority-high2 overdue behind-schedule created-by-me" href="./issues-34.html">Support #34</a>: Refactor payment provider a...
+            <span class="tip"><a class="issue tracker-3 status-3 priority-4 priority-high2 overdue behind-schedule created-by-me" href="./issues-34.html">Support #34</a>: Refactor payment provider adapters<br /><br /><strong>Project</strong>: <a href="./projects-atlas-billing.html">Atlas Billing</a><br /><strong>Status</strong>: Resolved<br /><strong>Start date</strong>: 11/11/2026<br /><strong>Due date</strong>: 12/03/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-2 s13 avatar" title="Assignee">LF</span> Lucía Fernández<br /><strong>Priority</strong>: Urgent</span>
             <input type="checkbox" name="ids[]" value="34" style="display:none;" />
-</div>          <div class="issue tracker-1 status-3 priority-1 priority-lowest tooltip hascontextmenu ending">
+</div>          <div class="issue tracker-1 status-3 priority-1 priority-lowest overdue behind-schedule tooltip hascontextmenu ending">
             Atlas API -
             
             <svg class="s18 icon-svg icon-rtl" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--bullet-end"></use></svg>
             
-            <a class="issue tracker-1 status-3 priority-1 priority-lowest" href="./issues-23.html">Bug #23</a>: Dark mode: unreadable text ...
-            <span class="tip"><a class="issue tracker-1 status-3 priority-1 priority-lowest" href="./issues-23.html">Bug #23</a>: Dark mode: unreadable text in tooltips<br /><br /><strong>Project</strong>: <a href="./projects-atlas-api.html">Atlas API</a><br /><strong>Status</strong>: Resolved<br /><strong>Start date</strong>: 11/15/2026<br /><strong>Due date</strong>: 12/03/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-0 s13 avatar" title="Assignee">MŠ</span> Mila Šarić<br /><strong>Priority</strong>: Low</span>
+            <a class="issue tracker-1 status-3 priority-1 priority-lowest overdue behind-schedule" href="./issues-23.html">Bug #23</a>: Dark mode: unreadable text ...
+            <span class="tip"><a class="issue tracker-1 status-3 priority-1 priority-lowest overdue behind-schedule" href="./issues-23.html">Bug #23</a>: Dark mode: unreadable text in tooltips<br /><br /><strong>Project</strong>: <a href="./projects-atlas-api.html">Atlas API</a><br /><strong>Status</strong>: Resolved<br /><strong>Start date</strong>: 11/15/2026<br /><strong>Due date</strong>: 12/03/2026<br /><strong>Assignee</strong>: <span role="img" class="avatar-color-0 s13 avatar" title="Assignee">MŠ</span> Mila Šarić<br /><strong>Priority</strong>: Low</span>
             <input type="checkbox" name="ids[]" value="23" style="display:none;" />
 </div>    </li>
     <li class="this-month calbody">
@@ -454,7 +454,7 @@ $(document).ready(function(){
         <span class="abbr-day">(Sun)</span>
       </p>
     </li>
-    <li class="this-month calbody">
+    <li class="this-month today calbody">
       <p class="day-num">
         <span class="day-value">7</span>
         <span class="abbr-day">(Mon)</span>

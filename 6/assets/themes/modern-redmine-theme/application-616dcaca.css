@@ -858,15 +858,25 @@ a:focus-visible,
 }
 .rm-scheme-dot:hover { transform: scale(1.1) !important; }
 .rm-scheme-dot[aria-checked="true"] { box-shadow: 0 0 0 2px var(--c-surface), 0 0 0 4px var(--c-primary) !important; }
-.rm-account-panel a.rm-scheme-more {
+.rm-account-panel .rm-scheme-more {
   display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font: inherit !important;
+  text-align: left !important;
+  cursor: pointer !important;
   padding: var(--sp-2) var(--sp-3) !important;
   font-size: var(--text-sm) !important;
   color: var(--c-text) !important;
   border-radius: var(--r-sm) !important;
   text-decoration: none !important;
 }
-.rm-account-panel a.rm-scheme-more:hover { background: var(--c-primary-light) !important; color: var(--c-primary) !important; }
+.rm-account-panel .rm-scheme-more:hover { background: var(--c-primary-light) !important; color: var(--c-primary) !important; }
 
 /* My account → Sidebar position (theme.js → initSidebarSettings) */
 #rm-layout .rm-side-options { display: flex !important; gap: var(--sp-2) !important; }
@@ -925,6 +935,90 @@ a:focus-visible,
   transition: border-color var(--t-fast) !important;
 }
 .rm-scheme-card:hover { border-color: var(--c-primary) !important; }
+/* What the palette does to red / yellow / green / blue, under the preview */
+.rm-gogh-dots { display: flex !important; gap: 3px !important; margin: -3px 0 -2px !important; }
+.rm-gogh-dots b { flex: 1 !important; height: 4px !important; border-radius: 2px !important; }
+#rm-schemes .rm-gogh-row { display: flex !important; flex-wrap: wrap !important; gap: var(--sp-2) !important; align-items: center !important; }
+#rm-schemes .rm-gogh-row .rm-gogh-search { flex: 1 1 220px !important; }
+#rm-schemes .rm-gogh-row .rm-gogh-browse { height: 32px !important; margin: 0 !important; }
+
+/* Gogh browser (theme.js goghBrowserBuild): a panel at the side, so the page it recolours
+   stays in view. From 1280px the page and the fixed bars move over instead of being
+   covered; on a phone it is a bottom sheet. */
+#rm-gogh-browser {
+  position: fixed !important;
+  top: 0 !important; bottom: 0 !important; right: 0 !important;
+  z-index: 1040 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  width: min(380px, 100vw) !important;
+  border-left: 1px solid var(--c-border) !important;
+  background: var(--c-surface) !important;
+  color: var(--c-text) !important;
+  box-shadow: var(--shadow-lg) !important;
+  outline: 0 !important;
+}
+#rm-gogh-browser[hidden] { display: none !important; }
+.rm-gogh-head { display: flex !important; align-items: center !important; gap: 8px !important; padding: 12px 10px 8px 16px !important; }
+.rm-gogh-head h2 { flex: 1 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font-size: 1rem !important; font-weight: 600 !important; color: var(--c-text) !important; }
+.rm-gogh-head h2::before { content: none !important; }
+#rm-gogh-browser button.rm-gogh-close {
+  display: inline-flex !important; flex: none !important; align-items: center !important; justify-content: center !important;
+  width: 32px !important; height: 32px !important; margin: 0 !important; padding: 0 !important;
+  border: 1px solid transparent !important; border-radius: var(--r) !important; background: none !important; box-shadow: none !important;
+  color: var(--c-text) !important; cursor: pointer !important;
+}
+#rm-gogh-browser button.rm-gogh-close:hover { background: color-mix(in srgb, var(--c-text) 10%, transparent) !important; }
+.rm-gogh-close::before { content: '×'; font-size: 20px; line-height: 1; }
+.rm-gogh-tools { display: flex !important; gap: 8px !important; padding: 0 16px 8px !important; }
+.rm-gogh-tools .rm-gogh-search { flex: 1 !important; min-width: 0 !important; height: 32px !important; margin: 0 !important; }
+.rm-gogh-kind { display: inline-flex !important; flex: none !important; border: 1px solid var(--c-border-2) !important; border-radius: var(--r) !important; overflow: hidden !important; }
+#rm-gogh-browser .rm-gogh-kind button {
+  height: 30px !important; margin: 0 !important; padding: 0 10px !important; border: 0 !important; border-radius: 0 !important;
+  background: var(--c-surface) !important; box-shadow: none !important; color: var(--c-text) !important;
+  font: 500 var(--text-sm)/1 var(--font-sans) !important; cursor: pointer !important;
+}
+#rm-gogh-browser .rm-gogh-kind button + button { border-left: 1px solid var(--c-border-2) !important; }
+/* not --c-primary: white on the default cyan is 3.7:1 */
+#rm-gogh-browser .rm-gogh-kind button[aria-pressed="true"] { background: var(--c-text) !important; color: var(--c-surface) !important; }
+#rm-gogh-browser .rm-gogh-kind button:focus-visible { outline: 2px solid var(--c-focus-ring) !important; outline-offset: -2px !important; }
+#rm-gogh-browser .rm-gogh-status { margin: 0 !important; padding: 0 16px 8px !important; font-size: var(--text-xs) !important; color: var(--c-text-muted) !important; }
+.rm-gogh-body { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain !important; padding: 4px 16px 16px !important; }
+#rm-gogh-browser .rm-scheme-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)) !important; gap: var(--sp-2) !important; }
+#rm-gogh-browser .rm-scheme-card { overflow: hidden !important; overflow-wrap: anywhere !important; }
+.rm-gogh-more { height: 1px !important; }
+.rm-gogh-foot { display: flex !important; padding: 10px 16px !important; border-top: 1px solid var(--c-border) !important; }
+.rm-gogh-undo, .rm-gogh-browse {
+  padding: 0 12px !important; border: 1px solid var(--c-border-2) !important; border-radius: var(--r) !important;
+  background: var(--c-surface-2) !important; box-shadow: none !important; color: var(--c-text) !important;
+  font: 500 var(--text-sm)/1 var(--font-sans) !important; cursor: pointer !important;
+}
+.rm-gogh-undo:hover:not([disabled]), .rm-gogh-browse:hover { border-color: var(--c-primary) !important; }
+.rm-gogh-undo[disabled] { opacity: .55 !important; cursor: default !important; }
+.rm-gogh-foot .rm-gogh-undo { flex: 1 !important; min-width: 0 !important; height: 32px !important; margin: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+@media screen and (min-width: 1280px) {
+  html.rm-gogh-open body { margin-right: 380px !important; }
+  html.rm-gogh-open #top-menu, html.rm-gogh-open #header { right: 380px !important; }
+}
+@media (max-width: 599px) {
+  #rm-gogh-browser {
+    top: auto !important; left: 0 !important;
+    width: auto !important;
+    height: 58dvh !important;
+    border-left: 0 !important;
+    border-top: 1px solid var(--c-border) !important;
+    border-radius: var(--r-md) var(--r-md) 0 0 !important;
+  }
+}
+@media screen and (max-width: 599px) {
+  html.rm-gogh-open body { padding-bottom: 58dvh !important; }
+  /* the floating buttons would sit on the sheet */
+  html.rm-gogh-open #rm-darkmode-toggle, html.rm-gogh-open #rm-sidebar-toggle { display: none !important; }
+}
+@media (min-width: 600px) {
+  html.rm-gogh-open #rm-darkmode-toggle { right: calc(380px + var(--sp-6)) !important; }
+}
 .rm-scheme-card[aria-checked="true"] { border-color: var(--c-primary) !important; box-shadow: 0 0 0 2px var(--c-primary-ring) !important; font-weight: 600 !important; }
 /* Mini preview: the scheme's own colours are set inline (--p-bg / --p-fg / --p-accent) */
 .rm-scheme-preview {
@@ -1616,7 +1710,11 @@ body.nav-open #rm-hamburger span:nth-child(3) { transform: translateY(-7px) rota
 #main.nosidebar #content { padding-left: var(--sp-6) !important; }
 
 /* ── Overview two-column layout ─────────────────────────── */
-.splitcontent { align-items: flex-start !important; gap: var(--sp-4) !important; }
+/* clear: core makes .splitcontent a scroll container, and such a box is laid out *beside*
+   a float it overlaps. The floated .contextual buttons reach a few px below the heading, so
+   without this the columns got only the width left of the buttons (My account: half the
+   page at 1440px, clipped below ~1250px). */
+.splitcontent { clear: both !important; align-items: flex-start !important; gap: var(--sp-4) !important; }
 .splitcontentleft,
 .splitcontentright {
   background: var(--c-surface) !important;
@@ -4610,6 +4708,7 @@ table.list { font-variant-numeric: tabular-nums !important; }
 @media print {
   #top-menu, #header, #main-menu, #sidebar, #footer, .contextual, .other-formats,
   #rm-sidebar-toggle, #rm-darkmode-toggle, #rm-toast-container, dialog.rm-lightbox,
+  #rm-gogh-browser,
   .rm-split-tab, .next-prev-links, #query_form p.buttons, .copy-pre-content-link, .reaction,
   table.list th.checkbox, table.list td.checkbox, table.list th.buttons, table.list td.buttons { display: none !important; }
   html, body, #wrapper, #main, #content { background: #fff !important; }

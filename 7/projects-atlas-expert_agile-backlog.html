@@ -11,7 +11,7 @@
 <link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
 <link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
 <link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
-<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-921e7f8d.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-6b3e0b98.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
 <script type="importmap" data-turbo-track="reload">{
@@ -82,7 +82,7 @@
 $(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
 //]]>
 </script>
-<script src="./assets/themes/redmine-modern-theme/theme-eee87335.js"></script>
+<script src="./assets/themes/redmine-modern-theme/theme-a7fe43ca.js"></script>
 <script>
 //<![CDATA[
 rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
@@ -110,7 +110,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
 <div class="flyout-menu js-flyout-menu">
 
         <div class="flyout-menu__search">
-            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-4d72b801" method="get">
+            <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-98b355f8" method="get">
             
             <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
             <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
@@ -162,7 +162,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
     <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
 
     <div id="quick-search">
-        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-5d171688" method="get">
+        <form action="/projects/atlas/search" accept-charset="UTF-8" name="form-93af3e72" method="get">
         <input type="hidden" name="scope" value="subprojects" autocomplete="off" />
         
         <label for='q'>
@@ -243,7 +243,7 @@ $('#sidebar-switch-panel').css('visibility', 'visible');
   <a href="/projects/atlas/expert_agile/backlog?container_type=version">Versions</a>
 </div>
 
-<form id="ea_query_form" action="/projects/atlas/expert_agile/backlog" accept-charset="UTF-8" name="ea_query_form-7d2b5053" method="get">
+<form id="ea_query_form" action="/projects/atlas/expert_agile/backlog" accept-charset="UTF-8" name="ea_query_form-d9f7ed3d" method="get">
   
 <input type="hidden" name="container_type" id="container_type" value="sprint" autocomplete="off" />
 
@@ -549,7 +549,7 @@ $(document).ready(function(){
 
 </div>
 
-  <div class="ea-card ea-card-tracker-1 ea-colored ea-backlog-card" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
+  <div class="ea-card ea-card-tracker-1 ea-card-overdue ea-colored ea-backlog-card" style="--ea-accent: #3c9c3c; --ea-tint: #f1f8f1;"
      id="ea-card-23"
      data-issue-id="23"
      data-movable="1">
@@ -819,7 +819,7 @@ $(document).ready(function(){
 
 </div>
 
-  <div class="ea-card ea-card-tracker-3 ea-colored ea-backlog-card" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
+  <div class="ea-card ea-card-tracker-3 ea-card-overdue ea-colored ea-backlog-card" style="--ea-accent: #7f8c34; --ea-tint: #f6f7f1;"
      id="ea-card-34"
      data-issue-id="34"
      data-movable="1">
@@ -1096,7 +1096,7 @@ $(document).ready(function(){
     </span>
 
     
-      <span class="ea-backlog-lane-meta"><span class="ea-backlog-status ea-sprint-open">Open</span> 11/23/2026 – 12/07/2026 · 4 d left</span>
+      <span class="ea-backlog-lane-meta"><span class="ea-backlog-status ea-sprint-open">Open</span> 11/23/2026 – 12/07/2026</span>
       <a class="ea-backlog-lane-complete icon icon-checked" href="/projects/atlas/expert_agile_sprints/2/complete?back_url=%2Fprojects%2Fatlas%2Fexpert_agile%2Fbacklog">Complete sprint</a>
   </h3>
 

@@ -4,24 +4,24 @@
 /* Toolbar icons. Core sets each one as a dark SVG background image, which disappears on
    a dark surface. The same files are used here as masks, so the icon takes the text
    colour in every mode and scheme. The list mirrors core's jstoolbar.css. */
-.jstb_strong { --rm-jst: url("./assets/jstoolbar/bold-9488b1ca.svg"); }
-.jstb_em { --rm-jst: url("./assets/jstoolbar/italic-581bb903.svg"); }
-.jstb_ins { --rm-jst: url("./assets/jstoolbar/underline-7f1532c4.svg"); }
-.jstb_del { --rm-jst: url("./assets/jstoolbar/strikethrough-845fb06b.svg"); }
-.jstb_code { --rm-jst: url("./assets/jstoolbar/letter-c-828e6ed3.svg"); }
-.jstb_h1 { --rm-jst: url("./assets/jstoolbar/h1-2c820a9f.svg"); }
-.jstb_h2 { --rm-jst: url("./assets/jstoolbar/h2-e48db650.svg"); }
-.jstb_h3 { --rm-jst: url("./assets/jstoolbar/h3-97122049.svg"); }
-.jstb_ul { --rm-jst: url("./assets/jstoolbar/list-3397686a.svg"); }
-.jstb_ol { --rm-jst: url("./assets/jstoolbar/list-numbers-9bd169a5.svg"); }
-.jstb_tl { --rm-jst: url("./assets/jstoolbar/list-check-cccb4f48.svg"); }
-.jstb_bq { --rm-jst: url("./assets/jstoolbar/indent-increase-16ddf219.svg"); }
-.jstb_unbq { --rm-jst: url("./assets/jstoolbar/indent-decrease-7146c0c1.svg"); }
-.jstb_precode { --rm-jst: url("./assets/jstoolbar/code-099ac2b5.svg"); }
-.jstb_link { --rm-jst: url("./assets/jstoolbar/wiki_link-6a9c9575.svg"); }
-.jstb_img { --rm-jst: url("./assets/jstoolbar/image-0b4f4f05.svg"); }
-.jstb_table { --rm-jst: url("./assets/jstoolbar/table-0cf07e5d.svg"); }
-.jstb_help { --rm-jst: url("./assets/jstoolbar/help-16e39147.svg"); }
+.jstb_strong { --rm-jst: url("../../jstoolbar/bold-9488b1ca.svg"); }
+.jstb_em { --rm-jst: url("../../jstoolbar/italic-581bb903.svg"); }
+.jstb_ins { --rm-jst: url("../../jstoolbar/underline-7f1532c4.svg"); }
+.jstb_del { --rm-jst: url("../../jstoolbar/strikethrough-845fb06b.svg"); }
+.jstb_code { --rm-jst: url("../../jstoolbar/letter-c-828e6ed3.svg"); }
+.jstb_h1 { --rm-jst: url("../../jstoolbar/h1-2c820a9f.svg"); }
+.jstb_h2 { --rm-jst: url("../../jstoolbar/h2-e48db650.svg"); }
+.jstb_h3 { --rm-jst: url("../../jstoolbar/h3-97122049.svg"); }
+.jstb_ul { --rm-jst: url("../../jstoolbar/list-3397686a.svg"); }
+.jstb_ol { --rm-jst: url("../../jstoolbar/list-numbers-9bd169a5.svg"); }
+.jstb_tl { --rm-jst: url("../../jstoolbar/list-check-cccb4f48.svg"); }
+.jstb_bq { --rm-jst: url("../../jstoolbar/indent-increase-16ddf219.svg"); }
+.jstb_unbq { --rm-jst: url("../../jstoolbar/indent-decrease-7146c0c1.svg"); }
+.jstb_precode { --rm-jst: url("../../jstoolbar/code-099ac2b5.svg"); }
+.jstb_link { --rm-jst: url("../../jstoolbar/wiki_link-6a9c9575.svg"); }
+.jstb_img { --rm-jst: url("../../jstoolbar/image-0b4f4f05.svg"); }
+.jstb_table { --rm-jst: url("../../jstoolbar/table-0cf07e5d.svg"); }
+.jstb_help { --rm-jst: url("../../jstoolbar/help-16e39147.svg"); }
 .jstElements button[class^="jstb_"] {
   position: relative;
   background-image: none;

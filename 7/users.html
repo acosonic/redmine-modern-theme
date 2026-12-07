@@ -12,7 +12,7 @@
 <link rel="shortcut icon" type="image/x-icon" href="./assets/favicon-0e291875.ico" />
 <link rel="stylesheet" href="./assets/jquery/jquery-ui-1.13.2-70e53573.css" media="all" />
 <link rel="stylesheet" href="./assets/tribute-5.1.3-c23a7bf2.css" media="all" />
-<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-921e7f8d.css" media="all" />
+<link rel="stylesheet" href="./assets/themes/redmine-modern-theme/application-6b3e0b98.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/dropdown-06012167.css" media="all" />
 <link rel="stylesheet" href="./assets/themes/redmine-modern-theme/responsive-d6e05a1f.css" media="all" />
 <script type="importmap" data-turbo-track="reload">{
@@ -83,7 +83,7 @@
 $(window).on('load', function(){ warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
 //]]>
 </script>
-<script src="./assets/themes/redmine-modern-theme/theme-eee87335.js"></script>
+<script src="./assets/themes/redmine-modern-theme/theme-a7fe43ca.js"></script>
 <script>
 //<![CDATA[
 rm = window.rm || {};rm.I18n = rm.I18n || {};rm.I18n = Object.freeze({buttonCopy: 'Copy'});
@@ -109,7 +109,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
 <div class="flyout-menu js-flyout-menu">
 
         <div class="flyout-menu__search">
-            <form action="/search" accept-charset="UTF-8" name="form-e705f39a" method="get">
+            <form action="/search" accept-charset="UTF-8" name="form-0ffd68ff" method="get">
             
             <label class="search-magnifier search-magnifier--flyout" for="flyout-search"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--search"></use></svg><span class="icon-label hidden">Search</span></label>
             <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search" />
@@ -159,7 +159,7 @@ var datepickerOptions={dateFormat: 'yy-mm-dd', firstDay: 0, showOn: 'button', bu
     <a href="#" class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
 
     <div id="quick-search">
-        <form action="/search" accept-charset="UTF-8" name="form-e9fa68a9" method="get">
+        <form action="/search" accept-charset="UTF-8" name="form-8b99201d" method="get">
         <input type="hidden" name="scope" autocomplete="off" />
         
         <label for='q'>
@@ -212,7 +212,7 @@ $('#sidebar-switch-panel').css('visibility', 'visible');
 <h2>Users</h2>
 
 
-<form id="query_form" action="/users" accept-charset="UTF-8" name="query_form-4a355f72" method="get">
+<form id="query_form" action="/users" accept-charset="UTF-8" name="query_form-b506aaa8" method="get">
   <input type="hidden" name="set_filter" id="set_filter" value="1" autocomplete="off" />
 <input type="hidden" name="type" id="query_type" value="UserQuery" disabled="disabled" autocomplete="off" />
 <input type="hidden" name="sort" value="login" autocomplete="off" />
@@ -348,7 +348,7 @@ $(function ($) {
 </script>
 </form>
     
-    <form data-cm-url="/users/context_menu" action="/users" accept-charset="UTF-8" name="form-022d3db5" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/users" autocomplete="off" />
+    <form data-cm-url="/users/context_menu" action="/users" accept-charset="UTF-8" name="form-6a2da7cf" method="post"><input type="hidden" name="authenticity_token" value="" autocomplete="off" /><input type="hidden" name="back_url" value="/users" autocomplete="off" />
 <div class="autoscroll">
 <table class="list odd-even users">
 <thead>
@@ -375,7 +375,7 @@ $(function ($) {
         <td class="mail">admin@example.test</td>
         <td class="admin">Yes</td>
         <td class="created_on">11/12/2026 03:15 PM</td>
-        <td class="last_login_on">12/03/2026 02:36 PM</td>
+        <td class="last_login_on">12/07/2026 10:39 AM</td>
     <td class="buttons">
       <a title="Actions" class="icon-only icon-actions js-contextmenu " href="#"><svg class="s18 icon-svg" aria-hidden="true"><use href="./assets/icons-0476c1d7.svg#icon--3-bullets"></use></svg><span class="icon-label">Actions</span></a>
     </td>
@@ -495,7 +495,7 @@ $(function ($) {
 </p>
   <div id="csv-export-options" style="display:none;">
     <h3 class="title">CSV export options</h3>
-    <form id="csv-export-form" action="/users.csv" accept-charset="UTF-8" name="csv-export-form-6a8ec313" method="get">
+    <form id="csv-export-form" action="/users.csv" accept-charset="UTF-8" name="csv-export-form-4f2a306e" method="get">
     <input type="hidden" name="set_filter" value="1" autocomplete="off" /><input type="hidden" name="f[]" value="status" autocomplete="off" /><input type="hidden" name="op[status]" value="=" autocomplete="off" /><input type="hidden" name="v[status][]" value="1" autocomplete="off" /><input type="hidden" name="c[]" value="login" autocomplete="off" /><input type="hidden" name="c[]" value="firstname" autocomplete="off" /><input type="hidden" name="c[]" value="lastname" autocomplete="off" /><input type="hidden" name="c[]" value="mail" autocomplete="off" /><input type="hidden" name="c[]" value="admin" autocomplete="off" /><input type="hidden" name="c[]" value="created_on" autocomplete="off" /><input type="hidden" name="c[]" value="last_login_on" autocomplete="off" /><input type="hidden" name="sort" value="login" autocomplete="off" />
     <input type="hidden" name="query_name" id="query_name" value="_" autocomplete="off" />
     <p>
