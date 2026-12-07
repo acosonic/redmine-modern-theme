@@ -34,11 +34,14 @@ Redmine 7 changed what a theme can lean on, and this branch is built around that
 
 ## Status
 
-Beta. The core pages are done and contrast-checked (WCAG AA) in light, dark and all 27
-schemes. Plugin-specific styling from the Redmine 6 theme has not been ported yet, and
-some less-used pages (repository browser, roadmap, wiki history, admin tables) have only
-had the general treatment. Reports and screenshots are welcome in the
-[issues](https://github.com/acosonic/redmine-modern-theme/issues).
+Beta — the newest one is at the top of the
+[releases](https://github.com/acosonic/redmine-modern-theme/releases) (`v2.0.0-beta.N`).
+The core pages are done and contrast-checked (WCAG AA) in light, dark and all 27 schemes.
+Of plugins, only [redmine_expert_agile](https://github.com/expertZentrale/redmine_expert_agile)
+is styled so far; the plugin styling of the Redmine 6 theme has not been ported. Some
+less-used pages (repository browser, roadmap, wiki history, admin tables) have only had
+the general treatment, and everything has been checked in Chrome only. Reports and
+screenshots are welcome in the [issues](https://github.com/acosonic/redmine-modern-theme/issues).
 
 ## Features
 
@@ -48,9 +51,14 @@ had the general treatment. Reports and screenshots are welcome in the
   Catppuccin, Rosé Pine, Tokyo Night, Solarized Light, GitHub and more — each
   contrast-checked to WCAG AA. Pick one on **My account**; the four used last sit in the
   account menu. Or search **all ~1,250 Gogh palettes** by name and pick an accent.
+- **Browse Gogh schemes…** in the account menu opens every palette in a panel at the side:
+  the page stays in view and changes with each click (a bottom sheet on a phone).
+  Dark / Light / All, filter by name, arrow keys, and a way back to what you had.
 - Sidebar on the left (default) or the right — choose on **My account**; collapse it with
   Redmine's own button.
-- Fonts: pick the **interface** font and a separate **headings** font on **My account**, from the fonts installed on your computer (nothing is downloaded); a font that is missing on another machine simply falls back to the default
+- Fonts: pick the **interface** font and a separate **headings** font on **My account**,
+  from the fonts installed on your computer — nothing is downloaded. A font that is missing
+  on another machine falls back to the default. Saved per browser.
 - Density: **Comfortable** (default) or **Compact** on **My account** — Compact tightens
   rows in lists and the issue history on desktop; text size stays the same. Saved per browser.
 - Collapsed issue filters say what is filtered — `Status: open · Assignee: << me >>` —
@@ -114,12 +122,26 @@ Change the palette by overriding the inputs at the top of `stylesheets/applicati
 Everything else — hover shades, tints, focus rings, the Open Color scale core uses — is
 derived from those.
 
+Colour schemes, fonts, density and the sidebar side are each user's own choice, kept in
+their browser. To change the font **for everyone**, override the stack the same way; the
+font has to be installed on the users' computers or loaded by your stylesheet:
+
+```css
+:root {
+  --rm-font: 'IBM Plex Sans', system-ui, sans-serif;   /* interface */
+  --rm-font-heading: Georgia, serif;                  /* headings; defaults to --rm-font */
+}
+```
+
 ## Development
 
 See [CLAUDE.md](CLAUDE.md) and [HANDOFF.md](HANDOFF.md). Tools live in `src/` (Redmine
 does not publish that folder): `gen-schemes.py` builds the scheme blocks from Gogh,
 `shot.mjs` takes screenshots and runs probes, `contrast.mjs` audits WCAG contrast,
-`seed.rb` fills a local development database.
+`seed.rb` fills a local development database, and `snapshot.mjs` saves a local Redmine as
+the static [preview](https://acosonic.github.io/redmine-modern-theme/) on the `gh-pages`
+branch (`preview.js` switches off what needs a server, `preview-check.mjs` opens every
+page and reports what does not load).
 
 ## Screenshots
 
