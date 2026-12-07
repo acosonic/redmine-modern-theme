@@ -172,6 +172,72 @@ initials, a footer credit.
 - **Subprojects inside the parent's card** on the project board: was already so in this
   theme; nothing changed.
 
+## Gogh browser — 2026-12-07 (same on `main`)
+
+Every Gogh palette as a card in a panel at the side (`goghBrowserBuild` / `goghBrowserOpen`
+in `theme.js`, `#rm-gogh-browser` in section 17). Opened by "Browse Gogh schemes…" in the
+account menu (any page) and "Browse all…" next to the search on My account.
+
+- **A side panel, not a modal** — the point is to watch the page change with each click.
+  From 1280px `body` gets a 380px end margin so nothing is covered; below 600px it is a
+  bottom sheet (58dvh) and `body` gets that much bottom padding.
+- Cards come from `goghCard()`, shared with the search results: the colours are the ones
+  `buildGoghScheme` applies (after the contrast nudging), not the raw palette.
+- The grid is one radio group: one card in the tab order, arrow keys move **and apply**.
+  Cards are added 120 at a time by an IntersectionObserver on `.rm-gogh-more`.
+- "Back to <scheme>" restores what was active when the panel was opened (scheme, Gogh
+  palette and mode). `applyScheme` calls `goghBrowser.sync()` to enable/disable it.
+- Dark / Light / All starts on the current mode. Picking a palette sets the mode, as before.
+
+Verified in Chrome 142 on local Redmine 7.0.3: account menu and My account, light and dark,
+1440 / 1024 / phone, scroll loading, arrows, filter, back, Escape (focus returns to the
+opener), `bodyOverflow` 0, contrast probe clean with the panel open. Not checked: Firefox,
+Safari, a real phone, a screen reader, RTL (the arrow keys are mirrored in code only).
+
+## Static preview (GitHub Pages) — 2026-12-03
+
+<https://acosonic.github.io/redmine-modern-theme/> — landing page, `7/` (this branch) and
+`6/` (`main`). It is the orphan branch **`gh-pages`**; Pages serves its root. Nothing there
+is written by hand except `index.html`, `README.md`, `img/` and `.nojekyll`.
+
+How it is made: `src/snapshot.mjs` logs in to the local Redmine with plain `fetch`, crawls
+from `SEEDS` over links whose path matches `ALLOW` (no query strings), and writes each page
+flat as `<path-with-dashes>.html` (`/projects/atlas/issues` is `index.html`). Assets go to
+`assets/` under their digested names, attachments to `attachments/`. Links between saved
+pages become relative; `src/preview.js` (copied next to the pages, loaded right after
+jQuery) switches off the rest at run time: server links, forms, `$.ajax`, `fetch`,
+`history.pushState` to a server path, and shows the bar at the bottom.
+
+Regenerate after a visible change (both local Redmines running, `gh-pages` checked out as a
+worktree, e.g. `git worktree add ../../tmp/theme-pages gh-pages`):
+
+```bash
+P=/home/aco/posao/redmine7/tmp/theme-pages
+LABEL="Redmine 7" OTHER="Redmine 6=../6/" node src/snapshot.mjs $P/7
+BASE=http://127.0.0.1:3001 LABEL="Redmine 6" OTHER="Redmine 7=../7/" node src/snapshot.mjs $P/6
+(cd $P/.. && python3 -m http.server 8765 --bind 127.0.0.1 &)      # any static server
+node src/preview-check.mjs http://127.0.0.1:8765/theme-pages/7/ $P/7   # must print 0 problems
+git -C $P add -A && git -C $P commit -m "Preview: …" && git -C $P push
+```
+
+`snapshot.mjs` empties its output folder first. Every page changes on each run (relative
+times, tokens), so the diff is always the whole folder.
+
+Things that were wrong the first time, now handled in the script:
+- A `url()` inside a custom property (`--rm-gogh-palettes`) is fetched by `theme.js`
+  relative to the *page*; every other `url()` is relative to its stylesheet.
+- Issue pages whose default history tab is loaded by `getRemoteTab()` on open (issues with
+  spent time and no notes): the tab's HTML is fetched and put in, the call removed.
+- Inline scripts run `history.replaceState('/issues/17?tab=…')` while the page loads, which
+  breaks every relative link — hence `preview.js` in the head, not at the end of `body`.
+- Development mode wraps every partial in `<!-- BEGIN app/views/… -->`; stripped.
+- CSRF tokens are blanked. The output was grepped for home paths and real addresses: only
+  the seed's `@example.test` / `@example.net` users are in it.
+
+Not in the preview by design: filters, sorting, paging, search, the right-click menu,
+saving anything; other projects have their overview only. Not checked: Firefox and Safari
+(only Chrome 142 was run against the live site), real phones.
+
 ## Open
 
 1. **Stable release** — `v2.0.0` once items 2–5 are done; until then tag betas from
