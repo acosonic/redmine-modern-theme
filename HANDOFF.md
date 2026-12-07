@@ -224,8 +224,10 @@ git -C $P add -A && git -C $P commit -m "Preview: …" && git -C $P push
 times, tokens), so the diff is always the whole folder.
 
 Things that were wrong the first time, now handled in the script:
-- A `url()` inside a custom property (`--rm-gogh-palettes`) is fetched by `theme.js`
-  relative to the *page*; every other `url()` is relative to its stylesheet.
+- `--rm-gogh-palettes: url(…)` is read by `theme.js` and fetched relative to the *page*;
+  every other `url()` is relative to its stylesheet — including other custom properties
+  (the jsToolbar icons). Treating all custom properties like the first broke those icons
+  for one publish; `preview-check.mjs` caught it on the next run. Run it before pushing.
 - Issue pages whose default history tab is loaded by `getRemoteTab()` on open (issues with
   spent time and no notes): the tab's HTML is fetched and put in, the call removed.
 - Inline scripts run `history.replaceState('/issues/17?tab=…')` while the page loads, which

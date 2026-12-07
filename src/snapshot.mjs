@@ -99,9 +99,10 @@ function wantAsset(p) {
           if (/^(data:|https?:|#)/.test(u)) return m;
           const abs = u.startsWith('/') ? u : posix.join(posix.dirname(p), u);
           more.push(abs);
-          // A url() in a custom property is read by a script and fetched relative to
-          // the page, not to this stylesheet (--rm-gogh-palettes); pages are in OUT.
-          if (/--[\w-]+\s*:\s*$/.test(text.slice(Math.max(0, at - 80), at))) return `url(${q}./${abs.slice(1)}${q})`;
+          // --rm-gogh-palettes is read by theme.js and fetched relative to the *page*
+          // (pages are in OUT). Other custom properties are used in CSS and stay
+          // relative to the stylesheet that declares them.
+          if (/--rm-gogh-palettes\s*:\s*$/.test(text.slice(Math.max(0, at - 80), at))) return `url(${q}./${abs.slice(1)}${q})`;
           return `url(${q}${rel(abs.split(/[?#]/)[0])}${u.includes('#') ? '#' + u.split('#')[1] : ''}${q})`;
         }).replace(/@import\s+(['"])([^'"]+)\1/g, (m, q, u) => {
           const abs = u.startsWith('/') ? u : posix.join(posix.dirname(p), u);
