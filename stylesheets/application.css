@@ -1710,7 +1710,11 @@ body.nav-open #rm-hamburger span:nth-child(3) { transform: translateY(-7px) rota
 #main.nosidebar #content { padding-left: var(--sp-6) !important; }
 
 /* ── Overview two-column layout ─────────────────────────── */
-.splitcontent { align-items: flex-start !important; gap: var(--sp-4) !important; }
+/* clear: core makes .splitcontent a scroll container, and such a box is laid out *beside*
+   a float it overlaps. The floated .contextual buttons reach a few px below the heading, so
+   without this the columns got only the width left of the buttons (My account: half the
+   page at 1440px, clipped below ~1250px). */
+.splitcontent { clear: both !important; align-items: flex-start !important; gap: var(--sp-4) !important; }
 .splitcontentleft,
 .splitcontentright {
   background: var(--c-surface) !important;
